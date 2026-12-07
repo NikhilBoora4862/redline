@@ -53,7 +53,9 @@
       "prior": "AAPL-2023-09-30",
       "item": "1A",
       "state": "compared",
-      "score": "above 0",
+      "score": 0,
+      "scoreShown": "under 1 out of 100",
+      "scoreWhy": "Changed 2026-12-07 with Nikhil's approval. Was \"above 0\", written before the score display rule. Similarity is 0.997555, so the score rounds to 0; the display rule, approved after this expectation was written, shows it as \"under 1 out of 100\".",
       "paragraphs": [
         {
           "label": "reworded",

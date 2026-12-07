@@ -41,6 +41,14 @@ describe('side panel text', () => {
     assertPlainMessage(t, 'score');
   });
 
+  test('score says it measures wording, not importance (added 2026-12-07)', opts, async () => {
+    const SENTENCE = 'The score measures how much the wording changed, not how important the change is. Compare the counts below.';
+    const { scoreText } = await load();
+    for (const [score, sim] of [[23, 0.77], [0, 0.997555], [0, 1], [100, 0]] as const) {
+      assert.ok(scoreText(score, sim).includes(SENTENCE), `scoreText(${score}, ${sim})`);
+    }
+  });
+
   describe('PLAN.md "Change score display"', () => {
     test('a score that rounds to 0 while the text changed reads "under 1"', opts, async () => {
       const { scoreText } = await load();

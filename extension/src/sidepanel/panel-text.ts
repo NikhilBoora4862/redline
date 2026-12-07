@@ -34,7 +34,8 @@ export function scoreText(score: number, similarity: number): string {
   const shown = score === 0 && similarity < 1 ? 'under 1' : String(score);
   return (
     `Change score: ${shown} out of 100. This measures how much the wording changed since last year: ` +
-    '0 means the same words, 100 means entirely different words. Numbers and dates are ignored: a changed amount or date counts as the same word.'
+    '0 means the same words, 100 means entirely different words. Numbers and dates are ignored: a changed amount or date counts as the same word. ' +
+    'The score measures how much the wording changed, not how important the change is. Compare the counts below.'
   );
 }
 

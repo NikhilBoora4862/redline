@@ -351,3 +351,40 @@ One entry per work session: date, what was built, what broke, what's next.
   - the Apple 1A score expectation;
   - whether the score scale needs adjusting, given the table.
 - The manual Chrome check, then close Phase 3.
+
+## 2026-12-07: Apple 1A score expectation, score scale kept, score wording
+
+**Decisions (Nikhil)**
+- **Apple 1A score expectation changed (approved).**
+  - Old expectation: score "above 0".
+  - New expectation: score 0, shown in the side panel as "under 1 out of 100" (similarity 0.997555).
+  - The old expectation was written before the score display rule. The display rule was approved after it.
+  - The acceptance test now also checks how the panel shows the score, using the panel's own `scoreText`. This is an added check, not a looser one.
+- **Score scale not changed.** The distributions below come from 2 consecutive-year pairs and 14 same-company pairs. That is too few to judge the scale. Calibration will use the Phase 5 study data, declared as a pilot in the pre-registration, with the Redline Index percentile giving context.
+
+  Consecutive-year pairs (AAPL 2023→2024, TSLA 2024→2025):
+
+  | Section | Pairs | Min | Median | Max | Under 1 | Under 5 | Over 20 |
+  |---|---|---|---|---|---|---|---|
+  | 1A | 2 | 0 | 0.5 | 1 | 1 | 2 | 0 |
+  | 1C | 1 | 0 | 0 | 0 | 1 | 1 | 0 |
+  | 3 | 1 | 27 | 27 | 27 | 0 | 0 | 1 |
+  | 7 | 2 | 2 | 2.5 | 3 | 0 | 2 | 0 |
+
+  Same-company pairs, any gap (14 pairs, 1 to 6 years apart):
+
+  | Section | Pairs | Min | Median | Max | Under 1 | Under 5 | Over 20 |
+  |---|---|---|---|---|---|---|---|
+  | 1A | 14 | 0 | 3 | 7 | 1 | 12 | 0 |
+  | 1C | 1 | 0 | 0 | 0 | 1 | 1 | 0 |
+  | 3 | 6 | 5 | 25.5 | 61 | 0 | 0 | 4 |
+  | 7 | 14 | 1 | 3 | 14 | 0 | 11 | 0 |
+
+  "Under 1" means a score that rounds to 0. Medians of an even count are the mean of the middle two.
+- **Score wording.** The side panel's score text now ends: "The score measures how much the wording changed, not how important the change is. Compare the counts below." It is in PLAN.md "Change score display", and the test was written first.
+
+**Results**
+- `npm test`: 484/484. `test:phase2`: 3/3. `test:phase3`: 9/9. Typecheck clean. Build OK.
+
+**Next**
+- Nikhil runs the manual Chrome check. Phase 3 closes after that.

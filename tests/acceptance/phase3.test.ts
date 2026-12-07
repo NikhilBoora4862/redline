@@ -15,7 +15,9 @@ import { join } from 'node:path';
 import { cachedPath, ensurePhase2Filings, loadPhase2Filings } from '../support/phase2-filings.ts';
 import {
   loadEngine,
+  loadSource,
   until,
+  type PanelTextModule,
   type CompareModule,
   type Comparison,
   type DecodeModule,
@@ -41,6 +43,8 @@ interface ExpectedCase {
   item: ItemId;
   state: SectionState;
   score: number | 'above 0' | 'any' | null;
+  /** How the side panel shows the score (PLAN.md "Change score display"), e.g. "under 1 out of 100". */
+  scoreShown?: string;
   counts?: Partial<ParagraphCounts>;
   paragraphs?: ExpectedParagraph[];
   why?: string;
@@ -99,6 +103,11 @@ describe('Phase 3 acceptance', () => {
       if (typeof c.score === 'number' && s.score !== c.score) problems.push(`score ${s.score}, expected ${c.score}`);
       if (c.score === 'above 0' && !(Number.isInteger(s.score) && s.score! > 0 && s.score! <= 100)) problems.push(`score ${s.score}, expected above 0`);
       if (c.score === 'any' && !(Number.isInteger(s.score) && s.score! >= 0 && s.score! <= 100)) problems.push(`score ${s.score}, expected a whole number 0-100`);
+      if (c.scoreShown !== undefined) {
+        const { scoreText } = await loadSource<PanelTextModule>('sidepanel/panel-text');
+        const shown = s.score === null || s.similarity === null ? null : scoreText(s.score, s.similarity);
+        if (!shown?.startsWith(`Change score: ${c.scoreShown}.`)) problems.push(`score shown as ${JSON.stringify(shown)}, expected "Change score: ${c.scoreShown}."`);
+      }
       for (const [k, v] of Object.entries(c.counts ?? {})) {
         if (s.counts?.[k as keyof ParagraphCounts] !== v) problems.push(`${k}: ${s.counts?.[k as keyof ParagraphCounts]}, expected ${v}`);
       }
