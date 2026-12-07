@@ -31,7 +31,8 @@ function runningHeader(line: string, lineCounts: ReadonlyMap<string, number>): b
   return codePointLength(line) <= 80 && letterCount(line) >= 3 && !ANSWER.test(line) && (lineCounts.get(line) ?? 0) >= RUNNING_HEADER_REPEATS;
 }
 
-function isPageBreakLine(line: string, lineCounts: ReadonlyMap<string, number>): boolean {
+/** A page number, page footer, "Table of Contents" line, separator or running header. Also used inside sections (paragraphs.ts). */
+export function isPageBreakLine(line: string, lineCounts: ReadonlyMap<string, number>): boolean {
   return PAGE_NOISE.test(line) || PAGE_MARK.test(line) || SEPARATOR.test(line) || runningHeader(line, lineCounts);
 }
 

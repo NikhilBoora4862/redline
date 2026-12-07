@@ -281,3 +281,21 @@ One entry per work session: date, what was built, what broke, what's next.
 
 **Next**
 - paragraphs, word-diff, score, compare, then the side panel.
+
+## 2026-12-07: paragraphs, word-diff, score, compare; stopped on 2 real-pair differences
+
+**Built**
+- `paragraphs.ts`, `word-diff.ts` (Myers diff, no dependency), `score.ts` and `compare.ts`. `section-end.ts` now exports `isPageBreakLine`, with no change in behavior. All their unit tests pass.
+- `npm test`: 466 tests, 445 pass, 0 fail, 21 TODO (side panel text, not written yet). `test:phase2` 3/3.
+- Timing (Node 26, Apple M5), whole pipeline from cached bytes, reported, not pass/fail:
+  - Tesla FY2025 vs FY2024, all sections: 154 ms;
+  - Great Southern MD&A FY2025 vs FY2019: 422 ms;
+  - PTC Therapeutics 1A vs CoreWeave 1A: 244 ms (1,161 paragraphs).
+
+**Stopped:** `test:phase3` passes 7 of 9 checks. Apple 1A and Apple 7 differ from the expectations I wrote before the matcher existed. Shown to Nikhil, nothing edited:
+- Apple 1A section score is 0 (section similarity 0.997555), not above 0, although 4 paragraphs were added and 13 reworded.
+- Apple 1A: FY2024's "Following any interruption..." paragraph ends with FY2023's standalone insurance-for-losses sentence. The matcher pairs them (0.61, reworded). I had expected "added" and "deleted" because I hadn't read the whole new paragraph.
+- Apple 7: the Fiscal Period paragraph is unchanged and moved, as expected (0.98). But the last two short bullets of the announcements list ("•Apple Watch Series 10; and", "•AirPods 4.") merged into it under the 40-character rule, so it no longer starts with "Fiscal Period" and my lookup didn't find it.
+
+**Next**
+- Nikhil's decisions on these three, then the side panel.
