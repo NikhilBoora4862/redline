@@ -106,3 +106,14 @@ One entry per work session: date, what was built, what broke, what's next.
 
 **Next**
 - Nikhil re-reviews the 7 changed entries. Then the HTML parser proposal (must work in Node and in the service worker), with approval before installing.
+
+## 2026-12-07: re-review of the 7 fixed boundaries
+
+**Done**
+- Re-review finished: all 200 drafted sections are now marked Correct, and every verdict matches the current draft. The 7 fixes were checked by Claude in Chrome at Nikhil's instruction. The expected boundaries are now the reviewed test set for the section finder. Nikhil's spot-check of about 25 verdicts still stands.
+
+**Broke**
+- Nothing.
+
+**Next**
+- HTML parser proposal and the `trimSectionEnd` interface, for approval. Nothing is installed until approved.

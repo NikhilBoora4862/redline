@@ -1,13 +1,12 @@
 {
  "about": "Verdicts on the drafted Phase 2 section boundaries, saved by tests/review.html. draftHash ties each verdict to the draft it was given on.",
- "updated": "2026-12-07T19:06:42.430Z",
+ "updated": "2026-12-07T19:16:44.186Z",
  "verdicts": {
   "GE-2024-12-31": {
    "3": {
-    "verdict": "wrong",
-    "comment": "Includes the page footer \"2024 FORM 10-K 33\" (line 656). The section should end at line 655, the pointer text.",
-    "draftHash": "dd346e36",
-    "at": "2026-12-07T19:06:12.645Z"
+    "verdict": "correct",
+    "draftHash": "bb6dc011",
+    "at": "2026-12-07T19:16:42.643Z"
    },
    "7": {
     "verdict": "correct",
@@ -15,10 +14,9 @@
     "at": "2026-12-07T19:06:32.682Z"
    },
    "1C": {
-    "verdict": "wrong",
-    "comment": "Ends with the page footer \"2024 FORM 10-K 25\" (line 613). The section should end at line 612, the last line of the cybersecurity governance text.",
-    "draftHash": "d08f26fe",
-    "at": "2026-12-07T19:05:41.792Z"
+    "verdict": "correct",
+    "draftHash": "f2188793",
+    "at": "2026-12-07T19:16:42.336Z"
    },
    "1A": {
     "verdict": "correct",
@@ -55,10 +53,9 @@
     "at": "2026-12-07T19:06:31.789Z"
    },
    "7": {
-    "verdict": "wrong",
-    "comment": "Ends with trailing page footer lines 962-964 (\"44.\", \"Table of Contents\", \"Alphabet Inc.\"). The section should end at line 961.",
-    "draftHash": "006e8f7a",
-    "at": "2026-12-07T19:06:12.103Z"
+    "verdict": "correct",
+    "draftHash": "03c7e78f",
+    "at": "2026-12-07T19:16:42.027Z"
    },
    "1A": {
     "verdict": "correct",
@@ -83,10 +80,9 @@
     "at": "2026-12-07T19:06:33.386Z"
    },
    "1C": {
-    "verdict": "wrong",
-    "comment": "Ends with page number \"33\" (line 980) and the running header \"PROPERTIES\" (line 981). The section should end at line 979.",
-    "draftHash": "b6f1b1a1",
-    "at": "2026-12-07T19:06:13.173Z"
+    "verdict": "correct",
+    "draftHash": "6ee66fb2",
+    "at": "2026-12-07T19:16:42.951Z"
    },
    "1A": {
     "verdict": "correct",
@@ -101,10 +97,9 @@
     "at": "2026-12-07T19:06:36.184Z"
    },
    "7": {
-    "verdict": "wrong",
-    "comment": "Ends with page footer \"Goldman Sachs 2020 Form 10-K 111\", \"Table of Contents\" and running header \"THE GOLDMAN SACHS GROUP, INC. AND SUBSIDIARIES\" (lines 6016-6018). The section should end at line 6015.",
-    "draftHash": "6df43fcd",
-    "at": "2026-12-07T19:06:13.698Z"
+    "verdict": "correct",
+    "draftHash": "f42605d8",
+    "at": "2026-12-07T19:16:43.259Z"
    },
    "1A": {
     "verdict": "correct",
@@ -119,10 +114,9 @@
   },
   "BRK-B-2021-12-31": {
    "3": {
-    "verdict": "wrong",
-    "comment": "Includes the page footer \"K-29\" (line 668). The section should end at line 667.",
-    "draftHash": "952731a0",
-    "at": "2026-12-07T19:06:14.223Z"
+    "verdict": "correct",
+    "draftHash": "3263b715",
+    "at": "2026-12-07T19:16:43.566Z"
    },
    "7": {
     "verdict": "correct",
@@ -142,10 +136,9 @@
   },
   "VNJA-2023-12-31": {
    "3": {
-    "verdict": "wrong",
-    "comment": "Ends with page number \"5\" (line 106) and a row of underscores (line 107). The section should end at line 105.",
-    "draftHash": "7ce7aebe",
-    "at": "2026-12-07T19:06:14.752Z"
+    "verdict": "correct",
+    "draftHash": "c0f2d58f",
+    "at": "2026-12-07T19:16:43.874Z"
    },
    "7": {
     "verdict": "correct",
