@@ -1,0 +1,328 @@
+{
+  "about": "Hand-labelled paragraph pairs for Phase 3 (PLAN.md Exact definitions). Labels were written by reading the text, before any matcher or similarity code existed. expected: unchanged = similarity >= 0.95; reworded = 0.50 to 0.95; no-match = below 0.50. If a label disagrees with the fixed thresholds, stop and show Nikhil; never change a label or a threshold to make it pass.",
+  "status": "AWAITING REVIEW",
+  "pairs": [
+    {
+      "id": "U1",
+      "kind": "real",
+      "expected": "unchanged",
+      "why": "Year-only change: \"As of 2024\" became \"As of 2025\".",
+      "old": {
+        "source": "TSLA-2024-12-31 Item 1C, section line 7",
+        "text": "As part of the above processes, we regularly engage external auditors and consultants to assess our internal cybersecurity programs and compliance with applicable practices and standards. As of 2024, our Information Security Management System has been certified to conform to the requirements of ISO/IEC 27001:2013."
+      },
+      "new": {
+        "source": "TSLA-2025-12-31 Item 1C, section line 7",
+        "text": "As part of the above processes, we regularly engage external auditors and consultants to assess our internal cybersecurity programs and compliance with applicable practices and standards. As of 2025, our Information Security Management System has been certified to conform to the requirements of ISO/IEC 27001:2013."
+      }
+    },
+    {
+      "id": "U2",
+      "kind": "real",
+      "expected": "unchanged",
+      "why": "Year-only change: \"fourth quarter of 2023\" became \"of 2024\".",
+      "old": {
+        "source": "AAPL-2023-09-30 Item 3, section line 6",
+        "text": "The Company is subject to other legal proceedings and claims that have not been fully resolved and that have arisen in the ordinary course of business. The Company settled certain matters during the fourth quarter of 2023 that did not individually or in the aggregate have a material impact on the Company’s financial condition or operating results. The outcome of litigation is inherently uncertain. If one or more legal matters were resolved against the Company in a reporting period for amounts above management’s expectations, the Company’s financial condition and operating results for that reporting period could be materially adversely affected."
+      },
+      "new": {
+        "source": "AAPL-2024-09-28 Item 3, section line 8",
+        "text": "The Company is subject to other legal proceedings and claims that have not been fully resolved and that have arisen in the ordinary course of business. The Company settled certain matters during the fourth quarter of 2024 that did not individually or in the aggregate have a material impact on the Company’s financial condition or operating results. The outcome of litigation is inherently uncertain. If one or more legal matters were resolved against the Company in a reporting period for amounts above management’s expectations, the Company’s financial condition and operating results for that reporting period could be materially adversely affected."
+      }
+    },
+    {
+      "id": "U3",
+      "kind": "real",
+      "expected": "unchanged",
+      "why": "Only the date and the dollar amount changed (commercial paper).",
+      "old": {
+        "source": "AAPL-2023-09-30 Item 7, section line 120",
+        "text": "The Company also issues unsecured short-term promissory notes pursuant to a commercial paper program. As of September 30, 2023, the Company had $6.0 billion of commercial paper outstanding, all of which was payable within 12 months."
+      },
+      "new": {
+        "source": "AAPL-2024-09-28 Item 7, section line 111",
+        "text": "The Company also issues unsecured short-term promissory notes pursuant to a commercial paper program. As of September 28, 2024, the Company had $10.0 billion of commercial paper outstanding, all of which was payable within 12 months."
+      }
+    },
+    {
+      "id": "U4",
+      "kind": "real",
+      "expected": "unchanged",
+      "why": "Only months, years and dollar amounts changed (share repurchase). In the section this paragraph also moved.",
+      "old": {
+        "source": "AAPL-2023-09-30 Item 7, section line 22",
+        "text": "In May 2023, the Company announced a new share repurchase program of up to $90 billion and raised its quarterly dividend from $0.23 to $0.24 per share beginning in May 2023. During 2023, the Company repurchased $76.6 billion of its common stock and paid dividends and dividend equivalents of $15.0 billion."
+      },
+      "new": {
+        "source": "AAPL-2024-09-28 Item 7, section line 125",
+        "text": "In May 2024, the Company announced a new share repurchase program of up to $110 billion and raised its quarterly dividend from $0.24 to $0.25 per share beginning in May 2024. During 2024, the Company repurchased $95.0 billion of its common stock and paid dividends and dividend equivalents of $15.2 billion."
+      }
+    },
+    {
+      "id": "U5",
+      "kind": "real",
+      "expected": "unchanged",
+      "why": "Only a comma was added.",
+      "old": {
+        "source": "AAPL-2023-09-30 Item 1A, section line 43",
+        "text": "The Company relies on access to third-party intellectual property, which may not be available to the Company on commercially reasonable terms or at all."
+      },
+      "new": {
+        "source": "AAPL-2024-09-28 Item 1A, section line 45",
+        "text": "The Company relies on access to third-party intellectual property, which may not be available to the Company on commercially reasonable terms, or at all."
+      }
+    },
+    {
+      "id": "U6",
+      "kind": "real",
+      "expected": "unchanged",
+      "why": "Reordered wording: \"fiscal year 2023 spanned 53 weeks, whereas fiscal years 2022 and 2021 spanned 52 weeks\" became \"fiscal years 2024 and 2022 spanned 52 weeks each, whereas fiscal year 2023 spanned 53 weeks\". Same facts.",
+      "old": {
+        "source": "AAPL-2023-09-30 Item 7, section line 3",
+        "text": "The Company’s fiscal year is the 52- or 53-week period that ends on the last Saturday of September. An additional week is included in the first fiscal quarter every five or six years to realign the Company’s fiscal quarters with calendar quarters, which occurred in the first quarter of 2023. The Company’s fiscal year 2023 spanned 53 weeks, whereas fiscal years 2022 and 2021 spanned 52 weeks each."
+      },
+      "new": {
+        "source": "AAPL-2024-09-28 Item 7, section line 21",
+        "text": "The Company’s fiscal year is the 52- or 53-week period that ends on the last Saturday of September. An additional week is included in the first fiscal quarter every five or six years to realign the Company’s fiscal quarters with calendar quarters, which occurred in the first quarter of 2023. The Company’s fiscal years 2024 and 2022 spanned 52 weeks each, whereas fiscal year 2023 spanned 53 weeks."
+      }
+    },
+    {
+      "id": "U7",
+      "kind": "made-up",
+      "expected": "unchanged",
+      "why": "Reordered sentences: the same four sentences as Apple's \"Other Legal Proceedings\" paragraph (FY2023), in a different order.",
+      "old": {
+        "source": "made up",
+        "text": "The Company is subject to other legal proceedings and claims that have not been fully resolved and that have arisen in the ordinary course of business. The Company settled certain matters during the fourth quarter of 2023 that did not individually or in the aggregate have a material impact on the Company’s financial condition or operating results. The outcome of litigation is inherently uncertain. If one or more legal matters were resolved against the Company in a reporting period for amounts above management’s expectations, the Company’s financial condition and operating results for that reporting period could be materially adversely affected."
+      },
+      "new": {
+        "source": "made up",
+        "text": "The outcome of litigation is inherently uncertain. If one or more legal matters were resolved against the Company in a reporting period for amounts above management’s expectations, the Company’s financial condition and operating results for that reporting period could be materially adversely affected. The Company is subject to other legal proceedings and claims that have not been fully resolved and that have arisen in the ordinary course of business. The Company settled certain matters during the fourth quarter of 2023 that did not individually or in the aggregate have a material impact on the Company’s financial condition or operating results."
+      }
+    },
+    {
+      "id": "U8",
+      "kind": "made-up",
+      "expected": "unchanged",
+      "why": "Nothing but stop words, identical in both years: identical after normalization, so unchanged before any cosine is computed.",
+      "old": {
+        "source": "made up",
+        "text": "It is what it is."
+      },
+      "new": {
+        "source": "made up",
+        "text": "It is what it is."
+      }
+    },
+    {
+      "id": "R1",
+      "kind": "real",
+      "expected": "reworded",
+      "why": "\"war\" became \"geopolitical tensions, conflict\", \"can harm or disrupt international commerce and the global economy, and could\" was cut, and \"employees\" was added.",
+      "old": {
+        "source": "AAPL-2023-09-30 Item 1A, section line 11",
+        "text": "Political events, trade and other international disputes, war, terrorism, natural disasters, public health issues, industrial accidents and other business interruptions can harm or disrupt international commerce and the global economy, and could have a material adverse effect on the Company and its customers, suppliers, contract manufacturers, logistics providers, distributors, cellular network carriers and other channel partners."
+      },
+      "new": {
+        "source": "AAPL-2024-09-28 Item 1A, section line 12",
+        "text": "Political events, trade and other international disputes, geopolitical tensions, conflict, terrorism, natural disasters, public health issues, industrial accidents and other business interruptions can have a material adverse effect on the Company and its customers, employees, suppliers, contract manufacturers, logistics providers, distributors, cellular network carriers and other channel partners."
+      }
+    },
+    {
+      "id": "R2",
+      "kind": "real",
+      "expected": "reworded",
+      "why": "Short risk heading: \"war\" became \"geopolitical tensions, conflict\".",
+      "old": {
+        "source": "AAPL-2023-09-30 Item 1A, section line 10",
+        "text": "The Company’s business can be impacted by political events, trade and other international disputes, war, terrorism, natural disasters, public health issues, industrial accidents and other business interruptions."
+      },
+      "new": {
+        "source": "AAPL-2024-09-28 Item 1A, section line 11",
+        "text": "The Company’s business can be impacted by political events, trade and other international disputes, geopolitical tensions, conflict, terrorism, natural disasters, public health issues, industrial accidents and other business interruptions."
+      }
+    },
+    {
+      "id": "R3",
+      "kind": "real",
+      "expected": "reworded",
+      "why": "Same paragraph cut from 1,539 to 878 characters: COVID and climate examples rewritten, a geopolitical example added; the rest moved into two new paragraphs.",
+      "old": {
+        "source": "AAPL-2023-09-30 Item 1A, section line 14",
+        "text": "Many of the Company’s operations and facilities, as well as critical business operations of the Company’s suppliers and contract manufacturers, are in locations that are prone to earthquakes and other natural disasters. In addition, such operations and facilities are subject to the risk of interruption by fire, power shortages, nuclear power plant accidents and other industrial accidents, terrorist attacks and other hostile acts, ransomware and other cybersecurity attacks, labor disputes, public health issues, including pandemics such as the COVID-19 pandemic, and other events beyond the Company’s control. Global climate change is resulting in certain types of natural disasters, such as droughts, floods, hurricanes and wildfires, occurring more frequently or with more intense effects. Such events can make it difficult or impossible for the Company to manufacture and deliver products to its customers, create delays and inefficiencies in the Company’s supply and manufacturing chain, and result in slowdowns and outages to the Company’s service offerings, and negatively impact consumer spending and demand in affected areas. Following an interruption to its business, the Company can require substantial recovery time, experience significant expenditures to resume operations, and lose significant sales. Because the Company relies on single or limited sources for the supply and manufacture of many critical components, a business interruption affecting such sources would exacerbate any negative consequences to the Company."
+      },
+      "new": {
+        "source": "AAPL-2024-09-28 Item 1A, section line 14",
+        "text": "Many of the Company’s operations and facilities, as well as critical business operations of the Company’s suppliers and contract manufacturers, are in locations that are prone to earthquakes and other natural disasters. Global climate change is resulting in certain types of natural disasters and extreme weather occurring more frequently or with more intense effects. In addition, the Company’s and its suppliers’ operations and facilities are subject to the risk of interruption by fire, power shortages, nuclear power plant accidents and other industrial accidents, terrorist attacks and other hostile acts, ransomware and other cybersecurity attacks, labor disputes, public health issues and other events beyond the Company’s control. For example, global supply chains can be highly concentrated and geopolitical tensions or conflict could result in significant disruptions."
+      }
+    },
+    {
+      "id": "R4",
+      "kind": "real",
+      "expected": "reworded",
+      "why": "App Store changes: first two sentences kept, the EU Digital Markets Act text replaced by a U.S. storefront example.",
+      "old": {
+        "source": "AAPL-2023-09-30 Item 1A, section line 93",
+        "text": "From time to time, the Company has made changes to its App Store, including actions taken in response to litigation, competition, market conditions and legal and regulatory requirements. The Company expects to make further business changes in the future, including as a result of legislative initiatives impacting the App Store, such as the EU Digital Markets Act, which the Company is required to comply with by March 2024, or similar laws in other jurisdictions. Changes have included how developers communicate with consumers outside the App Store regarding alternative purchasing mechanisms. Future changes could also affect what the Company charges developers for access to its platforms, how it manages distribution of apps outside of the App Store, and how and to what extent it allows developers to communicate with consumers inside the App Store regarding alternative purchasing mechanisms."
+      },
+      "new": {
+        "source": "AAPL-2024-09-28 Item 1A, section line 96",
+        "text": "From time to time, the Company has made changes to its App Store, including actions taken in response to litigation, competition, market conditions and legal and regulatory requirements. The Company expects to make further business changes in the future. For example, in the U.S. the Company has implemented changes to how developers communicate with consumers within apps on the U.S. storefront of the iOS and iPadOS App Store regarding alternative purchasing mechanisms."
+      }
+    },
+    {
+      "id": "R5",
+      "kind": "real",
+      "expected": "reworded",
+      "why": "Antitrust investigations: \"and litigation\" added, a new sentence about U.S. civil antitrust lawsuits, the last sentence rewritten.",
+      "old": {
+        "source": "AAPL-2023-09-30 Item 1A, section line 95",
+        "text": "The Company is also currently subject to antitrust investigations in various jurisdictions around the world, which can result in legal proceedings and claims against the Company that could, individually or in the aggregate, have a materially adverse impact on the Company’s business, results of operations and financial condition. For example, the Company is the subject of investigations in Europe and other jurisdictions relating to App Store terms and conditions. If such investigations result in adverse findings against the Company, the Company could be exposed to significant fines and may be required to make changes to its App Store business, all of which could materially adversely affect the Company’s business, results of operations and financial condition. The Company is also subject to litigation relating to the App Store, which has resulted in changes to the Company’s business practices, and may in the future result in further changes."
+      },
+      "new": {
+        "source": "AAPL-2024-09-28 Item 1A, section line 98",
+        "text": "The Company is also currently subject to antitrust investigations and litigation in various jurisdictions around the world, which can result in legal proceedings and claims against the Company that could, individually or in the aggregate, have a materially adverse impact on the Company’s business, results of operations and financial condition. For example, the Company is subject to civil antitrust lawsuits in the U.S. alleging monopolization or attempted monopolization in the markets for “performance smartphones” and “smartphones” generally in violation of U.S. antitrust laws. In addition, the Company is the subject of investigations in Europe and other jurisdictions relating to App Store terms and conditions. If such investigations or litigation are resolved against the Company, the Company can be exposed to significant fines and may be required to make further changes to its business practices, all of which could materially adversely affect the Company’s business, reputation, results of operations and financial condition."
+      }
+    },
+    {
+      "id": "R6",
+      "kind": "real",
+      "expected": "reworded",
+      "why": "Epic Games lawsuit: same case and opening, but the 2021-2023 appeal history was replaced by 2024 compliance filings.",
+      "old": {
+        "source": "AAPL-2023-09-30 Item 3, section line 2",
+        "text": "Epic Games, Inc. (“Epic”) filed a lawsuit in the U.S. District Court for the Northern District of California (the “District Court”) against the Company alleging violations of federal and state antitrust laws and California’s unfair competition law based upon the Company’s operation of its App Store. On September 10, 2021, the District Court ruled in favor of the Company with respect to nine out of the ten counts included in Epic’s claim. The District Court found that certain provisions of the Company’s App Store Review Guidelines violate California’s unfair competition law and issued an injunction enjoining the Company from prohibiting developers from including in their apps external links that direct customers to purchasing mechanisms other than Apple in-app purchasing. The injunction applies to apps on the U.S. storefront of the iOS and iPadOS App Store. On April 24, 2023, the U.S. Court of Appeals for the Ninth Circuit (the “Circuit Court”) affirmed the District Court’s ruling. On June 7, 2023, the Company and Epic filed petitions with the Circuit Court requesting further review of the decision. On June 30, 2023, the Circuit Court denied both petitions. On July 17, 2023, the Circuit Court granted Apple’s motion to stay enforcement of the injunction pending appeal to the U.S. Supreme Court. If the U.S. Supreme Court denies Apple’s petition, the stay of the injunction will expire."
+      },
+      "new": {
+        "source": "AAPL-2024-09-28 Item 3, section line 6",
+        "text": "Epic Games, Inc. (“Epic”) filed a lawsuit in the U.S. District Court for the Northern District of California (the “California District Court”) against the Company alleging violations of federal and state antitrust laws and California’s unfair competition law based upon the Company’s operation of its App Store. The California District Court found that certain provisions of the Company’s App Store Review Guidelines violate California’s unfair competition law and issued an injunction enjoining the Company from prohibiting developers from including in their apps external links that direct customers to purchasing mechanisms other than Apple in-app purchasing. The injunction applies to apps on the U.S. storefront of the iOS and iPadOS App Store. On January 16, 2024, the Company implemented a plan to comply with the injunction and filed a statement of compliance with the California District Court. A motion by Epic disputing the Company’s compliance plan and seeking to enforce the injunction, which the Company has opposed, is pending before the California District Court. On September 30, 2024, the Company filed a motion with the California District Court to narrow or vacate the injunction. The Company believes it has substantial defenses and intends to vigorously defend itself."
+      }
+    },
+    {
+      "id": "R7",
+      "kind": "real",
+      "expected": "reworded",
+      "why": "Americas net sales: \"decreased 4% or $7.1 billion ... due to lower net sales of iPhone and Mac\" became \"increased ... due primarily to higher net sales of Services\". The direction changed.",
+      "old": {
+        "source": "AAPL-2023-09-30 Item 7, section line 37",
+        "text": "Americas net sales decreased 4% or $7.1 billion during 2023 compared to 2022 due to lower net sales of iPhone and Mac, partially offset by higher net sales of Services."
+      },
+      "new": {
+        "source": "AAPL-2024-09-28 Item 7, section line 35",
+        "text": "Americas net sales increased during 2024 compared to 2023 due primarily to higher net sales of Services."
+      }
+    },
+    {
+      "id": "R8",
+      "kind": "real",
+      "expected": "reworded",
+      "why": "Borderline: one sentence added to a long paragraph (new products may replace existing ones and lower margins).",
+      "old": {
+        "source": "AAPL-2023-09-30 Item 1A, section line 28",
+        "text": "Due to the highly volatile and competitive nature of the markets and industries in which the Company competes, the Company must continually introduce new products, services and technologies, enhance existing products and services, effectively stimulate customer demand for new and upgraded products and services, and successfully manage the transition to these new and upgraded products and services. The success of new product and service introductions depends on a number of factors, including timely and successful development, market acceptance, the Company’s ability to manage the risks associated with new technologies and production ramp-up issues, the availability of application software for the Company’s products, the effective management of purchase commitments and inventory levels in line with anticipated product demand, the availability of products in appropriate quantities and at expected costs to meet anticipated demand, and the risk that new products and services may have quality or other defects or deficiencies. There can be no assurance the Company will successfully manage future introductions and transitions of products and services."
+      },
+      "new": {
+        "source": "AAPL-2024-09-28 Item 1A, section line 29",
+        "text": "Due to the highly volatile and competitive nature of the markets and industries in which the Company competes, the Company must continually introduce new products, services and technologies, enhance existing products and services, effectively stimulate customer demand for new and upgraded products and services, and successfully manage the transition to these new and upgraded products and services. The success of new product and service introductions depends on a number of factors, including timely and successful development, market acceptance, the Company’s ability to manage the risks associated with new technologies and production ramp-up issues, the availability of application software or other third-party support for the Company’s products and services, the effective management of purchase commitments and inventory levels in line with anticipated product demand, the availability of products in appropriate quantities and at expected costs to meet anticipated demand, and the risk that new products and services may have quality or other defects or deficiencies. New products, services and technologies may replace or supersede existing offerings and may produce lower revenues and lower profit margins, which can materially adversely impact the Company’s business, results of operations and financial condition. There can be no assurance the Company will successfully manage future introductions and transitions of products and services."
+      }
+    },
+    {
+      "id": "R9",
+      "kind": "real",
+      "expected": "reworded",
+      "why": "Borderline: one sentence removed from a long paragraph (\"Changes or additions to the Company's supply chain ...\" became its own paragraph).",
+      "old": {
+        "source": "AAPL-2023-09-30 Item 1A, section line 30",
+        "text": "Substantially all of the Company’s manufacturing is performed in whole or in part by outsourcing partners located primarily in China mainland, India, Japan, South Korea, Taiwan and Vietnam, and a significant concentration of this manufacturing is currently performed by a small number of outsourcing partners, often in single locations. Changes or additions to the Company’s supply chain require considerable time and resources and involve significant risks and uncertainties. The Company has also outsourced much of its transportation and logistics management. While these arrangements can lower operating costs, they also reduce the Company’s direct control over production and distribution. Such diminished control has from time to time and may in the future have an adverse effect on the quality or quantity of products manufactured or services provided, or adversely affect the Company’s flexibility to respond to changing conditions. Although arrangements with these partners may contain provisions for product defect expense reimbursement, the Company generally remains responsible to the consumer for warranty and out-of-warranty service in the event of product defects and experiences unanticipated product defect liabilities from time to time. While the Company relies on its partners to adhere to its supplier code of conduct, violations of the supplier code of conduct occur from time to time and can materially adversely affect the Company’s business, reputation, results of operations and financial condition."
+      },
+      "new": {
+        "source": "AAPL-2024-09-28 Item 1A, section line 32",
+        "text": "Substantially all of the Company’s manufacturing is performed in whole or in part by outsourcing partners located primarily in China mainland, India, Japan, South Korea, Taiwan and Vietnam, and a significant concentration of this manufacturing is currently performed by a small number of outsourcing partners, often in single locations. The Company has also outsourced much of its transportation and logistics management. While these arrangements can lower operating costs, they also reduce the Company’s direct control over production and distribution. Such diminished control has from time to time and may in the future have an adverse effect on the quality or quantity of products manufactured or services provided, or adversely affect the Company’s flexibility to respond to changing conditions. Although arrangements with these partners may contain provisions for product defect expense reimbursement, the Company generally remains responsible to the consumer for warranty and out-of-warranty service in the event of product defects and experiences unanticipated product defect liabilities from time to time. While the Company relies on its partners to adhere to its supplier code of conduct, violations of the supplier code of conduct occur from time to time and can materially adversely affect the Company’s business, reputation, results of operations and financial condition."
+      }
+    },
+    {
+      "id": "R10",
+      "kind": "made-up",
+      "expected": "reworded",
+      "why": "Negation flip: the meaning reverses. \"not\" is kept as a word, so this must not be hidden as unchanged.",
+      "old": {
+        "source": "made up",
+        "text": "The Company is not currently subject to any material legal proceedings."
+      },
+      "new": {
+        "source": "made up",
+        "text": "The Company is currently subject to material legal proceedings."
+      }
+    },
+    {
+      "id": "N1",
+      "kind": "real",
+      "expected": "no-match",
+      "why": "Two unrelated legal matters: Masimo's patent complaint at the ITC (FY2023) vs the DOJ antitrust lawsuit (FY2024).",
+      "old": {
+        "source": "AAPL-2023-09-30 Item 3, section line 4",
+        "text": "Masimo Corporation and Cercacor Laboratories, Inc. (together, “Masimo”) filed a complaint before the U.S. International Trade Commission (the “ITC”) alleging infringement by the Company of five patents relating to the functionality of the blood oxygen feature in Apple Watch Series 6 and 7. In its complaint, Masimo sought a permanent exclusion order prohibiting importation to the United States of certain Apple Watch models that include blood oxygen sensing functionality. On October 26, 2023, the ITC entered a limited exclusion order (the “Order”) prohibiting importation and sales in the United States of Apple Watch models with blood oxygen sensing functionality, which includes Apple Watch Series 9 and Ultra 2. The Order will not go into effect until the end of the administrative review period, which is currently expected to end on December 25, 2023. The Company intends to appeal the Order and seek a stay pending the appeal."
+      },
+      "new": {
+        "source": "AAPL-2024-09-28 Item 3, section line 4",
+        "text": "On March 21, 2024, the U.S. Department of Justice (the “DOJ”) and a number of state and district attorneys general filed a civil antitrust lawsuit in the U.S. District Court for the District of New Jersey against the Company alleging monopolization or attempted monopolization in the markets for “performance smartphones” and “smartphones” in violation of U.S. antitrust laws. The DOJ is seeking equitable relief to redress the alleged anticompetitive behavior. In addition, various civil litigation matters have been filed in state and federal courts in the U.S. alleging similar violations of U.S. antitrust laws and seeking monetary damages and other nonmonetary relief. The Company believes it has substantial defenses and intends to vigorously defend itself."
+      }
+    },
+    {
+      "id": "N2",
+      "kind": "real",
+      "expected": "no-match",
+      "why": "Two different antitrust lawsuits with shared legal wording (\"filed a lawsuit in the U.S. District Court ... against the Company alleging ... antitrust laws\"): Epic (FY2023) vs DOJ (FY2024).",
+      "old": {
+        "source": "AAPL-2023-09-30 Item 3, section line 2",
+        "text": "Epic Games, Inc. (“Epic”) filed a lawsuit in the U.S. District Court for the Northern District of California (the “District Court”) against the Company alleging violations of federal and state antitrust laws and California’s unfair competition law based upon the Company’s operation of its App Store. On September 10, 2021, the District Court ruled in favor of the Company with respect to nine out of the ten counts included in Epic’s claim. The District Court found that certain provisions of the Company’s App Store Review Guidelines violate California’s unfair competition law and issued an injunction enjoining the Company from prohibiting developers from including in their apps external links that direct customers to purchasing mechanisms other than Apple in-app purchasing. The injunction applies to apps on the U.S. storefront of the iOS and iPadOS App Store. On April 24, 2023, the U.S. Court of Appeals for the Ninth Circuit (the “Circuit Court”) affirmed the District Court’s ruling. On June 7, 2023, the Company and Epic filed petitions with the Circuit Court requesting further review of the decision. On June 30, 2023, the Circuit Court denied both petitions. On July 17, 2023, the Circuit Court granted Apple’s motion to stay enforcement of the injunction pending appeal to the U.S. Supreme Court. If the U.S. Supreme Court denies Apple’s petition, the stay of the injunction will expire."
+      },
+      "new": {
+        "source": "AAPL-2024-09-28 Item 3, section line 4",
+        "text": "On March 21, 2024, the U.S. Department of Justice (the “DOJ”) and a number of state and district attorneys general filed a civil antitrust lawsuit in the U.S. District Court for the District of New Jersey against the Company alleging monopolization or attempted monopolization in the markets for “performance smartphones” and “smartphones” in violation of U.S. antitrust laws. The DOJ is seeking equitable relief to redress the alleged anticompetitive behavior. In addition, various civil litigation matters have been filed in state and federal courts in the U.S. alleging similar violations of U.S. antitrust laws and seeking monetary damages and other nonmonetary relief. The Company believes it has substantial defenses and intends to vigorously defend itself."
+      }
+    },
+    {
+      "id": "N3",
+      "kind": "real",
+      "expected": "no-match",
+      "why": "Boilerplate-heavy risk headings: both start \"The Company's business, results of operations and financial condition\", but one is about lawsuits and the other about product improvement.",
+      "old": {
+        "source": "AAPL-2023-09-30 Item 1A, section line 79",
+        "text": "The Company’s business, results of operations and financial condition could be adversely impacted by unfavorable results of legal proceedings or government investigations."
+      },
+      "new": {
+        "source": "AAPL-2024-09-28 Item 1A, section line 26",
+        "text": "The Company’s business, results of operations and financial condition depend substantially on the Company’s ability to continually improve its products and services to maintain their functional and design advantages. There can be no assurance the Company will be able to continue to provide products and services that compete effectively."
+      }
+    },
+    {
+      "id": "N4",
+      "kind": "real",
+      "expected": "no-match",
+      "why": "Boilerplate-heavy template, different subject: Greater China vs Japan net sales (both FY2023, same sentence template). I expect a high bag-of-words similarity here and this label may disagree with the 0.50 threshold. Inside a section the greedy order should still pair China with China first.",
+      "old": {
+        "source": "AAPL-2023-09-30 Item 7, section line 41",
+        "text": "Greater China net sales decreased 2% or $1.6 billion during 2023 compared to 2022. The weakness in the renminbi relative to the U.S. dollar accounted for more than the entire year-over-year decrease in Greater China net sales, which consisted primarily of lower net sales of Mac and iPhone."
+      },
+      "new": {
+        "source": "AAPL-2023-09-30 Item 7, section line 43",
+        "text": "Japan net sales decreased 7% or $1.7 billion during 2023 compared to 2022. The weakness in the yen relative to the U.S. dollar accounted for more than the entire year-over-year decrease in Japan net sales, which consisted primarily of lower net sales of iPhone, Wearables, Home and Accessories and Mac."
+      }
+    },
+    {
+      "id": "N5",
+      "kind": "made-up",
+      "expected": "no-match",
+      "why": "Nothing but stop words, and different: similarity is 0 by definition, so no match.",
+      "old": {
+        "source": "made up",
+        "text": "It is what it is."
+      },
+      "new": {
+        "source": "made up",
+        "text": "It was what it was."
+      }
+    }
+  ]
+}

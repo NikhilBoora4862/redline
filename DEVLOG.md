@@ -217,3 +217,29 @@ One entry per work session: date, what was built, what broke, what's next.
 
 **Next**
 - Commit the Phase 3 tests and fixtures first, show the hand-labelled pairs, and stop before writing engine code.
+
+## 2026-12-07: Phase 3 tests first (no engine code yet)
+
+**Built (tests and fixtures only)**
+- `tests/fixtures/phase3/labelled-pairs.json`: 23 hand-labelled paragraph pairs (8 unchanged, 10 reworded, 5 no match), 19 of them real text from Apple and Tesla filings. Labels were written by reading the text, before any similarity code existed. The pairs include a year-only change, reordered wording and sentences, boilerplate-heavy text and unrelated legal paragraphs. Status: AWAITING REVIEW by Nikhil.
+- `tests/fixtures/phase3/expected-sections.json`: expected results for the two real consecutive-year pairs (Apple FY2024/FY2023 and Tesla FY2025/FY2024): states, scores, counts and named paragraphs, plus the three timing pairs. Also AWAITING REVIEW.
+- Unit tests, TODO until their module exists:
+  - `thresholds`: pins 0.95, 0.50, 40 and 6 decimals; checks no other engine file writes those numbers; checks the labels at the boundaries.
+  - `normalize`: 35 cases, plus the stop-word list must equal PLAN.md's.
+  - `similarity`, including texts that are empty after stop words are removed.
+  - `score`: half-up rounding and the five worked examples.
+  - `paragraphs`, `paragraph-match` (including an every-pair comparison on random sections), `word-diff` and `compare` (every pair of statuses, plus made-up filings).
+  - `labelled-pairs` and `panel-text`.
+- `sidepanel-safety`: side panel and popup code never turns filing text into HTML. It passes now.
+- `npm run test:phase3`: the acceptance test on the real pairs, with timings (reported, not pass/fail). `test:phase2` now runs only the Phase 2 file.
+- PLAN.md: a month name on its own is not a date, so "may" stays a word.
+
+**Results**
+- `npm test`: 419 tests, 224 pass, 195 TODO, 0 fail. `test:phase2` 3/3 pass. `test:phase3`: 9 TODO.
+
+**Broke / notes**
+- Apple FY2024 split last year's "Many of the Company's operations" paragraph into three. One-to-one pairing will show two of the pieces as added. The expectations say so, rather than hiding it.
+- Pair N4 (Greater China vs Japan net sales, same sentence template) is labelled "no match" by meaning. Bag-of-words similarity may put it above 0.50. If so, the rule is to stop and show Nikhil, not to change the label or the threshold.
+
+**Next**
+- Nikhil skims the 23 labelled pairs. Then the engine modules, starting with thresholds, normalize and similarity.

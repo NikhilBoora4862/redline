@@ -1,0 +1,218 @@
+{
+  "about": "Expected Phase 3 results on the two real consecutive-year pairs in the test set, written by reading the filings before any matcher code existed. score: a number (exact), \"above 0\", \"any\" (a whole number 0-100) or null (no score). Paragraphs are found by the start of their text. If a result differs, stop and show Nikhil; never edit an expectation to make it pass.",
+  "status": "AWAITING REVIEW",
+  "cases": [
+    {
+      "current": "AAPL-2024-09-28",
+      "prior": "AAPL-2023-09-30",
+      "item": "3",
+      "state": "compared",
+      "score": "above 0",
+      "counts": {
+        "unchanged": 1,
+        "reworded": 1,
+        "added": 2,
+        "deleted": 1,
+        "moved": 0
+      },
+      "paragraphs": [
+        {
+          "label": "added",
+          "newStartsWith": "Digital Markets Act Investigations",
+          "why": "New EU investigation; its short heading merges into the paragraph."
+        },
+        {
+          "label": "added",
+          "newStartsWith": "Department of Justice Lawsuit",
+          "why": "New DOJ antitrust lawsuit."
+        },
+        {
+          "label": "reworded",
+          "newStartsWith": "Epic Games",
+          "oldStartsWith": "Epic Games",
+          "moved": false,
+          "why": "Same case; appeal history replaced with 2024 compliance filings."
+        },
+        {
+          "label": "deleted",
+          "oldStartsWith": "Masimo",
+          "why": "The Masimo ITC matter is no longer described."
+        },
+        {
+          "label": "unchanged",
+          "newStartsWith": "Other Legal Proceedings",
+          "oldStartsWith": "Other Legal Proceedings",
+          "moved": false,
+          "minorEdits": true,
+          "why": "Only 2023 became 2024."
+        }
+      ]
+    },
+    {
+      "current": "AAPL-2024-09-28",
+      "prior": "AAPL-2023-09-30",
+      "item": "1A",
+      "state": "compared",
+      "score": "above 0",
+      "paragraphs": [
+        {
+          "label": "reworded",
+          "newStartsWith": "The Company’s business can be impacted by political events",
+          "oldStartsWith": "The Company’s business can be impacted by political events",
+          "why": "war became geopolitical tensions, conflict."
+        },
+        {
+          "label": "reworded",
+          "newStartsWith": "Political events, trade and other international disputes, geopolitical",
+          "oldStartsWith": "Political events, trade and other international disputes, war",
+          "why": "Clause cut, words swapped."
+        },
+        {
+          "label": "reworded",
+          "newStartsWith": "Many of the Company’s operations and facilities",
+          "oldStartsWith": "Many of the Company’s operations and facilities",
+          "why": "The paragraph was cut and split; it pairs with its rewritten first part."
+        },
+        {
+          "label": "added",
+          "newStartsWith": "Following any interruption to its business",
+          "why": "Split out of last year's \"Many of the Company's operations\" paragraph. One-to-one matching shows it as added (a known limit of paragraph pairing)."
+        },
+        {
+          "label": "added",
+          "newStartsWith": "Changes or additions to the Company’s supply chain",
+          "why": "Split out of last year's \"Substantially all of the Company's manufacturing\" paragraph; shown as added for the same reason."
+        },
+        {
+          "label": "deleted",
+          "oldStartsWith": "While the Company maintains insurance coverage for certain types of losses",
+          "why": "Near-duplicate boilerplate of the insurance-for-claims sentence, which pairs with its identical copy first, so this one is left over and deleted."
+        },
+        {
+          "label": "deleted",
+          "oldStartsWith": "Except as described in Part I, Item 3 of this Form 10-K",
+          "why": "Removed in FY2024."
+        },
+        {
+          "label": "unchanged",
+          "newStartsWith": "The Company relies on access to third-party intellectual property",
+          "oldStartsWith": "The Company relies on access to third-party intellectual property",
+          "minorEdits": true,
+          "why": "Only a comma was added."
+        },
+        {
+          "label": "unchanged",
+          "newStartsWith": "While the Company maintains insurance coverage for certain types of claims",
+          "oldStartsWith": "While the Company maintains insurance coverage for certain types of claims",
+          "minorEdits": false,
+          "why": "Identical."
+        }
+      ]
+    },
+    {
+      "current": "AAPL-2024-09-28",
+      "prior": "AAPL-2023-09-30",
+      "item": "7",
+      "state": "compared",
+      "score": "any",
+      "paragraphs": [
+        {
+          "label": "unchanged",
+          "newStartsWith": "In May 2024, the Company announced a new share repurchase program",
+          "oldStartsWith": "In May 2023, the Company announced a new share repurchase program",
+          "moved": true,
+          "minorEdits": true,
+          "why": "Numbers only; moved from Fiscal Year Highlights to the end, under Capital Return Program."
+        },
+        {
+          "label": "unchanged",
+          "newStartsWith": "Fiscal Period",
+          "oldStartsWith": "Fiscal Period",
+          "moved": true,
+          "why": "Same facts with the clause order swapped; moved after the product announcements."
+        },
+        {
+          "label": "unchanged",
+          "newStartsWith": "The Company also issues unsecured short-term promissory notes",
+          "oldStartsWith": "The Company also issues unsecured short-term promissory notes",
+          "moved": false,
+          "minorEdits": true,
+          "why": "Date and amount only."
+        }
+      ]
+    },
+    {
+      "current": "AAPL-2024-09-28",
+      "prior": "AAPL-2023-09-30",
+      "item": "1C",
+      "state": "new-section",
+      "score": null,
+      "why": "Last year's Item 1C only said \"Not applicable\" (not-required): New section, no score."
+    },
+    {
+      "current": "TSLA-2025-12-31",
+      "prior": "TSLA-2024-12-31",
+      "item": "1C",
+      "state": "compared",
+      "score": 0,
+      "counts": {
+        "reworded": 0,
+        "added": 0,
+        "deleted": 0,
+        "moved": 0
+      },
+      "why": "Only \"2024\" became \"2025\" and \"15\" became \"16\"; the page numbers 27 and 28 inside the section are removed. Every paragraph unchanged, score 0."
+    },
+    {
+      "current": "TSLA-2025-12-31",
+      "prior": "TSLA-2024-12-31",
+      "item": "3",
+      "state": "pointer-only",
+      "score": null,
+      "why": "Pointer-only in both years (\"see Note ...\"): no score."
+    },
+    {
+      "current": "TSLA-2025-12-31",
+      "prior": "TSLA-2024-12-31",
+      "item": "1A",
+      "state": "compared",
+      "score": "any"
+    },
+    {
+      "current": "TSLA-2025-12-31",
+      "prior": "TSLA-2024-12-31",
+      "item": "7",
+      "state": "compared",
+      "score": "any"
+    }
+  ],
+  "timing": [
+    {
+      "name": "Tesla FY2025 vs FY2024, all four sections",
+      "current": "TSLA-2025-12-31",
+      "prior": "TSLA-2024-12-31",
+      "items": [
+        "1A",
+        "1C",
+        "3",
+        "7"
+      ]
+    },
+    {
+      "name": "Great Southern MD&A FY2025 vs FY2019",
+      "current": "GSBC-2025-12-31",
+      "prior": "GSBC-2019-12-31",
+      "items": [
+        "7"
+      ]
+    },
+    {
+      "name": "PTC Therapeutics FY2020 Item 1A vs CoreWeave FY2025 Item 1A (different companies: worst case)",
+      "current": "CRWV-2025-12-31",
+      "prior": "PTCT-2020-12-31",
+      "items": [
+        "1A"
+      ]
+    }
+  ]
+}

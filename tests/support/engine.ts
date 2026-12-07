@@ -3,7 +3,7 @@
  * loadEngine(), and passes until(name) as its test options:
  *   - while extension/src/engine/<name>.ts does not exist, the tests are reported as TODO;
  *   - as soon as the file exists, they run as normal tests and must pass.
- * The interfaces below are the approved engine API (Phase 2 plan, 2026-12-07).
+ * The interfaces below are the approved engine API (Phase 2 and Phase 3 plans, 2026-12-07).
  */
 import { existsSync } from 'node:fs';
 import { join } from 'node:path';
@@ -11,7 +11,23 @@ import { pathToFileURL } from 'node:url';
 
 const ENGINE_DIR = join(import.meta.dirname, '..', '..', 'extension', 'src', 'engine');
 
-export type EngineName = 'decode' | 'text-lines' | 'headings' | 'section-end' | 'classify' | 'layout' | 'sections';
+export type EngineName =
+  | 'decode'
+  | 'text-lines'
+  | 'headings'
+  | 'section-end'
+  | 'classify'
+  | 'layout'
+  | 'sections'
+  // Phase 3
+  | 'thresholds'
+  | 'normalize'
+  | 'similarity'
+  | 'paragraphs'
+  | 'paragraph-match'
+  | 'word-diff'
+  | 'score'
+  | 'compare';
 
 export function engineExists(name: EngineName): boolean {
   return existsSync(join(ENGINE_DIR, `${name}.ts`));
@@ -68,4 +84,158 @@ export type SectionResults =
   | { flagged: true; reason: 'cross-reference-layout' };
 export interface SectionsModule {
   findSections(lines: readonly string[], reportDate: string): SectionResults;
+}
+
+// ---------------------------------------------------------------- Phase 3: matcher, change scores, side panel
+
+/** The fixed thresholds (PLAN.md Exact definitions). One place only: extension/src/engine/thresholds.ts. */
+export interface ThresholdsModule {
+  UNCHANGED_MIN_SIMILARITY: number;
+  MATCH_MIN_SIMILARITY: number;
+  MIN_PARAGRAPH_CHARS: number;
+  SIMILARITY_DECIMALS: number;
+}
+export interface NormalizeModule {
+  /** Normalized text as a token sequence (PLAN.md "Normalized text"); stop words are kept here. */
+  normalizeTokens(text: string): string[];
+  /** The fixed stop-word list (PLAN.md "Stop words"). */
+  STOP_WORDS: ReadonlySet<string>;
+}
+export interface SimilarityModule {
+  /** PLAN.md "Similarity" for two normalized token sequences, rounded to 6 decimal places. */
+  similarity(a: readonly string[], b: readonly string[]): number;
+}
+export interface Paragraph {
+  /** Display text: the section lines that make up the paragraph, joined with '\n'. */
+  text: string;
+  tokens: string[];
+}
+export interface ParagraphsModule {
+  /**
+   * sectionLines: the section's lines, item heading first (FoundSection.text split on '\n').
+   * lineCounts: how often each exact line appears in the whole filing (countLines), for running headers.
+   */
+  buildParagraphs(sectionLines: readonly string[], lineCounts: ReadonlyMap<string, number>): Paragraph[];
+}
+export type PairLabel = 'unchanged' | 'reworded';
+export interface MatchedPair {
+  oldIndex: number;
+  newIndex: number;
+  similarity: number;
+  label: PairLabel;
+  /** Identical after normalization (similarity 1 before any cosine). */
+  sameNormalized: boolean;
+  /** Outside the longest run of matches kept in the same order (PLAN.md "Moved"). */
+  moved: boolean;
+}
+export interface MatchOutcome {
+  /** Sorted by newIndex. */
+  pairs: MatchedPair[];
+  /** New-year paragraph indexes with no match, ascending. */
+  added: number[];
+  /** Old-year paragraph indexes with no match, ascending. */
+  deleted: number[];
+}
+export interface ParagraphMatchModule {
+  /** unchanged at >= 0.95, reworded at >= 0.50, otherwise null (no match). */
+  pairLabel(similarity: number): PairLabel | null;
+  matchParagraphs(oldParagraphs: readonly { tokens: readonly string[] }[], newParagraphs: readonly { tokens: readonly string[] }[]): MatchOutcome;
+}
+export interface WordDiffPart {
+  op: 'equal' | 'delete' | 'insert';
+  text: string;
+}
+export interface WordDiffModule {
+  /** equal + delete parts rebuild oldText exactly; equal + insert parts rebuild newText exactly. */
+  wordDiff(oldText: string, newText: string): WordDiffPart[];
+}
+export interface ScoreModule {
+  /** 100 x (1 - similarity), from the 6-decimal similarity in whole millionths, rounded half up. */
+  changeScore(similarity: number): number;
+}
+
+export type SectionStatus = 'present' | 'not-required' | 'pointer' | 'absent';
+export type SectionState =
+  | 'compared'
+  | 'new-section'
+  | 'pointer-only'
+  | 'not-required'
+  | 'absent'
+  | 'required-but-missing'
+  | 'not-in-this-year';
+export interface DisplayParagraph {
+  /** 'new' is a paragraph of a New section, shown as plain text. */
+  kind: 'unchanged' | 'reworded' | 'added' | 'deleted' | 'new';
+  oldText: string | null;
+  newText: string | null;
+  moved: boolean;
+  /** Unchanged, identical after normalization, but the original text differs (numbers, dates or punctuation). */
+  minorEdits: boolean;
+  similarity: number | null;
+  /** Word diff when both texts exist and differ, otherwise null. */
+  diff: WordDiffPart[] | null;
+}
+export interface ParagraphCounts {
+  unchanged: number;
+  reworded: number;
+  added: number;
+  deleted: number;
+  moved: number;
+}
+export interface SectionComparison {
+  item: ItemId;
+  state: SectionState;
+  /** Whole number 0-100 for 'compared', otherwise null. */
+  score: number | null;
+  currentStatus: SectionStatus;
+  priorStatus: SectionStatus;
+  /** The section text without its heading words, for each year whose section is pointer-only. */
+  pointerText: { current: string | null; prior: string | null };
+  /**
+   * 'compared': every paragraph in display order (this year's order; a deleted paragraph comes right after the
+   * paragraph paired with the closest earlier old paragraph, or first if there is none).
+   * 'new-section': this year's paragraphs, kind 'new'. Otherwise empty.
+   */
+  paragraphs: DisplayParagraph[];
+  /** For 'compared' only. */
+  counts: ParagraphCounts | null;
+}
+export interface FilingInput {
+  lines: readonly string[];
+  reportDate: string;
+}
+export type Comparison =
+  | { kind: 'flagged'; which: 'current' | 'prior' | 'both' }
+  | { kind: 'compared'; sections: Record<ItemId, SectionComparison> };
+export interface CompareModule {
+  /** PLAN.md "New section" rules (a)-(d). requiredButMissing: this year's Item 1C is absent though required. */
+  sectionState(current: SectionStatus, prior: SectionStatus, requiredButMissing: boolean): SectionState;
+  compareFilings(current: FilingInput, prior: FilingInput): Comparison;
+}
+
+// ---------------------------------------------------------------- non-engine modules written test-first
+
+const SRC_DIR = join(import.meta.dirname, '..', '..', 'extension', 'src');
+
+/** Like until(), for a module elsewhere in extension/src, such as 'sidepanel/panel-text'. */
+export function untilSource(...paths: string[]): { todo?: string } {
+  const missing = paths.filter((p) => !existsSync(join(SRC_DIR, `${p}.ts`)));
+  return missing.length ? { todo: `not written yet: ${missing.map((p) => `extension/src/${p}.ts`).join(', ')}` } : {};
+}
+
+export async function loadSource<T>(path: string): Promise<T> {
+  return (await import(pathToFileURL(join(SRC_DIR, `${path}.ts`)).href)) as T;
+}
+
+export interface PanelTextModule {
+  NOT_ADVICE: string;
+  sectionTitle(item: ItemId): string;
+  headerText(company: string, currentReportDate: string, priorReportDate: string): string;
+  scoreText(score: number): string;
+  countsText(counts: ParagraphCounts): string;
+  flaggedText(company: string, which: 'current' | 'prior' | 'both', currentReportDate: string, priorReportDate: string): string;
+  sectionStateText(
+    state: Exclude<SectionState, 'compared'>,
+    ctx: { company: string; item: ItemId; currentReportDate: string; pointerText?: { current: string | null; prior: string | null } },
+  ): string;
 }
