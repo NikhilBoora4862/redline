@@ -141,4 +141,22 @@ describe('SecClient', () => {
     const s = setup([ok('<html>not json</html>')]);
     await assert.rejects(s.client.getJson(URL_A, 1000), (e: unknown) => e instanceof SecError && e.kind === 'bad-data');
   });
+
+  test('a custom reader turns the response into text, and its result is what gets cached', async () => {
+    const bytes = new Uint8Array([0x63, 0x61, 0x66, 0xe9]); // "café" in windows-1252, not valid UTF-8
+    const s = setup([() => new Response(bytes, { status: 200, headers: { 'Content-Type': 'text/html' } })]);
+    const seen: (string | null)[] = [];
+    const read = async (res: Response) => {
+      seen.push(res.headers.get('content-type'));
+      return new TextDecoder('windows-1252').decode(await res.arrayBuffer());
+    };
+    const url = 'https://www.sec.gov/Archives/edgar/data/1/000000000000000001/doc.htm';
+    const r = await s.client.getText(url, Infinity, read);
+    assert.equal(r.body, 'café');
+    assert.deepEqual(seen, ['text/html']);
+    const again = await s.client.getText(url, Infinity, read);
+    assert.equal(again.body, 'café');
+    assert.equal(again.fromCache, true);
+    assert.equal(s.calls.length, 1);
+  });
 });

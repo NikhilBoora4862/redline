@@ -91,14 +91,18 @@ export class SecClient {
     this.#sleep = opts.sleep ?? ((ms) => new Promise((r) => setTimeout(r, ms)));
   }
 
-  async getText(url: string, ttlMs: number): Promise<TextResult> {
+  /**
+   * read turns a successful response into text; the default is res.text(). Filing documents pass a reader that
+   * decodes the raw bytes with decodeFiling, so the extension reads them exactly as the tests do.
+   */
+  async getText(url: string, ttlMs: number, read: (res: Response) => Promise<string> = (res) => res.text()): Promise<TextResult> {
     assertAllowedUrl(url);
     const cached = await this.#cache.get(url).catch(() => undefined);
     if (cached && this.#now() - cached.fetchedAt < ttlMs) {
       return { body: cached.body, fromCache: true, stale: false };
     }
     try {
-      const body = await this.#fetchWithRetry(url);
+      const body = await this.#fetchWithRetry(url, read);
       await this.#cache.put({ key: url, body, fetchedAt: this.#now() }).catch(() => undefined);
       return { body, fromCache: false, stale: false };
     } catch (err) {
@@ -119,7 +123,7 @@ export class SecClient {
     }
   }
 
-  async #fetchWithRetry(url: string): Promise<string> {
+  async #fetchWithRetry(url: string, read: (res: Response) => Promise<string>): Promise<string> {
     for (let attempt = 0; ; attempt++) {
       const res = await this.#limiter.run(async () => {
         this.requestCount += 1;
@@ -131,7 +135,7 @@ export class SecClient {
       });
       if (res.ok) {
         try {
-          return await res.text();
+          return await read(res);
         } catch {
           throw new SecError('network', TEXT.network);
         }

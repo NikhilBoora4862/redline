@@ -59,6 +59,15 @@ button {
   color: #fff;
 }
 
+.primary {
+  margin-top: 10px;
+  padding: 6px 12px;
+  border: 0;
+  border-radius: 6px;
+  background: var(--accent);
+  color: #fff;
+}
+
 #go:disabled {
   opacity: 0.6;
   cursor: default;

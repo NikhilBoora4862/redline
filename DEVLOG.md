@@ -314,3 +314,40 @@ One entry per work session: date, what was built, what broke, what's next.
 - `npm test`: 476 tests, 452 pass, 0 fail, 24 TODO (side panel text). `test:phase2`: 3/3. `test:phase3`: 8 of 9.
 - Apple 7's Fiscal Period paragraph is now found by the unchanged check: unchanged, moved. Apple 7's counts moved slightly (reworded 21 → 23, added 5 → 6, deleted 7 → 6); none of these counts is an expectation. No other expectation changed.
 - The one remaining failure is the Apple 1A "score above 0" expectation: the score is 0 (similarity 0.997555), shown as "under 1". Waiting for Nikhil's OK to change that expectation.
+
+## 2026-12-07: side panel (end of session)
+
+**Built**
+- `sidepanel/panel-text.ts`: all side panel wording. Its 24 tests pass.
+- `background/compare-service.ts`: ticker → Phase 1 lookup → both 10-K documents → `compareFilings`.
+  - Documents go through the SEC client: cached forever, rate-limited to 2/s, decoded by `decodeFiling` through a new `read` hook in `SecClient.getText` (tested).
+  - Finished comparisons are cached in IndexedDB under `comparison:<COMPARISON_VERSION>:<current accession>:<prior accession>` (D7). `COMPARISON_VERSION = 'phase3-1'` lives in config.ts.
+  - No-pair results (for example XOM's successor case) pass the Phase 1 message through without downloading anything.
+  - Tests written first (6).
+- Service worker: new `{type: 'compare'}` message.
+- Side panel UI (textContent and text nodes only), showing:
+  - a header and links to both reports on SEC.gov;
+  - one card per section, with the score ("under 1" rule), counts with zeros included, and state messages;
+  - each paragraph with labels as words and an inline word diff (`<del>` and `<ins>`);
+  - identical unchanged paragraphs folded behind "Show N unchanged paragraphs";
+  - "Compared in X s"; and the not-advice footer.
+- Popup: a "Compare in side panel" button for a found pair. It opens the panel with `?ticker=`, or messages a panel that is already open. No new permissions.
+
+**Results**
+- `npm test`: 483/483. Typecheck clean. Build OK.
+- `test:phase2`: 3/3.
+- `test:phase3`: 8/9. The remaining failure is the Apple 1A "score above 0" expectation (actual 0, similarity 0.997555, shown as "under 1"). Waiting for Nikhil.
+- Read-only score table: only 2 consecutive-year pairs exist among the 50 fixtures (AAPL 2023→2024, TSLA 2024→2025). The same-company table (14 pairs, gaps of 1 to 6 years) was reported for context. Nothing was changed based on it.
+
+**Not yet verified**
+- The side panel has not been tried in Chrome. Manual check needed:
+  - load `extension/dist` and run AAPL, TSLA, XOM and BRK-B from the popup and from the panel's own box;
+  - confirm the Network tab shows only https://www.sec.gov and https://data.sec.gov;
+  - confirm a second run says "(saved comparison)";
+  - confirm `sidePanel.setOptions` accepts the `?ticker=` path.
+
+**Next**
+- Nikhil's decisions:
+  - the Apple 1A score expectation;
+  - whether the score scale needs adjusting, given the table.
+- The manual Chrome check, then close Phase 3.

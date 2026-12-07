@@ -1,3 +1,5 @@
+import type { Comparison } from '../engine/compare.ts';
+
 /** One filing from the SEC's filing history. Dates are YYYY-MM-DD. */
 export interface Filing {
   form: string;
@@ -55,3 +57,21 @@ export interface LookupRequest {
 export type LookupResponse =
   | { ok: true; result: MatchResult; stale: boolean }
   | { ok: false; message: string };
+
+/** Side panel -> service worker: compare this year's and last year's 10-K. */
+export interface CompareRequest {
+  type: 'compare';
+  ticker: string;
+}
+
+/** Service worker -> side panel. */
+export type CompareResponse =
+  | { ok: true; kind: 'comparison'; match: Extract<MatchResult, { kind: 'pair' }>; comparison: Comparison; fromCache: boolean; stale: boolean }
+  | { ok: true; kind: 'no-pair'; result: Extract<MatchResult, { kind: 'no-pair' }>; stale: boolean }
+  | { ok: false; message: string };
+
+/** Popup -> side panel (when it is already open): show this ticker. */
+export interface PanelShowRequest {
+  type: 'panel-show';
+  ticker: string;
+}
