@@ -52,3 +52,21 @@ One entry per work session: date, what was built, what broke, what's next.
 **Next**
 - Manual Chrome test of the built extension, including `chrome.declarativeNetRequest.testMatchOutcome` for the header rule.
 - Phase 2: section finder for Items 1A, 1C, 3 and 7, with 50 test 10-Ks and their expected section boundaries.
+
+## 2026-12-07: Chrome check and Phase 2 filing list (proposal only)
+
+**Built**
+- Nothing in the repo yet. Phase 1's manual Chrome test passed (reported by Nikhil), including the declarativeNetRequest User-Agent rule check.
+- Proposed 50 test 10-Ks for Phase 2. Every one was downloaded from EDGAR and checked (2 requests per second, project User-Agent, scratch cache only).
+
+**Broke / surprises**
+- Real layout traps in the proposed set:
+  - MSFT FY2025 renders its heading as "CY BERSECURITY".
+  - JPM FY2025's Item 1C is a one-line pointer to MD&A pages.
+  - Citigroup FY2023 and GE FY2024 use cross-reference indexes instead of item headings.
+  - IBM and Progressive incorporate MD&A by reference to their annual reports.
+  - Vanjia FY2023 has no Item 1C although it was required.
+- Wrong assumption corrected: Exxon and Chevron do not combine "Items 1 and 2".
+
+**Next**
+- Waiting for approval of the 50-filing list. Then: draft UNVERIFIED boundaries, build tests/review.html, Nikhil reviews all 50, then the section finder.
