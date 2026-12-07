@@ -201,3 +201,19 @@ One entry per work session: date, what was built, what broke, what's next.
 
 **Next**
 - Phase 3 (matcher, change scores, side panel): propose the plan and wait for approval. The side panel needs plain-English text for flagged filings, pointer-only sections and a missing required Item 1C.
+
+## 2026-12-07: Phase 3 plan approved; definitions written down
+
+**Decisions (approved by Nikhil, with D1–D8 as proposed plus his changes)**
+- PLAN.md "Exact definitions" now records the Phase 3 rules, so they survive a context reset:
+  - **D1, score rounding and worked examples.** The section score is rounded half up (12.5 becomes 13; Python's `round()` would give 12, so the pipeline must not use it), computed from the 6-decimal similarity in whole millionths. Five worked examples: same text → 0; "supply risk" vs "tariff exposure" → 100; "risk risk supply" vs "risk supply supply" → 0.8 → 20; 7 of 8 words shared → 0.875 → 13; "Revenue grew 5% to $383 billion in 2023." vs "...7% to $391 billion in 2024." → 0.
+  - **D2, stop words.** A fixed list of 115 English stop words is removed only when a cosine is computed, for both paragraph matching and the section score. Negations and modal verbs (no, not, may, could, will...) are kept. No stemming. Numbers and dates stay as placeholder tokens (`_date_`, `_money_`, `_pct_`, `_num_`) and are never dropped. Two texts identical after normalization have similarity 1 before any cosine is computed. A text with no tokens left after stop words are removed has similarity 0 with anything it isn't identical to (tested).
+  - **D3, moved.** A matched paragraph is moved when it is outside the longest run of matches that keeps the same order in both years (a longest increasing subsequence; ties keep the earliest of this year's paragraphs).
+  - **D4, one year missing.** Per-section rules for this year's and last year's status (present, not required, pointer-only, absent): New section when last year was absent or not required; "not in this year's report" when this year is missing but last year had it; pointer-only in either year means no score; a flagged filing in either year flags the whole comparison. Only "compared" sections get a score.
+- **D5:** no season percentile until Phase 5. **D6:** the SEC.gov page button is not in Phase 3. **D7:** finished comparisons are cached in IndexedDB, keyed by both accession numbers and an engine version. **D8:** about 20 hand-labelled paragraph pairs, shown to Nikhil before the matcher is written.
+- **Thresholds stay fixed** at 0.95 (unchanged) and 0.50 (match), in one constants file with a test that fails if they change. If a hand-labelled pair disagrees with them, stop and show Nikhil; never adjust them.
+- The hand-labelled pairs include adversarial cases: a year-only change, a reordered paragraph, boilerplate-heavy text and two unrelated legal paragraphs.
+- Manual checklist fix: the Network tab should show only https://www.sec.gov and https://data.sec.gov.
+
+**Next**
+- Commit the Phase 3 tests and fixtures first, show the hand-labelled pairs, and stop before writing engine code.
