@@ -20,6 +20,10 @@ In development. See PLAN.md for the phases. Phase 1 is done: type a ticker and R
 - **Sections without an item heading.** Some large companies lay out their 10-K as an annual report with a cross-reference index instead of "Item 7" style headings. Citigroup's MD&A (Management's Discussion and Analysis) is split across several page ranges with no heading of its own, so Redline treats it as pointing elsewhere and gives it no change score.
 - **Back-to-back years only.** If a company changed its fiscal year or skipped a year, Redline says so instead of comparing reports that cover different periods.
 
+## Third-party code
+
+The extension includes htmlparser2 (MIT license, by Chris Winberry and Felix Böhm) and the HTML entity decoder from entities (BSD-2-Clause license, by Felix Böhm) to read the text of filings. Both run only inside your browser and make no network requests or data collection of their own. Their license files ship with the extension in `vendor/`.
+
 ## Development
 
 Requires Node.js 22.18 or later.

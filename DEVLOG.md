@@ -117,3 +117,34 @@ One entry per work session: date, what was built, what broke, what's next.
 
 **Next**
 - HTML parser proposal and the `trimSectionEnd` interface, for approval. Nothing is installed until approved.
+
+## 2026-12-07: HTML parser decision (htmlparser2)
+
+**Decision.** Redline reads filing HTML with **htmlparser2 12.0.0**, pinned exactly. It is the one runtime dependency, approved by Nikhil today.
+
+**Why we need a parser at all.** A 10-K is a large HTML page. To find "Item 1A. Risk Factors" and where it ends, the extension first has to turn that HTML into plain lines of text. That means knowing which tags start a new paragraph, decoding codes like `&amp;` and `&#8217;`, and skipping hidden parts.
+
+**Why not DOMParser, the browser's own parser.** The extension's background work runs in a Chrome *service worker*. A service worker is a script with no web page attached, so it has none of the page tools: no `document`, no `DOMParser`, no HTML layout. Calling DOMParser there just fails. Chrome's workaround is an "offscreen document", a hidden page. It needs an extra permission and would make parsing happen in a different place from where our tests run.
+
+**Why the parser must be the same one the tests use.** Our tests run in Node on a laptop, not inside Chrome. If the tests used one parser and the extension another, a passing test would prove nothing about what users get. Two parsers split and decode text in slightly different ways, and a different line split moves every section boundary. htmlparser2 is plain JavaScript that needs neither Node nor a browser page, so the exact same code runs in `npm test` and in the extension.
+
+**Why htmlparser2 over the others.**
+- It reads a filing as a stream of "tag opened / text / tag closed" events, the same way our reviewed Python drafts were made. It does not build the whole page in memory, which matters for 15 MB filings.
+- About 144 KB ships.
+- parse5 builds the whole page tree. linkedom, cheerio and jsdom imitate a browser page and are much heavier; jsdom only runs in Node. A hand-written parser would carry the risk of entity and broken-HTML bugs.
+
+**What was installed and what ships.**
+- `npm install` added htmlparser2 plus 5 packages it lists: domhandler, domutils, domelementtype, dom-serializer and a second copy of entities. That is one more than I told Nikhil (I missed dom-serializer).
+- Only 8 files ship: htmlparser2's Parser and Tokenizer, and the entity decoder from entities 8.1.0. They are in `extension/dist/vendor/`, each package with its LICENSE file (MIT and BSD-2-Clause).
+- `npm audit`: 0 vulnerabilities.
+
+**Build and test.**
+- `scripts/build.mjs` copies the vendored files and rewrites package names to relative paths, because Chrome can't load npm package names. It refuses any other package, or any htmlparser2 export besides `Parser`.
+- `tests/unit/build.test.ts` builds into a temporary folder and checks four things:
+  - every import is a relative path to a file inside the build;
+  - exactly the two packages ship, each with its license;
+  - the vendored code uses no Node or DOM features and makes no network calls;
+  - the vendored parser loads from the build and decodes text.
+- README.md and PRIVACY.md now have a "Third-party code" line.
+
+**Next.** The section finder plan, tests first, for approval.
