@@ -74,9 +74,10 @@
           "why": "The paragraph was cut and split; it pairs with its rewritten first part."
         },
         {
-          "label": "added",
+          "label": "reworded",
           "newStartsWith": "Following any interruption to its business",
-          "why": "Split out of last year's \"Many of the Company's operations\" paragraph. One-to-one matching shows it as added (a known limit of paragraph pairing)."
+          "oldStartsWith": "While the Company maintains insurance coverage for certain types of losses",
+          "why": "FY2024's paragraph ends with FY2023's standalone sentence \"While the Company maintains insurance coverage for certain types of losses, such insurance coverage may be insufficient to cover all losses that may arise.\" word for word, so the two pair (0.61). Changed 2026-12-07 with Nikhil's approval: a labelling error found by reading the full text, not tuned to the output. Was: added (split out of last year's \"Many of the Company's operations\" paragraph)."
         },
         {
           "label": "added",
@@ -84,9 +85,10 @@
           "why": "Split out of last year's \"Substantially all of the Company's manufacturing\" paragraph; shown as added for the same reason."
         },
         {
-          "label": "deleted",
+          "label": "reworded",
+          "newStartsWith": "Following any interruption to its business",
           "oldStartsWith": "While the Company maintains insurance coverage for certain types of losses",
-          "why": "Near-duplicate boilerplate of the insurance-for-claims sentence, which pairs with its identical copy first, so this one is left over and deleted."
+          "why": "FY2024's paragraph ends with FY2023's standalone sentence \"While the Company maintains insurance coverage for certain types of losses, such insurance coverage may be insufficient to cover all losses that may arise.\" word for word, so the two pair (0.61). Changed 2026-12-07 with Nikhil's approval: a labelling error found by reading the full text, not tuned to the output. Was: deleted (near-duplicate of the insurance-for-claims sentence)."
         },
         {
           "label": "deleted",

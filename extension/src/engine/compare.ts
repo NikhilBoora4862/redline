@@ -45,6 +45,8 @@ export interface SectionComparison {
   item: SectionItem;
   state: SectionState;
   score: number | null;
+  /** The two sections' similarity for 'compared' (1 only when identical after normalization), otherwise null. */
+  similarity: number | null;
   currentStatus: SectionStatus;
   priorStatus: SectionStatus;
   pointerText: { current: string | null; prior: string | null };
@@ -157,6 +159,7 @@ function compareSection(item: SectionItem, cur: Side, pri: Side): SectionCompari
     item,
     state,
     score: null,
+    similarity: null,
     currentStatus,
     priorStatus,
     pointerText: { current: pointerTextOf(cur), prior: pointerTextOf(pri) },
@@ -173,7 +176,8 @@ function compareSection(item: SectionItem, cur: Side, pri: Side): SectionCompari
     const { paragraphs, counts } = compareParagraphs(oldP, newP);
     base.paragraphs = paragraphs;
     base.counts = counts;
-    base.score = changeScore(similarity(oldP.flatMap((p) => p.tokens), newP.flatMap((p) => p.tokens)));
+    base.similarity = similarity(oldP.flatMap((p) => p.tokens), newP.flatMap((p) => p.tokens));
+    base.score = changeScore(base.similarity);
   }
   return base;
 }

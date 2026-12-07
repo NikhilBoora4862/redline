@@ -299,3 +299,18 @@ One entry per work session: date, what was built, what broke, what's next.
 
 **Next**
 - Nikhil's decisions on these three, then the side panel.
+
+## 2026-12-07: score display rule, bullet rule, Apple 1A expectation fix
+
+**Decisions (Nikhil)**
+- Score: keep the formula. PLAN.md "Change score display": a score that rounds to 0 while the sections are not identical (similarity below 1) reads "under 1 out of 100". The added, removed, reworded and moved counts are always shown next to the score, zeros included. `SectionComparison` now carries the section similarity. Tests written first; the side-panel count test changed from "leave out zero counts" to "always show them" to match this decision.
+- **Apple 1A expectation corrected (approved by Nikhil).** This was a labelling error found by reading the full text, not tuned to the output.
+  - Old expectations: FY2024 "Following any interruption to its business..." = added; FY2023 "While the Company maintains insurance coverage for certain types of losses..." = deleted.
+  - New expectation: the two are one reworded pair (similarity 0.61).
+  - Evidence: FY2024's paragraph ends, word for word, with FY2023's standalone sentence "While the Company maintains insurance coverage for certain types of losses, such insurance coverage may be insufficient to cover all losses that may arise."
+- Bullet rule (PLAN.md "Paragraph"): a line under 40 characters starting with a bullet joins the previous paragraph, never the next. Tests written first, including Apple's "•Apple Watch Series 10; and" and "•AirPods 4.".
+
+**Results after re-running everything**
+- `npm test`: 476 tests, 452 pass, 0 fail, 24 TODO (side panel text). `test:phase2`: 3/3. `test:phase3`: 8 of 9.
+- Apple 7's Fiscal Period paragraph is now found by the unchanged check: unchanged, moved. Apple 7's counts moved slightly (reworded 21 → 23, added 5 → 6, deleted 7 → 6); none of these counts is an expectation. No other expectation changed.
+- The one remaining failure is the Apple 1A "score above 0" expectation: the score is 0 (similarity 0.997555), shown as "under 1". Waiting for Nikhil's OK to change that expectation.

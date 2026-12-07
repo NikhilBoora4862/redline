@@ -202,6 +202,8 @@ export interface SectionComparison {
   state: SectionState;
   /** Whole number 0-100 for 'compared', otherwise null. */
   score: number | null;
+  /** The two sections' similarity for 'compared' (1 only when identical after normalization), otherwise null. */
+  similarity: number | null;
   currentStatus: SectionStatus;
   priorStatus: SectionStatus;
   /** The section text without its heading words, for each year whose section is pointer-only. */
@@ -246,7 +248,8 @@ export interface PanelTextModule {
   NOT_ADVICE: string;
   sectionTitle(item: ItemId): string;
   headerText(company: string, currentReportDate: string, priorReportDate: string): string;
-  scoreText(score: number): string;
+  /** PLAN.md "Change score display": a score that rounds to 0 while similarity is below 1 reads "under 1". */
+  scoreText(score: number, similarity: number): string;
   countsText(counts: ParagraphCounts): string;
   flaggedText(company: string, which: 'current' | 'prior' | 'both', currentReportDate: string, priorReportDate: string): string;
   sectionStateText(

@@ -33,7 +33,7 @@ describe('side panel text', () => {
   });
 
   test('score explains itself', opts, async () => {
-    const t = (await load()).scoreText(23);
+    const t = (await load()).scoreText(23, 0.77);
     assert.match(t, /^Change score: 23 out of 100\./);
     assert.match(t, /0 means the same words/);
     assert.match(t, /100 means entirely different words/);
@@ -41,12 +41,23 @@ describe('side panel text', () => {
     assertPlainMessage(t, 'score');
   });
 
-  test('paragraph counts', opts, async () => {
+  describe('PLAN.md "Change score display"', () => {
+    test('a score that rounds to 0 while the text changed reads "under 1"', opts, async () => {
+      const { scoreText } = await load();
+      assert.match(scoreText(0, 0.997555), /^Change score: under 1 out of 100\./);
+    });
+    test('identical sections read 0', opts, async () => {
+      assert.match((await load()).scoreText(0, 1), /^Change score: 0 out of 100\./);
+    });
+    test('1 and up read as the number', opts, async () => {
+      assert.match((await load()).scoreText(1, 0.99), /^Change score: 1 out of 100\./);
+    });
+  });
+
+  test('paragraph counts always show added, removed, reworded and moved, zeros included', opts, async () => {
     const { countsText } = await load();
-    assert.equal(countsText({ added: 4, deleted: 2, reworded: 9, moved: 1, unchanged: 112 }), '4 paragraphs added · 2 removed · 9 reworded · 1 moved · 112 unchanged');
-    assert.equal(countsText({ added: 1, deleted: 0, reworded: 0, moved: 0, unchanged: 3 }), '1 paragraph added · 3 unchanged');
-    assert.equal(countsText({ added: 0, deleted: 0, reworded: 0, moved: 0, unchanged: 12 }), '12 paragraphs unchanged');
-    assert.equal(countsText({ added: 0, deleted: 1, reworded: 0, moved: 0, unchanged: 0 }), '1 paragraph removed');
+    assert.equal(countsText({ added: 4, deleted: 2, reworded: 9, moved: 1, unchanged: 112 }), 'Paragraphs: 4 added · 2 removed · 9 reworded · 1 moved · 112 unchanged');
+    assert.equal(countsText({ added: 0, deleted: 0, reworded: 0, moved: 0, unchanged: 12 }), 'Paragraphs: 0 added · 0 removed · 0 reworded · 0 moved · 12 unchanged');
   });
 
   describe('flagged filing (cross-reference layout)', () => {

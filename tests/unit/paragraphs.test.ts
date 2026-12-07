@@ -83,4 +83,43 @@ describe('buildParagraphs', () => {
     assert.equal(paras.length, 1);
     assert.deepEqual(paras[0]!.tokens, normalizeTokens(`Epic Games\n${LONG_A}`));
   });
+
+  describe('bullet rule: a short bullet line joins the previous paragraph, never the next', () => {
+    const IPHONE = '•iPhone 16, iPhone 16 Plus, iPhone 16 Pro and iPhone 16 Pro Max;';
+    const FISCAL = 'The Company’s fiscal year is the 52- or 53-week period that ends on the last Saturday of September.';
+
+    test('Apple FY2024 MD&A: Apple Watch Series 10 and AirPods 4 join the iPhone 16 bullet; Fiscal Period heads the next paragraph', opts, async () => {
+      const lines = [
+        'Item 7. Management’s Discussion and Analysis of Financial Condition and Results of Operations',
+        IPHONE,
+        '•Apple Watch Series 10; and',
+        '•AirPods 4.',
+        'Fiscal Period',
+        FISCAL,
+      ];
+      assert.deepEqual(await texts(lines), [`${IPHONE}\n•Apple Watch Series 10; and\n•AirPods 4.`, `Fiscal Period\n${FISCAL}`]);
+    });
+
+    test('short bullets at the start of a section form a paragraph that later short bullets join', opts, async () => {
+      assert.deepEqual(await texts(['Item 1A. Risk Factors', '•Short item one', '•Short item two', LONG_A]), ['•Short item one\n•Short item two', LONG_A]);
+    });
+
+    test('a short heading waiting to merge takes the bullets with it, and they do not join the next paragraph', opts, async () => {
+      assert.deepEqual(await texts(['Item 1A. Risk Factors', LONG_A, 'Products:', '•iPhone', '•Mac', LONG_B]), [LONG_A, 'Products:\n•iPhone\n•Mac', LONG_B]);
+    });
+
+    test('other bullet characters', opts, async () => {
+      for (const b of ['●', '○', '◦', '▪', '■', '□', '‣', '∙', '➢']) {
+        assert.deepEqual(await texts(['Item 1A. Risk Factors', LONG_A, `${b} Tariffs`, LONG_B]), [`${LONG_A}\n${b} Tariffs`, LONG_B], b);
+      }
+    });
+
+    test('a bullet line of 40 characters or more is a paragraph of its own', opts, async () => {
+      assert.deepEqual(await texts(['Item 1A. Risk Factors', LONG_A, IPHONE, LONG_B]), [LONG_A, IPHONE, LONG_B]);
+    });
+
+    test('a short line starting with a hyphen or dash is not a bullet', opts, async () => {
+      assert.deepEqual(await texts(['Item 1A. Risk Factors', LONG_A, '- Tariffs', LONG_B]), [LONG_A, `- Tariffs\n${LONG_B}`]);
+    });
+  });
 });

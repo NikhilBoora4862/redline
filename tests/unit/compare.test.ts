@@ -238,4 +238,18 @@ describe('compareFilings', () => {
     assert.equal(c.kind, 'compared');
     assert.deepEqual(Object.keys((c as Extract<Comparison, { kind: 'compared' }>).sections).sort(), [...ITEMS].sort());
   });
+
+  test('section similarity: 1 when identical after normalization, below 1 when a score rounds to 0 but text changed', opts, async () => {
+    const same = section(await compare(filing({ '7': [P.sales2024, P.margin] }), filing({ '7': [P.sales2023, P.margin] })), '7');
+    assert.equal(same.similarity, 1);
+    assert.equal(same.score, 0);
+    const many = [P.supply, P.tariff, P.cyber, P.rates, P.board, P.lawsuit, P.margin, P.sales2023];
+    const long = Array.from({ length: 30 }, (_, i) => many[i % many.length]!.replace('.', ` (part ${String.fromCharCode(97 + (i % 26))}).`));
+    const tiny = section(await compare(filing({ '1A': [...long, 'One more short sentence was added at the end here.'] }), filing({ '1A': long })), '1A');
+    assert.equal(tiny.score, 0);
+    assert.ok(tiny.similarity! < 1 && tiny.similarity! >= 0.995, `similarity ${tiny.similarity}`);
+    assert.equal(tiny.counts!.added, 1);
+    const pointer = section(await compare(filing({ '3': [POINTER] }), filing({ '3': [P.lawsuit] })), '3');
+    assert.equal(pointer.similarity, null);
+  });
 });
