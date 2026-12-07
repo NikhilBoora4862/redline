@@ -243,3 +243,41 @@ One entry per work session: date, what was built, what broke, what's next.
 
 **Next**
 - Nikhil skims the 23 labelled pairs. Then the engine modules, starting with thresholds, normalize and similarity.
+
+## 2026-12-07: stop list fix, first engine modules, stopped on 3 label disagreements
+
+**Built**
+- Stop words: "without" was on the list and is a negation, so it was removed (now 114 words). New tests check that negations (not, no, nor, never, none, without, cannot, n't forms) stay in the normalized text, so "is not currently subject to" and "is currently subject to" stay different. R10 is reworded (0.93).
+- Side panel rule (PLAN.md "Similarity", tested in panel-text): only paragraphs whose text is exactly the same in both years fold under "Unchanged". A changed dollar amount shows in place, marked "Only numbers, dates or punctuation changed", with its word diff.
+- README Known limitations: split paragraphs show their extra pieces as added (Apple's supply-chain example).
+- Engine: `thresholds.ts`, `normalize.ts`, `similarity.ts`, `paragraph-match.ts`. Their own unit tests pass. Not committed yet.
+
+**Broke / stopped**
+- 3 of the 23 hand-labelled pairs disagree with the fixed thresholds. Following the rule, I stopped and showed Nikhil, changing neither labels nor thresholds:
+  - R8 (one sentence added to a long paragraph): 0.958, reads as unchanged; labelled reworded.
+  - R9 (one sentence removed from a long paragraph): 0.978, reads as unchanged; labelled reworded.
+  - N4 (Greater China vs Japan net sales, same template): 0.835, reads as reworded; labelled no match.
+- The other 20 agree.
+
+**Next**
+- Nikhil's decision on R8, R9 and N4. Then paragraphs, word-diff, score, compare and the side panel.
+
+## 2026-12-07: the Sentence rule; R8, R9 and N4 resolved
+
+**Decision (Nikhil):** keep both thresholds and all 23 labels.
+- R8 and R9: PLAN.md now defines "Sentence" (the splitting rules) and the "Sentence rule". A pair at 0.95 or higher that is not identical after normalization becomes reworded when either version has a sentence of at least 8 normalized tokens with no counterpart (similarity of at least 0.50) in the other. The rule changes labels only: not the pairing, the similarity or the score.
+- N4: keeps its meaning label, "no match". The test now asserts the matcher's actual output (reworded, 0.835) and gives the reason. README Known limitations: paragraphs written from a shared template can pair with a sibling when the true counterpart is missing.
+
+**Built**
+- `sentences.ts` (split, `hasUnmatchedSentence`), `MIN_SENTENCE_TOKENS = 8` in `thresholds.ts` (pinned by a test), and `labelParagraphPair` in `paragraph-match.ts`. Tests were written first:
+  - 18 splitting cases: U.S., Inc., Corp., No., decimals, e.g., months, initials, quotes and brackets, line breaks;
+  - 7 rule cases;
+  - 4 matcher cases.
+- Result, with the rule applied exactly as written: R8 and R9 are reworded; the other 20 labels still agree; U5, U6, U7 and U8 stay unchanged.
+- PLAN.md wording: "single letters joined by periods" replaces "contains another period", so "was 1.5." at the end of a sentence still ends it.
+
+**Results**
+- `npm test`: 466 tests, 368 pass, 0 fail, 98 TODO (paragraphs, word-diff, score, compare, panel text).
+
+**Next**
+- paragraphs, word-diff, score, compare, then the side panel.

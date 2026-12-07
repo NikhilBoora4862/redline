@@ -23,6 +23,7 @@ export type EngineName =
   | 'thresholds'
   | 'normalize'
   | 'similarity'
+  | 'sentences'
   | 'paragraphs'
   | 'paragraph-match'
   | 'word-diff'
@@ -94,6 +95,14 @@ export interface ThresholdsModule {
   MATCH_MIN_SIMILARITY: number;
   MIN_PARAGRAPH_CHARS: number;
   SIMILARITY_DECIMALS: number;
+  /** Sentence rule: a sentence this many normalized tokens long or longer counts. */
+  MIN_SENTENCE_TOKENS: number;
+}
+export interface SentencesModule {
+  /** PLAN.md "Sentence". */
+  splitSentences(text: string): string[];
+  /** PLAN.md "Sentence rule": does either text have a sentence of 8+ tokens with no counterpart (>= 0.50) in the other? */
+  hasUnmatchedSentence(oldText: string, newText: string): boolean;
 }
 export interface NormalizeModule {
   /** Normalized text as a token sequence (PLAN.md "Normalized text"); stop words are kept here. */
@@ -137,9 +146,15 @@ export interface MatchOutcome {
   deleted: number[];
 }
 export interface ParagraphMatchModule {
-  /** unchanged at >= 0.95, reworded at >= 0.50, otherwise null (no match). */
+  /** unchanged at >= 0.95, reworded at >= 0.50, otherwise null (no match). Similarity only. */
   pairLabel(similarity: number): PairLabel | null;
-  matchParagraphs(oldParagraphs: readonly { tokens: readonly string[] }[], newParagraphs: readonly { tokens: readonly string[] }[]): MatchOutcome;
+  /** The label of one paragraph pair: similarity, thresholds and the Sentence rule. */
+  labelParagraphPair(oldText: string, newText: string): { similarity: number; label: PairLabel | null };
+  /** With text, the Sentence rule is applied to unchanged pairs; with tokens only, labels come from similarity. */
+  matchParagraphs(
+    oldParagraphs: readonly { tokens: readonly string[]; text?: string }[],
+    newParagraphs: readonly { tokens: readonly string[]; text?: string }[],
+  ): MatchOutcome;
 }
 export interface WordDiffPart {
   op: 'equal' | 'delete' | 'insert';

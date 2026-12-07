@@ -7,7 +7,7 @@ import { describe, test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { loadEngine, until, type NormalizeModule, type ParagraphMatchModule, type SimilarityModule } from '../support/engine.ts';
+import { loadEngine, until, type ParagraphMatchModule } from '../support/engine.ts';
 
 interface LabelledPair {
   id: string;
@@ -36,14 +36,52 @@ describe('hand-labelled paragraph pairs', () => {
     assert.equal(pairs.find((p) => p.id === 'R10')?.expected, 'reworded');
   });
 
+  // Known limits: the label stays the meaning label, and the test asserts what the matcher does today and why.
+  const KNOWN_LIMITS: Record<string, { matcher: 'unchanged' | 'reworded' | 'no-match'; why: string }> = {
+    N4: {
+      matcher: 'reworded',
+      why:
+        'Paragraphs written from a shared template (per-region sales) share most of their words, so their similarity is ' +
+        'above 0.50. In a section each region pairs with its own counterpart first; a sibling can be paired only when the ' +
+        'true counterpart is missing. README.md Known limitations. Decision by Nikhil, 2026-12-07: keep the label and both thresholds.',
+    },
+  };
+  const opts = until('normalize', 'similarity', 'sentences', 'paragraph-match', 'thresholds');
+
+  test('the known limits are only N4, and it keeps its meaning label', () => {
+    assert.deepEqual(Object.keys(KNOWN_LIMITS), ['N4']);
+    assert.equal(pairs.find((p) => p.id === 'N4')?.expected, 'no-match');
+  });
+
   for (const p of pairs) {
-    test(`${p.id}: ${p.expected} (${p.old.source} -> ${p.new.source})`, until('normalize', 'similarity', 'paragraph-match', 'thresholds'), async () => {
-      const { normalizeTokens } = await loadEngine<NormalizeModule>('normalize');
-      const { similarity } = await loadEngine<SimilarityModule>('similarity');
-      const { pairLabel } = await loadEngine<ParagraphMatchModule>('paragraph-match');
-      const s = similarity(normalizeTokens(p.old.text), normalizeTokens(p.new.text));
-      const got = pairLabel(s) ?? 'no-match';
-      assert.equal(got, p.expected, `${p.id}: similarity ${s} gives ${got}, labelled ${p.expected}. ${p.why}`);
+    const limit = KNOWN_LIMITS[p.id];
+    const name = limit
+      ? `${p.id}: labelled ${p.expected}; known limit, the matcher gives ${limit.matcher} (${p.old.source} -> ${p.new.source})`
+      : `${p.id}: ${p.expected} (${p.old.source} -> ${p.new.source})`;
+    test(name, opts, async () => {
+      const { labelParagraphPair } = await loadEngine<ParagraphMatchModule>('paragraph-match');
+      const { similarity, label } = labelParagraphPair(p.old.text, p.new.text);
+      const got = label ?? 'no-match';
+      if (limit) assert.equal(got, limit.matcher, `${p.id}: similarity ${similarity}. ${limit.why}`);
+      else assert.equal(got, p.expected, `${p.id}: similarity ${similarity} gives ${got}, labelled ${p.expected}. ${p.why}`);
     });
   }
+
+  test('R8 and R9 are reworded by the Sentence rule, not by their paragraph similarity', opts, async () => {
+    const { labelParagraphPair, pairLabel } = await loadEngine<ParagraphMatchModule>('paragraph-match');
+    for (const id of ['R8', 'R9']) {
+      const p = pairs.find((x) => x.id === id)!;
+      const r = labelParagraphPair(p.old.text, p.new.text);
+      assert.equal(pairLabel(r.similarity), 'unchanged', `${id}: paragraph similarity ${r.similarity} alone reads unchanged`);
+      assert.equal(r.label, 'reworded');
+    }
+  });
+
+  test('U5 (comma added), U6 (clause swapped), U7 (sentences reordered) and U8 stay unchanged', opts, async () => {
+    const { labelParagraphPair } = await loadEngine<ParagraphMatchModule>('paragraph-match');
+    for (const id of ['U5', 'U6', 'U7', 'U8']) {
+      const p = pairs.find((x) => x.id === id)!;
+      assert.equal(labelParagraphPair(p.old.text, p.new.text).label, 'unchanged', id);
+    }
+  });
 });

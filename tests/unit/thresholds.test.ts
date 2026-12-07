@@ -18,6 +18,7 @@ describe('thresholds', () => {
     assert.equal(t.MATCH_MIN_SIMILARITY, 0.5);
     assert.equal(t.MIN_PARAGRAPH_CHARS, 40);
     assert.equal(t.SIMILARITY_DECIMALS, 6);
+    assert.equal(t.MIN_SENTENCE_TOKENS, 8);
   });
 
   test('no other engine file writes the threshold numbers', until('thresholds'), () => {

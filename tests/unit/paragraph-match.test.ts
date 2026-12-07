@@ -16,7 +16,7 @@ import {
   type SimilarityModule,
 } from '../support/engine.ts';
 
-const opts = until('paragraph-match', 'similarity', 'normalize', 'thresholds');
+const opts = until('paragraph-match', 'similarity', 'normalize', 'thresholds', 'sentences');
 
 const T = {
   supply: 'Our suppliers in Asia manufacture most components for our phones and laptops.',
@@ -204,5 +204,48 @@ describe('matchParagraphs', () => {
       const got = matchParagraphs(oldP.map((tokens) => ({ tokens })), newP.map((tokens) => ({ tokens })));
       assert.deepEqual(got.pairs.map((p) => [p.oldIndex, p.newIndex]), want, `round ${round}`);
     }
+  });
+
+  describe('Sentence rule (paragraphs with text)', () => {
+    const BASE =
+      'The Company relies on outsourcing partners in Asia to manufacture most of its products, and those partners operate in 3 countries. ' +
+      'Changes to the supply chain take considerable time and involve significant risks and uncertainties for the Company and its suppliers. ' +
+      'The Company has also outsourced much of its transportation and logistics management to third parties around the world. ' +
+      'While these arrangements can lower operating costs, they also reduce the direct control the Company has over production and distribution. ' +
+      'Such diminished control could adversely affect the quality or quantity of products manufactured or services provided to customers. ' +
+      'Partners must follow the supplier code of conduct, and violations occur from time to time despite regular audits and training. ' +
+      'Component shortages have in the past delayed product launches and increased the prices the Company paid for parts and materials. ' +
+      'The Company remains responsible to consumers for warranty service when products manufactured by partners turn out to be defective.';
+    const ADDED = ' New export controls on advanced chips could restrict where the Company is able to sell certain products.';
+    const runText = async (oldTexts: string[], newTexts: string[]) => {
+      const { normalizeTokens } = await loadEngine<NormalizeModule>('normalize');
+      const { matchParagraphs } = await loadEngine<ParagraphMatchModule>('paragraph-match');
+      const p = (text: string) => ({ text, tokens: normalizeTokens(text) });
+      return matchParagraphs(oldTexts.map(p), newTexts.map(p));
+    };
+
+    test('a long paragraph with one added sentence: similarity >= 0.95 but reworded', opts, async () => {
+      const r = await runText([BASE], [BASE + ADDED]);
+      assert.equal(r.pairs.length, 1);
+      assert.ok(r.pairs[0]!.similarity >= 0.95, `similarity ${r.pairs[0]!.similarity}`);
+      assert.equal(r.pairs[0]!.label, 'reworded');
+    });
+
+    test('the same pair given as tokens only keeps its similarity label', opts, async () => {
+      const r = await run([BASE], [BASE + ADDED]);
+      assert.equal(r.pairs[0]!.label, 'unchanged');
+    });
+
+    test('identical after normalization stays unchanged', opts, async () => {
+      const r = await runText([BASE], [BASE.replace('in 3 countries', 'in 4 countries')]);
+      assert.equal(r.pairs[0]!.sameNormalized, true);
+      assert.equal(r.pairs[0]!.label, 'unchanged');
+    });
+
+    test('the rule changes labels only, never which paragraphs pair', opts, async () => {
+      const a = await runText([BASE, T.cyber], [T.cyber, BASE + ADDED]);
+      const b = await run([BASE, T.cyber], [T.cyber, BASE + ADDED]);
+      assert.deepEqual(a.pairs.map((p) => [p.oldIndex, p.newIndex, p.similarity, p.moved]), b.pairs.map((p) => [p.oldIndex, p.newIndex, p.similarity, p.moved]));
+    });
   });
 });
