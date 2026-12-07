@@ -1,0 +1,287 @@
+# Redline: Final Project Plan
+
+Dec 7, 2026 · @Nikhil Boora
+
+## Summary
+
+Redline is still worth building, but only in a sharper form: a free tool **plus** an original research study, launched before the February 2027 annual-report season.
+
+Redline is a Chrome extension that shows what changed in a public company's annual report (Form 10-K) since the prior year: new text, deleted text and reworded sentences, with a change score for each section. The idea rests on a published finding: changes in 10-K wording predict future earnings, returns and even bankruptcies, and investors largely miss them ([Lazy Prices, Journal of Finance 2020](https://www.nber.org/papers/w25084)).
+
+Two review passes found 23 flaws. Five change the project's shape:
+
+1. **A free competitor exists.** Quiver Quantitative already shows risk-factor changes between 10-Ks for free. Redline must compete on depth and research, not on the idea of a diff.
+2. **The research study as first designed could not produce a valid result.** It is redesigned around a question free data can answer well.
+3. **You cannot sign the Chrome Web Store agreement yourself if you are under 18.** A parent or guardian holds the developer account.
+4. **Chrome's built-in AI cannot read a whole section.** AI is limited to explaining the added paragraphs, and the tool works fully without it.
+5. **Timing matters.** Large companies file 10-Ks within 60 days of year-end, so most arrive in February and early March. Launch by early February 2027.
+
+This version is ready to build. Export it as Markdown, save it as `PLAN.md` in the repo, and start Claude Code with the Phase 1 prompt in the **Claude Code handoff** section.
+
+## Flaws and fixes
+
+Eight flaws are high severity; every one has a fix that costs $0.
+
+| # | Area | Severity | Flaw | Fix |
+| --- | --- | --- | --- | --- |
+| 1 | Market | High | A free tool already exists: [Quiver Quantitative's Risk Factors Dashboard](https://www.quiverquant.com/riskfactors/PRTM) marks new risk-factor text in green and changed text in blue. Paid tools ([BamSEC](https://help.bamsec.com/docs/compare-filings), [AlphaSense](https://help.alpha-sense.com/en/articles/5653956-track-changes-between-major-filings-with-blacklining)) do full redlines. | Compete on depth: every key section (not just Risk Factors), deletions shown, a change score ranked against all filers, topic trends, and the research study. |
+| 2 | Research | High | Published return patterns shrink after publication: [McLean and Pontiff](https://www.gwern.net/doc/economics/2016-mclean.pdf) found portfolio returns 58% lower post-publication. Lazy Prices came out in 2018–2020. | Do not promise a trading edge. Make the main study descriptive (what companies changed, and when) and test no returns. |
+| 3 | Research | High | 150–200 of today's large companies over 5 years is too small and has survivorship bias: companies that failed are no longer in the index, and free prices for delisted stocks are hard to get. | Sample from EDGAR's own filing indexes for each year, which still list companies that later failed, and use outcomes reported to the SEC instead of stock prices. |
+| 4 | Research | Medium | Case studies of famous collapses are chosen with hindsight, so they prove nothing. | Write the hypothesis and method down before running anything. Report every result, including nulls. Use case studies only as illustrations. |
+| 5 | Data | Medium | Smaller reporting companies may skip risk factors entirely; their Item 1A often just says it is not required ([example](https://www.quiverquant.com/riskfactors/KUSA), [rule summary](https://www.olshanlaw.com/Securities-Law-Blog/Reminders-Proxy-Statement-Anti-Disclosure)). | Detect "not required" language, say so plainly, and fall back to MD&A and Legal Proceedings. |
+| 6 | Data | Medium | Matching "last year's report" breaks on amended 10-K/As, fiscal-year changes, mergers and foreign companies that file 20-Fs instead of 10-Ks. | Match on form type plus period of report. Version 1 supports original 10-Ks only and explains any case it skips. |
+| 7 | Data | Medium | Routine edits (new dates, updated dollar figures, renumbered items) inflate the change score. | Normalize numbers, dates and item numbers before scoring; score paragraphs, not raw characters. |
+| 8 | Technical | High | The SEC blocks undeclared automated requests and caps traffic at 10 requests per second ([SEC fair access](https://www.sec.gov/edgar/searchedgar/accessing-edgar-data.htm)). | Declare a User-Agent with a contact email through a Chrome declarativeNetRequest header rule, rate-limit to 2 requests per second, cache every filing. |
+| 9 | Technical | Medium | Injecting highlights into SEC web pages is fragile: page layouts and the inline XBRL viewer differ across filings. | Download the raw filing and render the comparison in Redline's own side panel. On-page highlights wait for version 2. |
+| 10 | AI | High | Chrome's built-in AI is desktop-only, needs 22 GB of free storage and skips non-Plus Chromebooks ([Prompt API](https://developer.chrome.com/docs/ai/prompt-api)); its input limit is about 9,216 tokens and can change ([Chrome team](https://groups.google.com/a/chromium.org/g/chrome-ai-dev-preview-discuss/c/IUHkRzyZcOE)). A risk-factor section is far longer. | AI explains only the added paragraphs, in chunks, after checking availability. Keyword-based topic tags work without AI. Every AI sentence links to the filing text it describes. |
+| 11 | Users | Medium | School-managed Chromebooks often block extensions and cannot run the built-in AI, so classmates may be unable to install it. | Target personal computers, and publish the study results as a free public website anyone can open. |
+| 12 | Legal | High | The Chrome Web Store agreement cannot be accepted by anyone not of legal age to form a binding contract ([developer agreement](https://developer.chrome.com/docs/webstore/terms)). | A parent or guardian registers and pays the $5; you are credited as developer in the listing and on GitHub. |
+| 13 | Legal | Low | Change scores could be read as stock tips. | Descriptive language only, no buy/sell signals, a visible "not investment advice" line, and a privacy policy stating no user data is collected. |
+| 14 | Credibility | Medium | An AI-assisted build invites the question "did you write this?" | Disclose that Claude Code assisted, keep a dev log, write tests, and be able to explain the paragraph-matching algorithm without notes. |
+| 15 | Brand | Low | "Redline" is a common word and likely used by other products. | Search the Chrome Web Store and USPTO trademark records before launch; keep two backup names. |
+| 16 | Scope | Medium | The first plan listed 10 features for a solo student on a deadline. | Ship 5 features in version 1; everything else waits for real user feedback. |
+| 17 | Data | Medium | The Cybersecurity section (Item 1C) only exists for fiscal years ending on or after December 15, 2023 ([DLA Piper](https://www.dlapiper.com/en/insights/publications/2024/02/updates-to-form-10-k-for-fiscal-year-2023)), so some comparisons have no prior-year version and would score as 100% changed. | Label a section with no prior version "New section" and give it no score. |
+| 18 | Product | Medium | Early in filing season only a few 10-Ks are scored, so a "this season" percentile is unstable. | Rank against last full season until 500 filings this season are scored. |
+| 19 | Research | Medium | Downloading every 10-K for 7 years is tens of thousands of large files, far beyond a laptop schedule. | Sample 1,000 original 10-Ks per fiscal year at random, about 7,000 filings in total. |
+| 20 | Research | Medium | Bankruptcies and restatements are rare, so the secondary test may be too small to show anything. | Add auditor changes (8-K Item 4.01) as a more common outcome, and commit in advance to reporting a null result. |
+| 21 | Schedule | High | The first schedule ran the paper into mid-May, but 2027 AP Exams run May 3–7 and May 10–14 ([College Board](https://apcentral.collegeboard.org/courses/exam-dates-and-fees)). | Finish the study by March 31 and the paper by April 30; no project work during exams. |
+| 22 | Privacy | Medium | The SEC User-Agent needs a contact email, and every request would carry yours. | Create a project-only address (for example redline.project@…) for the header and the store listing. |
+| 23 | Process | High | The plan had no build order, definitions or "done" tests, so Claude Code would have to guess. | The Claude Code handoff section sets exact definitions, a repo layout, six phases with acceptance tests and ground rules. |
+
+## Product scope
+
+Version 1 is five features that work for any large U.S. company's 10-K, with no account and no AI required.
+
+### Version 1 (ships by early February 2027)
+
+| Feature | What the user gets |
+| --- | --- |
+| Two ways in | Type a ticker in the toolbar popup, or click the Redline button on any 10-K page on SEC.gov |
+| Prior-year match | The previous year's original 10-K is found automatically, with a clear message when it can't be |
+| Section comparison | Risk Factors, Cybersecurity, Legal Proceedings and MD&A, each showing added, deleted and reworded paragraphs in the side panel |
+| Change score with rank | A 0–100 score per section plus its percentile against every 10-K filed this season ("more changed than 91% of filers") |
+| Topic tags and explanations | Keyword tags (AI, tariffs, cybersecurity, litigation, supply chain, interest rates, climate) on every added paragraph; plain-English explanations from Chrome's built-in AI where the computer supports it |
+
+### Version 2 (after user feedback)
+
+- Watchlist with an alert when a followed company files
+- Five-year timeline of one risk topic
+- Side-by-side comparison of two companies
+- Highlights drawn directly on the SEC page
+- Quarterly reports (10-Qs)
+- A shareable image of a comparison for social posts
+
+### Out of scope
+
+- Buy or sell signals of any kind
+- User accounts, servers that store personal data, paid tiers at launch
+
+### Companion website
+
+A free public site, **the Redline Index**, hosted on GitHub Pages, publishes this season's change-score rankings and the research study. It works on any device, including school Chromebooks, and is the link to share.
+
+## Technical architecture
+
+Every comparison runs inside the user's browser; the only outside pieces are the SEC's free data and a static site that publishes this season's percentiles.
+
+&#91;embedded content: Redline architecture · 6 parts in the browser, 3 free services\]
+
+The service worker downloads both filings from EDGAR and caches them; the comparison engine scores them; the side panel shows results, with the season percentile pulled from the Redline Index.
+
+### Key technical decisions
+
+| Decision | Choice | Reason |
+| --- | --- | --- |
+| Extension format | Chrome Manifest V3 with a side panel | Current standard; the side panel avoids fragile edits to SEC pages |
+| Language | TypeScript | Type checks catch parsing bugs early |
+| SEC header | declarativeNetRequest rule setting a User-Agent with a contact email | The SEC blocks undeclared automated requests |
+| Permissions | sec.gov, data.sec.gov, the Index site, storage, side panel | Fewer permissions mean fewer warnings at install |
+| Paragraph matching | Term-frequency cosine similarity to pair paragraphs, then a word-level diff inside each pair | Handles moved and lightly reworded paragraphs |
+| Storage | IndexedDB in the browser | Holds full filings; no server |
+| Season percentiles | A Python job on GitHub Actions, run nightly in February and March | Free for public repositories; one table serves every user |
+| Testing | A fixed set of 50 real 10-Ks with expected section boundaries | Catches format edge cases before users do |
+
+## Research study
+
+The study asks a question free SEC data can answer for every company, including ones that later failed: **how did U.S. companies rewrite their risk disclosures from 2019 to 2026, and which risks spread fastest?**
+
+### Primary study: descriptive (the main result)
+
+1. **Sample:** a random sample of 1,000 original 10-Ks per fiscal year, 2019–2025, drawn from EDGAR's quarterly form indexes, which still list companies that later stopped filing. About 7,000 filings take a few hours to download at 2 requests per second.
+2. **Change score:** year-over-year similarity of each section, using term-frequency similarity as in [Lazy Prices](https://www.nber.org/digest/nov18/are-investors-inattentive-sec-mandated-corporate-reports), after normalizing dates and numbers.
+3. **Topic spread:** the share of filers each year whose Risk Factors mention AI, tariffs, cybersecurity, pandemics, interest rates or climate.
+4. **Findings to report:** which topics spread fastest, which industries rewrote the most, and how change scores are distributed.
+
+### Secondary study: exploratory, labeled as such
+
+**Question:** do companies with the largest rewrites more often hit trouble in the next 12 months?
+
+- **Outcomes from SEC filings, not stock prices:** a bankruptcy report (8-K Item 1.03), a statement that past financials can no longer be relied on (8-K Item 4.02), or a change of auditor (8-K Item 4.01). All three are in EDGAR for failed companies too, which avoids survivorship bias and paid price data.
+- **Comparison:** top 20% of change scores vs. bottom 20%, same year and industry.
+
+### Rules that keep it honest
+
+- Hypotheses and method are committed to the public GitHub repo, with a date, **before** any data is analyzed.
+- Every result is reported, including null results.
+- No claim of a trading strategy. Returns after publication of a pattern shrink ([McLean and Pontiff](https://www.gwern.net/doc/economics/2016-mclean.pdf)), and this study does not test returns.
+- Limits are stated plainly: keyword topics miss synonyms, the outcomes are rare so the secondary test may show nothing, and correlation is not causation.
+
+### Outputs
+
+- An 8–12 page working paper, with Claude assistance disclosed
+- The full dataset as a public CSV
+- Charts on the Redline Index website
+
+## Schedule
+
+The extension is built in eight weeks, including winter break, and goes public on February 8, 2027; the study finishes by March 31 and the paper by April 30, before AP Exams on May 3–7 and May 10–14. Plan on about 10 hours a week through January (more over winter break) and 5 a week during filing season.
+
+&#91;embedded content: Build and research schedule · Dec 2026 to May 2027\]
+
+Submit to the Chrome Web Store by February 1 so review time does not push launch past the first big wave of filings.
+
+### Milestones
+
+- [ ] Parent or guardian registers the Chrome Web Store account ($5)
+- [ ] Name checked in the Chrome Web Store and USPTO records
+- [ ] Prior-year match works for 20 test companies
+- [ ] Section finder passes all 50 test filings
+- [ ] Change score and side panel working end to end
+- [ ] Hypotheses and method committed to GitHub
+- [ ] Redline Index site live with the nightly job
+- [ ] Submitted to the Chrome Web Store
+- [ ] Public launch
+- [ ] 100 installs
+- [ ] Working paper published
+
+## Claude Code handoff
+
+Claude Code builds Redline in six phases; each phase ends only when its acceptance test passes.
+
+### Exact definitions
+
+| Term | Definition (starting values, tuned on the test set) |
+| --- | --- |
+| Normalized text | Lowercase; numbers, dollar amounts, percentages and dates replaced with placeholder tokens; item numbers, page headers, footers and table-of-contents lines removed |
+| Paragraph | A block-level element of the filing; fragments under 40 characters merged into the next paragraph |
+| Paragraph match | Term-frequency cosine similarity between paragraphs of the two years, paired greedily from the highest score down |
+| Unchanged | Matched with similarity 0.95 or higher |
+| Reworded | Matched with similarity from 0.50 to 0.95; a word-level diff is shown |
+| Added or deleted | No match at 0.50 or higher; added if only in the new year, deleted if only in the old year |
+| Section change score | 100 × (1 − cosine similarity of the two sections' term-frequency vectors), rounded to a whole number |
+| Season percentile | Rank against all 10-Ks scored this filing season; until 500 are scored, rank against last full season |
+| New section | A section with no prior-year version; shown as "New section", no score |
+| Topic tag | A keyword list per topic in `topics.json`, matched on whole words |
+
+### Repo layout
+
+```
+redline/
+  PLAN.md            this document, exported as Markdown
+  DEVLOG.md          one entry per work session
+  PRIVACY.md         no data collected; requests go only to the SEC and the Index
+  extension/         Manifest V3 extension (TypeScript)
+    src/background/  fetching, prior-year match, rate limiter, cache
+    src/engine/      section finder, matcher, scores, topic tags
+    src/sidepanel/   results view
+    src/popup/       ticker entry
+    rules/           declarativeNetRequest header rule for sec.gov
+  tests/fixtures/    50 real 10-Ks + expected section boundaries
+  pipeline/          Python: sample, download, score, write CSV and percentiles
+  site/              Redline Index (GitHub Pages)
+  research/          HYPOTHESES.md, analysis notebooks, paper
+  .github/workflows/ nightly scoring job
+```
+
+### Phases and acceptance tests
+
+| Phase | Build | Done when |
+| --- | --- | --- |
+| 1 | Extension skeleton, ticker-to-CIK lookup from the SEC's ticker file, filing history from data.sec.gov, prior-year 10-K match, header rule, 2-per-second rate limiter, cache | 20 test tickers return the correct filing pair, including one smaller reporting company, one company with a 10-K/A and one 20-F filer that gets a clear message |
+| 2 | Section finder for Items 1A, 1C, 3 and 7 | 48 of 50 fixtures match expected boundaries exactly; the other 2 are flagged, not wrong |
+| 3 | Matcher, change scores, side panel | Unit tests pass for moved, reworded, added and deleted paragraphs; a cached comparison renders in under 5 seconds on a typical laptop |
+| 4 | Topic tags, Gemini Nano explanations | Everything works with AI turned off; every AI sentence links to its source paragraph |
+| 5 | Python pipeline, nightly job, Redline Index site | The nightly job writes `percentiles.json`; the site and the extension both read it |
+| 6 | Store listing, privacy policy, demo video | Submitted to the Chrome Web Store by February 1 |
+
+### Ground rules for Claude Code
+
+- Plan before coding each phase, and write engine tests before engine code.
+- Network requests go only to sec.gov, data.sec.gov and the Redline Index; no analytics, no other servers.
+- The User-Agent uses the project-only email, never a personal one.
+- Ask before adding any dependency; prefer small, well-known libraries.
+- Never word output as investment advice.
+- Add a DEVLOG.md entry at the end of every session.
+
+### First prompt (Phase 1)
+
+```
+Read PLAN.md in full. We are building Phase 1 of Redline only.
+Before writing code, propose the Phase 1 file structure, the manifest permissions,
+and how you will test the prior-year match. Wait for my approval.
+Then build Phase 1 and stop when its acceptance test in PLAN.md passes.
+```
+
+## Launch and users
+
+Launch in the first week of February 2027 and post weekly through March, when most large companies file.
+
+Large accelerated filers must file their 10-K within 60 days of fiscal year-end, accelerated filers within 75 days, and all others within 90 days ([17 CFR 249.310](https://www.ecfr.gov/current/title-17/chapter-II/part-249/subpart-D/section-249.310)). For the many companies whose year ends December 31, that puts filing season in February and March.
+
+### Weekly content during filing season
+
+Each week, post "This week's biggest rewrites": the five companies with the highest change scores and one plain-English example of a new risk. Each post links to the Redline Index and the extension.
+
+### Channels
+
+| Channel | Action |
+| --- | --- |
+| Chrome Web Store | Listing with a 30-second demo video and three screenshots |
+| Reddit | Weekly posts in r/SecurityAnalysis and r/ValueInvesting, following each subreddit's self-promotion rules |
+| College investment clubs | A short email offering a free tool, sent to clubs at schools you are applying to |
+| LinkedIn | Launch post, then one post per notable finding |
+| Product Hunt | One launch day after the first 50 installs |
+
+### Targets by March 31, 2027
+
+- 100 Chrome Web Store installs
+- 10 short user conversations, with notes kept in the repo
+- A bug list from real filings, each fixed or documented
+
+## On the application
+
+The project reads as tool, research and users together; the numbers in brackets are filled in only with real results.
+
+**Activities list (under 150 characters):**
+
+> Founder, Redline: free extension tracking 10-K changes; studied \[N\] filings 2019–26; \[X\] users
+
+**Resume line:**
+
+> Built Redline, a free Chrome extension and public index that track year-over-year changes in SEC annual reports, inspired by "Lazy Prices" (Journal of Finance, 2020). Analyzed \[N\] 10-K filings from 2019–2026 and found \[main finding\]. \[X\] installs.
+
+### Interview talking points
+
+1. **Why:** a published paper found investors miss changes in annual reports, and the tools that show them cost professionals hundreds of dollars a year.
+2. **The hard part:** matching paragraphs that moved or were lightly reworded, and finding the same section in differently formatted filings.
+3. **What went wrong:** the first research design had survivorship bias and a likely-decayed trading signal, so the study was redesigned before any data was run.
+4. **Honesty about tools:** Claude Code assisted with the build; you designed the method, tested it on real filings and can explain every part.
+
+## Sources
+
+- [Lazy Prices, NBER working paper](https://www.nber.org/papers/w25084) and [NBER Digest summary](https://www.nber.org/digest/nov18/are-investors-inattentive-sec-mandated-corporate-reports)
+- [McLean and Pontiff, Does Academic Research Destroy Stock Return Predictability?](https://www.gwern.net/doc/economics/2016-mclean.pdf)
+- [Quiver Quantitative Risk Factors Dashboard](https://www.quiverquant.com/riskfactors/PRTM)
+- [BamSEC: Compare Filings](https://help.bamsec.com/docs/compare-filings)
+- [AlphaSense: Blacklining](https://help.alpha-sense.com/en/articles/5653956-track-changes-between-major-filings-with-blacklining)
+- [SEC: Accessing EDGAR Data](https://www.sec.gov/edgar/searchedgar/accessing-edgar-data.htm)
+- [17 CFR 249.310, Form 10-K deadlines](https://www.ecfr.gov/current/title-17/chapter-II/part-249/subpart-D/section-249.310)
+- [Olshan: smaller reporting company disclosure relief](https://www.olshanlaw.com/Securities-Law-Blog/Reminders-Proxy-Statement-Anti-Disclosure)
+- [Chrome: The Prompt API](https://developer.chrome.com/docs/ai/prompt-api)
+- [Chrome AI developer forum: input quota](https://groups.google.com/a/chromium.org/g/chrome-ai-dev-preview-discuss/c/IUHkRzyZcOE)
+- [Chrome: declarativeNetRequest](https://developer.chrome.com/docs/extensions/reference/api/declarativeNetRequest)
+- [Chrome Web Store Developer Agreement](https://developer.chrome.com/docs/webstore/terms)
+
+* [DLA Piper: Item 1C cybersecurity disclosure in fiscal 2023 10-Ks](https://www.dlapiper.com/en/insights/publications/2024/02/updates-to-form-10-k-for-fiscal-year-2023)
+* [College Board: 2027 AP Exam dates](https://apcentral.collegeboard.org/courses/exam-dates-and-fees)
+* [SEC: EDGAR APIs](https://www.sec.gov/search-filings/edgar-application-programming-interfaces)
