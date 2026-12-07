@@ -10,7 +10,7 @@ Built with help from Claude Code. The design, testing and research method are do
 
 ## Status
 
-In development. See PLAN.md for the phases. Phase 1 is done: type a ticker and Redline finds the company's two most recent back-to-back yearly reports (10-Ks).
+In development. See PLAN.md for the phases. Phase 1 is done: type a ticker and Redline finds the company's two most recent back-to-back yearly reports (10-Ks). Phase 2 is done: the section finder locates Risk Factors, Cybersecurity, Legal Proceedings and MD&A in a 10-K. It is tested against 50 real filings whose section boundaries were checked by hand. The side panel that shows the comparison comes in Phase 3.
 
 ## Known limitations
 

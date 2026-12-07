@@ -168,3 +168,36 @@ One entry per work session: date, what was built, what broke, what's next.
 
 **Next**
 - Engine modules in this order: decode, text-lines (then stop if any filing's lines differ from the drafts), headings, section-end, classify, layout, sections.
+
+## 2026-12-07: Phase 2 section finder done
+
+**Built**
+- Engine modules in `extension/src/engine/`. All are plain functions with no DOM, network or storage, so the same code runs in Node tests and in the service worker:
+  - `decode.ts` turns filing bytes into text;
+  - `text-lines.ts` turns HTML into lines, using htmlparser2's Parser;
+  - `headings.ts` finds item headings and table-of-contents entries;
+  - `section-end.ts` holds `trimSectionEnd` (approved signature) and `countLines`;
+  - `classify.ts` labels sections present, not-required or pointer-only;
+  - `layout.ts` detects cross-reference layouts;
+  - `sections.ts` holds `findSections`;
+  - `chars.ts` holds small helpers so JavaScript counts characters and word characters the way Python does.
+- **Acceptance (`npm run test:phase2`) passes:**
+  - extracted lines are identical to the reviewed drafts for all 50 filings;
+  - 48 filings match their reviewed boundaries exactly on all 4 sections;
+  - only GE Aerospace FY2024 and Citigroup FY2023 are flagged (cross-reference layout), and they return no boundaries.
+- `npm test`: 220 tests, 220 pass, 0 to-do.
+- **Speed** (built extension code, Node 26 on an Apple M5):
+  - the largest filing (Citigroup, 16.3 MB) extracts in about 250 ms; the finder then flags it in under 1 ms;
+  - the largest filing the finder fully searches (Duke Energy, 16.0 MB) extracts in about 250 ms, and the finder takes about 4 ms (10 ms on the first, cold run).
+
+**Broke**
+- **First line comparison: 34 of 50 identical.** In the other 16, the TypeScript text stopped partway through.
+  - Cause: XHTML-style self-closing tags such as `<td style="display:none"/>`. Python treats `<tag/>` as complete. htmlparser2 in HTML mode treated it as an open hidden element, so everything after it was skipped.
+  - Fix, approved by Nikhil: a tag written ending in `/>` now follows Python's rule. A block tag ends the line, and nothing else happens.
+  - Turning on htmlparser2's `recognizeSelfClosing` option was also needed, so that `<script/>` and `<style/>` don't swallow the rest of the filing.
+  - Two new tests cover this, with expected values from the Python extractor: self-closing br, div and td, and self-closing script and style. After the fix, all 50 filings are identical.
+- My file-writing tool stores `\u` escapes as the raw characters. A raw line-separator character broke a regular expression, so invisible characters in the engine and tests are now written as `\u` escapes. The existing test strings were checked byte-identical.
+- No test, `boundaries.json` or `verdicts.json` was edited to make anything pass. The only test-file changes were the escapes above and the two new self-closing tests.
+
+**Next**
+- Phase 3 (matcher, change scores, side panel): propose the plan and wait for approval. The side panel needs plain-English text for flagged filings, pointer-only sections and a missing required Item 1C.

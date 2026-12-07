@@ -28,14 +28,20 @@ const cases: [string, string, string[]][] = [
   ['entities are decoded', '<p>Risk&nbsp;Factors &amp; &#8220;quotes&#8221; &rsquo; &#x2014;</p>', ['Risk Factors & “quotes” ’ —']],
   [
     'whitespace, zero-width and ideographic spaces collapse; empty lines are dropped',
-    '<p>  many \t\n  spaces​and　ideographic﻿end  </p><p>   </p><p> </p>',
+    '<p>  many \t\n  spaces\u200band\u3000ideographic\ufeffend  </p><p>   </p><p>\u00a0</p>',
     ['many spaces and ideographic end'],
   ],
   ['inline XBRL facts are inline', '<p>Revenue was <ix:nonFraction name="us-gaap:Revenues">5</ix:nonFraction> million</p>', ['Revenue was 5 million']],
   ['comments are ignored', '<p>before<!-- a comment -->after</p>', ['beforeafter']],
   ['cells outside a row still add spaces', '<td>cell one</td><td>cell two</td>', ['cell one cell two']],
   ['list items are lines', '<li>one</li><li>two</li>', ['one', 'two']],
-  ['a heading styled with a span stays on one line', '<p>Item 7.<span style="font-weight:bold">Management’s Discussion</span></p>', ['Item 7.Management’s Discussion']],
+  ['a heading styled with a span stays on one line', '<p>Item 7.<span style="font-weight:bold">Management’s Discussion</span></p>', ['Item 7.Management’s Discussion']],  // Tags written ending in "/>" are complete in themselves (Python's rule): block tags end the line, nothing else happens.
+  [
+    'self-closing br, div and td: block tags end the line; no hiding, no skipping, no cell space',
+    '<p>a<br/>b</p><div/>c<div>d<div/>e</div><table><tr><td>x</td><td/><td style="display:none"/><td>y</td></tr></table><div style="display:none"/><p>after</p>',
+    ['a', 'b', 'c', 'd', 'e', 'x y', 'after'],
+  ],
+  ['self-closing script and style hide nothing after them', '<p>before</p><script/><p>middle</p><style type="text/css"/><p>after</p>', ['before', 'middle', 'after']],
 ];
 
 describe('extractLines', () => {
