@@ -54,8 +54,8 @@ describe('built extension', () => {
     assert.match(readFileSync(join(vendor, 'entities', 'LICENSE'), 'utf8'), /Redistribution and use in source and binary forms/); // BSD-2-Clause
   });
 
-  test('vendored code uses no Node or DOM APIs', () => {
-    const banned = /["']node:|\brequire\(|\bprocess\.|\bBuffer\.|\bDOMParser\b|\bdocument\.|\bwindow\./;
+  test('vendored code uses no Node or DOM APIs and makes no network requests', () => {
+    const banned = /["']node:|\brequire\(|\bprocess\.|\bBuffer\.|\bDOMParser\b|\bdocument\.|\bwindow\.|\bfetch\(|XMLHttpRequest|WebSocket|sendBeacon|importScripts/;
     const hits = jsFiles(join(dist, 'vendor')).filter((f) => banned.test(readFileSync(f, 'utf8'))).map((f) => relative(dist, f));
     assert.deepEqual(hits, []);
   });
