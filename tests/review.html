@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Redline · Phase 2 boundary review</title>
+<style>
+  :root {
+    --ink: #1d1d1f; --muted: #5f6368; --line: #dadce0; --bg: #f6f7f9; --accent: #b3261e;
+    --ok: #1e7e34; --ok-bg: #e6f4ea; --bad: #b3261e; --bad-bg: #fce8e6; --warn-bg: #fef7e0; --warn: #8a5a00;
+    font: 14px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; color: var(--ink);
+  }
+  body { margin: 0; background: var(--bg); }
+  header.bar {
+    position: sticky; top: 0; z-index: 5; background: #fff; border-bottom: 1px solid var(--line);
+    padding: 10px 20px; display: flex; gap: 16px; align-items: center; flex-wrap: wrap;
+  }
+  header.bar h1 { font-size: 16px; margin: 0; color: var(--accent); }
+  .progress { font-weight: 600; }
+  .saved { color: var(--muted); font-size: 12px; min-width: 120px; }
+  .saved.error { color: var(--bad); font-weight: 600; }
+  select, button { font: inherit; }
+  main { max-width: 1100px; margin: 0 auto; padding: 16px 20px 80px; }
+  .intro { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 12px 16px; margin-bottom: 16px; }
+  .intro p { margin: 4px 0; }
+  .filing { background: #fff; border: 1px solid var(--line); border-radius: 10px; margin-bottom: 18px; }
+  .filing > .head { padding: 12px 16px; border-bottom: 1px solid var(--line); }
+  .filing h2 { margin: 0; font-size: 16px; }
+  .meta { color: var(--muted); font-size: 12px; }
+  .why { margin-top: 4px; }
+  .cards { display: grid; gap: 0; }
+  .card { padding: 12px 16px; border-top: 1px solid var(--line); }
+  .card:first-child { border-top: 0; }
+  .card.correct { background: linear-gradient(90deg, var(--ok-bg) 0 6px, transparent 6px); }
+  .card.wrong { background: linear-gradient(90deg, var(--bad-bg) 0 6px, transparent 6px); }
+  .card h3 { margin: 0; font-size: 14px; display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+  .badge { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; padding: 1px 7px; border-radius: 999px; background: #e8eaed; }
+  .badge.present { background: #e8f0fe; color: #174ea6; }
+  .badge.not-required { background: #f3e8fd; color: #6b21a8; }
+  .badge.pointer { background: var(--warn-bg); color: var(--warn); }
+  .badge.absent { background: #e8eaed; color: var(--muted); }
+  .explain { color: var(--muted); font-size: 12px; margin: 2px 0 6px; }
+  .note { background: var(--warn-bg); color: #5c3d00; border-radius: 6px; padding: 6px 10px; margin: 6px 0; font-size: 13px; }
+  .note.stale { background: var(--bad-bg); color: var(--bad); font-weight: 600; }
+  .excerpt { border: 1px solid var(--line); border-radius: 8px; overflow: hidden; margin: 6px 0; font: 12.5px/1.45 ui-monospace, SFMono-Regular, Menlo, monospace; }
+  .excerpt .label { background: var(--bg); color: var(--muted); font: 600 11px/1.4 system-ui, sans-serif; text-transform: uppercase; letter-spacing: .04em; padding: 3px 10px; border-top: 1px solid var(--line); }
+  .excerpt .label:first-child { border-top: 0; }
+  .ln { display: grid; grid-template-columns: 64px 1fr; border-top: 1px solid #f1f3f4; cursor: pointer; }
+  .ln .no { color: var(--muted); text-align: right; padding: 3px 8px; user-select: none; }
+  .ln .tx { padding: 3px 10px 3px 0; white-space: pre-wrap; word-break: break-word; max-height: 4.4em; overflow: hidden; }
+  .ln.open .tx { max-height: none; }
+  .ln.ctx .tx, .ln.ctx .no { color: #9aa0a6; font-style: italic; }
+  .gap { text-align: center; color: var(--muted); padding: 2px; border-top: 1px dashed var(--line); font-size: 12px; }
+  .actions { display: flex; gap: 8px; align-items: center; margin-top: 8px; flex-wrap: wrap; }
+  .actions button { border: 1px solid var(--line); background: #fff; border-radius: 6px; padding: 4px 14px; cursor: pointer; }
+  .actions button.on.c { background: var(--ok); color: #fff; border-color: var(--ok); }
+  .actions button.on.w { background: var(--bad); color: #fff; border-color: var(--bad); }
+  textarea { width: 100%; min-height: 48px; font: inherit; border: 1px solid var(--line); border-radius: 6px; padding: 6px; margin-top: 6px; box-sizing: border-box; }
+  .hidden { display: none !important; }
+  a { color: #0b57d0; }
+</style>
+</head>
+<body>
+<header class="bar">
+  <h1>Redline · boundary review</h1>
+  <span class="progress" id="progress">Loading…</span>
+  <label>Show
+    <select id="filter">
+      <option value="all">all sections</option>
+      <option value="todo">not yet reviewed</option>
+      <option value="wrong">marked wrong</option>
+      <option value="notes">drafts with a note</option>
+    </select>
+  </label>
+  <button id="next" type="button">Next unreviewed ↓</button>
+  <span class="saved" id="saved"></span>
+</header>
+<main>
+  <section class="intro">
+    <p><strong>How to review.</strong> Each card shows where the draft thinks a section starts and ends: the line before it (grey), its first 3 lines, its last 3 lines, and the line after it (grey). Click a long line to see all of it.</p>
+    <p><strong>Correct</strong> means: it starts at the item heading, ends just before the next item heading (page numbers and running headers at the end are left out), and the label (present, not required, pointer-only, absent) is right. Otherwise mark <strong>Wrong</strong> and, if you can, say what the right start or end is.</p>
+    <p>Every click is saved to <code>tests/fixtures/phase2/verdicts.json</code>. Use <a id="sec-help" href="https://www.sec.gov/edgar/search/" target="_blank" rel="noopener noreferrer">SEC.gov</a> links on each filing to check the original.</p>
+  </section>
+  <div id="list"></div>
+</main>
+<script type="module">
+const ITEMS = ['1A', '1C', '3', '7'];
+const TITLES = { '1A': 'Risk Factors', '1C': 'Cybersecurity', '3': 'Legal Proceedings', '7': "Management's Discussion and Analysis (MD&A)" };
+const STATUS_TEXT = {
+  'present': 'Section found. Check the start (item heading) and the end (just before the next item).',
+  'not-required': 'The section only says it is not required or not applicable (no real content).',
+  'pointer': 'Pointer-only (PLAN.md rule): the text only points elsewhere. Check that this is the whole pointer.',
+  'absent': 'Not found in this filing. Correct means the filing really has no such section.',
+};
+
+const $ = (sel) => document.querySelector(sel);
+let data, verdicts = {}, saveTimer;
+
+function el(tag, cls, text) {
+  const e = document.createElement(tag);
+  if (cls) e.className = cls;
+  if (text !== undefined) e.textContent = text;
+  return e;
+}
+
+// FNV-1a hash of a draft entry: a verdict counts only for the draft it was given on.
+function hash(obj) {
+  const s = JSON.stringify(obj);
+  let h = 0x811c9dc5;
+  for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 0x01000193) >>> 0; }
+  return h.toString(16).padStart(8, '0');
+}
+
+function verdictFor(id, item) {
+  const v = verdicts[id]?.[item];
+  if (!v) return null;
+  return { ...v, stale: v.draftHash !== hash(data.boundaries.filings[id].sections[item]) };
+}
+
+function lineRow(no, text, ctx) {
+  const r = el('div', 'ln' + (ctx ? ' ctx' : ''));
+  r.append(el('span', 'no', no === null ? '' : String(no + 1)), el('span', 'tx', text));
+  r.addEventListener('click', () => r.classList.toggle('open'));
+  return r;
+}
+
+function excerpt(s) {
+  const box = el('div', 'excerpt');
+  if (s.status === 'absent') return null;
+  box.append(el('div', 'label', 'line before'), lineRow(s.startLine - 1, s.before || '(start of document)', true));
+  const n = s.endLine - s.startLine + 1;
+  if (n <= 6) {
+    box.append(el('div', 'label', `whole section (${n} line${n === 1 ? '' : 's'})`));
+    const seen = new Map();
+    s.first.forEach((t, k) => seen.set(s.startLine + k, t));
+    s.last.forEach((t, k) => seen.set(s.endLine - s.last.length + 1 + k, t));
+    [...seen.keys()].sort((a, b) => a - b).forEach((i) => box.append(lineRow(i, seen.get(i))));
+  } else {
+    box.append(el('div', 'label', 'first 3 lines'));
+    s.first.forEach((t, k) => box.append(lineRow(s.startLine + k, t)));
+    box.append(el('div', 'gap', `… ${n - 6} more lines …`));
+    box.append(el('div', 'label', 'last 3 lines'));
+    s.last.forEach((t, k) => box.append(lineRow(s.endLine - s.last.length + 1 + k, t)));
+  }
+  box.append(el('div', 'label', 'line after'), lineRow(s.endLine + 1, s.after || '(end of document)', true));
+  return box;
+}
+
+function card(f, item) {
+  const s = data.boundaries.filings[f.id].sections[item];
+  const c = el('div', 'card');
+  c.dataset.id = f.id; c.dataset.item = item; c.dataset.note = s.note ? '1' : '';
+  const h = el('h3');
+  h.append(el('span', '', `Item ${item} · ${TITLES[item]}`), el('span', `badge ${s.status}`, s.status.replace('-', ' ')));
+  if (s.status !== 'absent') h.append(el('span', 'meta', `lines ${s.startLine + 1}–${s.endLine + 1} · ${s.chars.toLocaleString()} characters`));
+  c.append(h, el('div', 'explain', STATUS_TEXT[s.status]));
+  if (s.note) c.append(el('div', 'note', s.note));
+  const stale = el('div', 'note stale hidden', 'This draft changed after your verdict. Please check it again.');
+  c.append(stale);
+  const ex = excerpt(s);
+  if (ex) c.append(ex);
+
+  const actions = el('div', 'actions');
+  const ok = el('button', 'c', '✓ Correct'), bad = el('button', 'w', '✗ Wrong');
+  ok.type = bad.type = 'button';
+  const comment = el('textarea', 'hidden');
+  comment.placeholder = "What's wrong? For example: \"should end before 'Item 1B'\" or \"Item 1C is under 'Cybersecurity' on line 612\".";
+  actions.append(ok, bad);
+  c.append(actions, comment);
+
+  const paint = () => {
+    const v = verdictFor(f.id, item);
+    ok.classList.toggle('on', v?.verdict === 'correct');
+    bad.classList.toggle('on', v?.verdict === 'wrong');
+    c.classList.toggle('correct', v?.verdict === 'correct' && !v.stale);
+    c.classList.toggle('wrong', v?.verdict === 'wrong');
+    stale.classList.toggle('hidden', !v?.stale);
+    comment.classList.toggle('hidden', v?.verdict !== 'wrong');
+    if (v?.verdict === 'wrong' && document.activeElement !== comment) comment.value = v.comment ?? '';
+  };
+  const set = (verdict) => {
+    verdicts[f.id] ??= {};
+    const prev = verdicts[f.id][item];
+    verdicts[f.id][item] = { verdict, comment: verdict === 'wrong' ? (prev?.comment ?? '') : undefined, draftHash: hash(s), at: new Date().toISOString() };
+    if (verdict === 'correct') delete verdicts[f.id][item].comment;
+    paint(); update(); save();
+    if (verdict === 'wrong') comment.focus();
+  };
+  ok.addEventListener('click', () => set('correct'));
+  bad.addEventListener('click', () => set('wrong'));
+  comment.addEventListener('input', () => { verdicts[f.id][item].comment = comment.value; save(); });
+  c.paint = paint;
+  paint();
+  return c;
+}
+
+function render() {
+  const list = $('#list');
+  for (const f of data.filings) {
+    const box = el('section', 'filing');
+    const head = el('div', 'head');
+    head.append(el('h2', '', `${f.company} (${f.ticker}) · year ending ${f.reportDate}`));
+    const meta = el('div', 'meta', `${f.id} · filed ${f.filingDate} · ${f.format === 'old-html' ? 'old HTML' : 'inline XBRL'} · ${(f.bytes / 1e6).toFixed(1)} MB · ${data.boundaries.filings[f.id].lineCount.toLocaleString()} lines · `);
+    const a = el('a', '', 'open on SEC.gov'); a.href = f.url; a.target = '_blank'; a.rel = 'noopener noreferrer';
+    meta.append(a);
+    head.append(meta, el('div', 'why', f.why));
+    const cards = el('div', 'cards');
+    ITEMS.forEach((item) => cards.append(card(f, item)));
+    box.append(head, cards);
+    list.append(box);
+  }
+}
+
+function counts() {
+  let done = 0, wrong = 0;
+  for (const f of data.filings) for (const item of ITEMS) {
+    const v = verdictFor(f.id, item);
+    if (v && !v.stale) { done++; if (v.verdict === 'wrong') wrong++; }
+  }
+  return { done, wrong, total: data.filings.length * ITEMS.length };
+}
+
+function update() {
+  const { done, wrong, total } = counts();
+  $('#progress').textContent = `${done} of ${total} reviewed · ${wrong} wrong`;
+  applyFilter();
+}
+
+function applyFilter() {
+  const mode = $('#filter').value;
+  document.querySelectorAll('.card').forEach((c) => {
+    const v = verdictFor(c.dataset.id, c.dataset.item);
+    const show = mode === 'all' || (mode === 'todo' && (!v || v.stale)) || (mode === 'wrong' && v?.verdict === 'wrong') || (mode === 'notes' && c.dataset.note);
+    c.classList.toggle('hidden', !show);
+  });
+  document.querySelectorAll('.filing').forEach((b) => b.classList.toggle('hidden', !b.querySelector('.card:not(.hidden)')));
+}
+
+function save() {
+  clearTimeout(saveTimer);
+  $('#saved').className = 'saved'; $('#saved').textContent = 'Saving…';
+  saveTimer = setTimeout(async () => {
+    try {
+      const res = await fetch('/api/verdicts', { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ verdicts }) });
+      if (!res.ok) throw new Error((await res.json()).error);
+      $('#saved').textContent = `Saved ${new Date().toLocaleTimeString()}`;
+    } catch (e) {
+      $('#saved').className = 'saved error';
+      $('#saved').textContent = `NOT SAVED: ${e.message}. Is npm run review still running?`;
+    }
+  }, 300);
+}
+
+$('#filter').addEventListener('change', applyFilter);
+$('#next').addEventListener('click', () => {
+  const next = [...document.querySelectorAll('.card')].find((c) => { const v = verdictFor(c.dataset.id, c.dataset.item); return !v || v.stale; });
+  if (next) { next.classList.remove('hidden'); next.closest('.filing').classList.remove('hidden'); next.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
+});
+
+const [d, v] = await Promise.all([fetch('/api/data').then((r) => r.json()), fetch('/api/verdicts').then((r) => r.json())]);
+data = d; verdicts = v.verdicts ?? {};
+render(); update();
+</script>
+</body>
+</html>

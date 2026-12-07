@@ -70,3 +70,23 @@ One entry per work session: date, what was built, what broke, what's next.
 
 **Next**
 - Waiting for approval of the 50-filing list. Then: draft UNVERIFIED boundaries, build tests/review.html, Nikhil reviews all 50, then the section finder.
+
+## 2026-12-07: Phase 2 preparation (test filings, draft boundaries, review page)
+
+**Built**
+- PLAN.md: added the "Pointer-only section" definition. Commit 194906b.
+- `tests/fixtures/phase2/filings.json`: the 50 approved 10-Ks, rebalanced so every period year 2019–2025 has at least 5 (6/6/5/6/6/10/11). Includes sha256 and size for each. Only metadata is committed.
+- `npm run fetch-filings`: downloads the filings into the gitignored `.cache/filings` (2 requests per second, project User-Agent) and verifies checksums. 50 files, 223 MB, 29 s.
+- `scripts/draft_boundaries.py` (Python standard library only) drafts Items 1A, 1C, 3 and 7 for all 50 filings into `boundaries.json`, all marked UNVERIFIED.
+  - Result: 137 present, 9 not required, 29 pointer-only and 25 absent.
+  - GE and Citigroup use a cross-reference index, so their entries are drafted by hand.
+- `tests/review.html` with `npm run review`: a local page served on 127.0.0.1 only. It saves Correct/Wrong verdicts to `tests/fixtures/phase2/verdicts.json` and refuses requests from other sites. Each verdict is tied to a hash of the draft it was given on.
+
+**Broke / corrections**
+- Correction to the last entry: Microsoft FY2025's Item 1C heading is not broken. The source is `CY</span><span>BERSECURITY`; my rough extraction added the space. It stays in the set as a test that inline pieces are joined without spaces.
+- Apple FY2023 does have an Item 1C heading; it only says "Not applicable". It is classed as not-required.
+- The first drafting rules treated short real sections ("Item 3 … See Note 15 … Item 4") as table-of-contents lines. They also rejected headings that share a line with their text. Both are fixed; the review is the real check.
+- 21 of 50 Item 3s are pointer-only (usually "see Note X"). Under the new rule they get no score and are left out of the study.
+
+**Next**
+- Nikhil reviews all 200 drafted sections. Then the parser choice (works in Node and service workers), then the section finder, tests first.

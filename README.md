@@ -28,6 +28,9 @@ npm install
 npm test             # offline unit tests
 npm run test:live    # Phase 1 acceptance test against live SEC data (about 15 seconds)
 npm run build        # builds extension/dist
+npm run fetch-filings     # downloads the 50 Phase 2 test 10-Ks into .cache/filings (about 230 MB, checksums verified)
+npm run draft-boundaries  # drafts expected section boundaries (needs Python 3.12+)
+npm run review            # boundary review page at http://127.0.0.1:4173
 ```
 
 To try it: open `chrome://extensions`, turn on **Developer mode**, click **Load unpacked** and choose `extension/dist`.

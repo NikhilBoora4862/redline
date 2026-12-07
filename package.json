@@ -13,7 +13,10 @@
     "typecheck": "tsc -p tsconfig.json --noEmit && tsc -p tsconfig.test.json",
     "test": "node --test \"tests/unit/**/*.test.ts\"",
     "test:live": "node --test \"tests/live/**/*.test.ts\"",
-    "capture-fixtures": "node scripts/capture-fixtures.ts"
+    "capture-fixtures": "node scripts/capture-fixtures.ts",
+    "fetch-filings": "node scripts/fetch-filings.ts",
+    "draft-boundaries": "python3.13 -I scripts/draft_boundaries.py",
+    "review": "node scripts/review-server.mjs"
   },
   "devDependencies": {
     "@types/chrome": "0.3.10",

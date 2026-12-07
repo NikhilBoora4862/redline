@@ -1,0 +1,312 @@
+"""Draft expected section boundaries for the Phase 2 test filings.
+
+Every boundary written here is marked UNVERIFIED. A person checks each one in
+tests/review.html before the section finder is written. This script is a drafting
+aid, not the section finder: its guesses are the starting point for human review.
+
+Run:  python3.13 scripts/draft_boundaries.py   (after: npm run fetch-filings)
+
+Text extraction rules (the section finder must produce the same text):
+  - script, style, head, ix:header and any element with display:none are skipped
+  - block elements (p, div, br, tr, li, h1-h6, table, ...) end the current line
+  - table cells (td, th) are separated by one space
+  - inline elements (span, font, b, a, ...) add nothing, so "CY</span><span>BERSECURITY" stays one word
+  - HTML entities are decoded, non-breaking and other Unicode spaces become spaces,
+    runs of whitespace collapse to one space, empty lines are dropped
+Sections:
+  - a section starts at its item heading (the first one that is not a table-of-contents line)
+  - it ends at the last content line before the next item heading, not counting
+    trailing page numbers, "Table of Contents" links or running page headers
+"""
+from __future__ import annotations
+
+import hashlib
+import json
+import re
+import sys
+from html.parser import HTMLParser
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+MANIFEST = ROOT / "tests" / "fixtures" / "phase2" / "filings.json"
+OUT = ROOT / "tests" / "fixtures" / "phase2" / "boundaries.json"
+CACHE = ROOT / ".cache" / "filings"
+
+SECTIONS = ["1A", "1C", "3", "7"]
+SECTION_TITLES = {"1A": "Risk Factors", "1C": "Cybersecurity", "3": "Legal Proceedings", "7": "Management's Discussion and Analysis"}
+ITEM_1C_REQUIRED_FROM = "2023-12-15"  # fiscal years ending on or after this date
+
+BLOCK = {
+    "p", "div", "br", "tr", "li", "h1", "h2", "h3", "h4", "h5", "h6", "table", "ul", "ol", "hr",
+    "section", "article", "blockquote", "pre", "center", "dt", "dd", "dl", "thead", "tbody", "tfoot",
+    "caption", "body", "html", "form", "header", "footer", "nav", "address", "figure", "page",
+}
+CELL = {"td", "th"}
+SKIP = {"script", "style", "head", "title", "ix:header", "noscript"}
+VOID = {"br", "hr", "img", "meta", "link", "input", "col", "area", "base", "wbr", "source"}
+SPACES = re.compile(r"[\s  -​  　﻿]+")
+
+
+class Extractor(HTMLParser):
+    def __init__(self) -> None:
+        super().__init__(convert_charrefs=True)
+        self.lines: list[str] = []
+        self.buf: list[str] = []
+        self.skip_tag: str | None = None
+        self.skip_depth = 0
+
+    def flush(self) -> None:
+        line = SPACES.sub(" ", "".join(self.buf)).strip()
+        if line:
+            self.lines.append(line)
+        self.buf = []
+
+    def handle_starttag(self, tag, attrs):
+        if self.skip_tag is not None:
+            if tag == self.skip_tag and tag not in VOID:
+                self.skip_depth += 1
+            return
+        style = (dict(attrs).get("style") or "").replace(" ", "").lower()
+        if tag in SKIP or ("display:none" in style and tag not in VOID):
+            self.skip_tag, self.skip_depth = tag, 1
+            return
+        if tag in BLOCK:
+            self.flush()
+        elif tag in CELL:
+            self.buf.append(" ")
+
+    def handle_startendtag(self, tag, attrs):
+        if self.skip_tag is None and tag in BLOCK:
+            self.flush()
+
+    def handle_endtag(self, tag):
+        if self.skip_tag is not None:
+            if tag == self.skip_tag:
+                self.skip_depth -= 1
+                if self.skip_depth == 0:
+                    self.skip_tag = None
+            return
+        if tag in BLOCK:
+            self.flush()
+        elif tag in CELL:
+            self.buf.append(" ")
+
+    def handle_data(self, data):
+        if self.skip_tag is None:
+            self.buf.append(data)
+
+    def close(self):
+        super().close()
+        self.flush()
+
+
+def decode(data: bytes) -> str:
+    head = data[:4096].decode("ascii", "ignore").lower()
+    m = re.search(r"charset=[\"']?([a-z0-9_-]+)", head)
+    declared = m.group(1) if m else None
+    for enc in [declared, "utf-8", "cp1252", "latin-1"]:
+        if not enc:
+            continue
+        try:
+            return data.decode(enc)
+        except (LookupError, UnicodeDecodeError):
+            continue
+    return data.decode("latin-1")
+
+
+def extract_lines(data: bytes) -> list[str]:
+    p = Extractor()
+    p.feed(decode(data))
+    p.close()
+    return p.lines
+
+
+HEAD = re.compile(r"^(?:part\s+[iv]+\s*[,.:\-–—]?\s*)?items?\s*(\d{1,2})(?:\s?([a-c]))?(?![a-z0-9])", re.I)
+PAGE_NOISE = re.compile(
+    r"^(\(?\d{1,3}\)?|\d{1,3}\s*[-–]\s*\d{1,3}|[ivxlc]{1,6}|-\s*\d{1,3}\s*-|page \d+|f-\d+|table of contents|index|back to contents|return to table of contents|\d{1,3}\s*\|.*|.*\|\s*\d{1,3}|parts? [iv]+( (and|&) [iv]+)?( item \d{1,2}[a-c]?)?)$",
+    re.I,
+)
+NOT_REQUIRED = re.compile(r"not required|not applicable", re.I)
+POINTER = re.compile(
+    r"\b(refer to|see|reference is made to|appears? on pages?|incorporated (herein )?by reference|(is|are) (included|set forth|contained|presented) (in|under)|appears? (in|under))\b",
+    re.I,
+)
+
+
+TITLES = {
+    "1": r"business", "1A": r"risk\s*factors", "1B": r"unresolved", "1C": r"cyber\s*security",
+    "2": r"propert", "3": r"legal\s*proceedings", "4": r"(mine\s*safety|submission|\(?removed|\[?reserved)",
+    "5": r"market", "6": r"(selected|\[?reserved)", "7": r"management", "7A": r"quantitative", "8": r"financial\s*statements",
+}
+ANSWER = re.compile(r"^(none|not applicable|n/a|inapplicable)\.?$", re.I)
+
+
+def heading_item(line: str) -> str | None:
+    m = HEAD.match(line)
+    if not m:
+        return None
+    item = (m.group(1) + (m.group(2) or "")).upper()
+    if len(line) > 160:
+        # A long line is a heading only when the item's own title follows the number
+        # ("Item 1A. Risk Factors. The Company qualifies ..."), not a sentence that starts with "Item 7".
+        title = TITLES.get(item)
+        if not title or not re.match(r"[\s.:\-–—]*" + title, line[m.end():m.end() + 60], re.I):
+            return None
+    return item
+
+
+def is_toc(lines: list[str], i: int, item: str) -> bool:
+    """A table-of-contents entry ends with a page number, or is followed by another item heading
+    with nothing but short title-like lines in between (real sections have content, even just "None")."""
+    if re.search(r"\s\d{1,3}(\s*[-–]\s*\d{1,3})?$", lines[i]) and len(lines[i]) < 140:
+        return True
+    for j in range(i + 1, min(i + 5, len(lines))):
+        line = lines[j]
+        if heading_item(line):
+            return True
+        if PAGE_NOISE.match(line):
+            continue
+        title = TITLES.get(item)
+        if j == i + 1 and title and len(line) < 200 and re.match(title, line, re.I):
+            continue  # the heading's title on its own line ("Item 7." / "Management's Discussion ...")
+        if ANSWER.match(line) or len(line) >= 60 or line.rstrip().endswith((".", ":")):
+            return False
+    return False
+
+
+def find_section(lines: list[str], heads: list[tuple[int, str]], item: str):
+    starts = [i for i, it in heads if it == item and not is_toc(lines, i, item)]
+    if not starts:
+        return None
+    start = starts[0]
+    # The table of contents is always before the real heading, so the next heading of another item ends the section.
+    nxt = next((i for i, it in heads if i > start and it != item), len(lines))
+    end = nxt - 1
+    while end > start and PAGE_NOISE.match(lines[end]):
+        end -= 1
+    return start, end
+
+
+LEAD = re.compile(
+    r"^(?:part\s+[iv]+\W*)?(?:items?\s*\d{1,2}\s?[a-c]?\W*)?"
+    r"(?:risk\s*factors|cyber\s*security|legal\s*proceedings|management.{0,100}?operations(?:\s*\(MD&A\))?)?[\s.:\-–—]*",
+    re.I,
+)
+
+
+def section_body(lines: list[str], start: int, end: int) -> str:
+    """Section text without its heading words, including any text that shares the heading's line."""
+    return LEAD.sub("", " ".join(lines[start : end + 1]), count=1)
+
+
+def classify(item: str, body: str) -> str:
+    if item in ("1A", "1C") and NOT_REQUIRED.search(body[:400]) and len(body) < 1500:
+        return "not-required"
+    if len(body) < 700 and POINTER.search(body):
+        return "pointer"
+    return "present"
+
+
+# Hand-drafted entries for cross-reference-index layouts, where items have no "Item N" headings.
+# start/endBefore are regular expressions matched against whole lines; "occurrence" picks the nth match;
+# "lines" takes that many lines instead of ending before a heading.
+XREF = "Cross-reference layout: drafted by hand from the filing's Form 10-K cross-reference index. "
+MANUAL: dict[str, dict[str, dict]] = {
+    "GE-2024-12-31": {
+        "1A": {"start": r"^RISK FACTORS\. ", "endBefore": r"^LEGAL PROCEEDINGS\. ", "note": XREF + "Index: pages 26-33."},
+        "1C": {"start": r"^CYBERSECURITY\. ", "endBefore": r"^RISK FACTORS\. ", "note": XREF + "Index: page 25."},
+        "3": {"start": r"^LEGAL PROCEEDINGS\. ", "endBefore": r"^MANAGEMENT AND AUDITOR", "note": XREF + "Index: pages 73-74 (a note to the financial statements)."},
+        "7": {"start": r"^MANAGEMENT.S DISCUSSION AND ANALYSIS OF FINANCIAL CONDITION AND RESULTS OF OPERATIONS \(MD&A\)\. ",
+              "endBefore": r"^OTHER FINANCIAL DATA\.$",
+              "note": XREF + "Index: pages 8-24. Ends before 'Other financial data' (Item 5 material, page 24); check the end."},
+    },
+    "C-2023-12-31": {
+        "1A": {"start": r"^RISK FACTORS$", "occurrence": 2, "endBefore": r"^CLIMATE CHANGE AND NET ZERO$",
+               "note": XREF + "Index: pages 48-62. The 'Climate change and net zero' section also starts on page 62; check whether it belongs to Item 1A (drafted as not included)."},
+        "1C": {"start": r"^1C\. Cybersecurity", "lines": 1, "status": "pointer",
+               "note": XREF + "Item 1C has no heading of its own: the index points to pages 55-56 (inside Risk Factors) and 119-121. Drafted as pointer-only under the PLAN.md rule. Mark Wrong if it should be treated another way."},
+        "3": {"start": r"^3\. Legal Proceedings", "lines": 1, "status": "pointer", "note": XREF + "The index entry itself says 'See Note 30'."},
+        "7": {"start": r"^7\. Management", "lines": 1, "status": "pointer",
+              "note": XREF + "MD&A has no item heading and is split across pages 6-30 and 68-129. Drafted as pointer-only under the PLAN.md rule, so Citi's MD&A would get no change score. Mark Wrong if it should be treated another way."},
+    },
+}
+
+
+def manual_section(lines: list[str], spec: dict):
+    hits = [i for i, l in enumerate(lines) if re.search(spec["start"], l)]
+    start = hits[spec.get("occurrence", 1) - 1]
+    if "lines" in spec:
+        return start, start + spec["lines"] - 1
+    end = next(i for i in range(start + 1, len(lines)) if re.search(spec["endBefore"], lines[i])) - 1
+    while end > start and PAGE_NOISE.match(lines[end]):
+        end -= 1
+    return start, end
+
+
+def draft(f: dict, lines: list[str]) -> dict:
+    heads = [(i, it) for i, line in enumerate(lines) if (it := heading_item(line))]
+    sections = {}
+    for item in SECTIONS:
+        spec = MANUAL.get(f["id"], {}).get(item)
+        found = manual_section(lines, spec) if spec else find_section(lines, heads, item)
+        if found is None:
+            note = "No heading found."
+            if item == "1C" and f["reportDate"] >= ITEM_1C_REQUIRED_FROM:
+                note = "No Item 1C heading found, although Item 1C was required for this year. Check whether the content is under another heading."
+            sections[item] = {"status": "absent", "note": note}
+            continue
+        start, end = found
+        body = section_body(lines, start, end)
+        status = spec.get("status") if spec and "status" in spec else classify(item, body)
+        entry = {
+            "status": status,
+            "startLine": start,
+            "endLine": end,
+            "first": lines[start : min(start + 3, end + 1)],
+            "last": lines[max(end - 2, start) : end + 1],
+            "before": lines[start - 1] if start > 0 else "",
+            "after": lines[end + 1] if end + 1 < len(lines) else "",
+            "chars": len(body),
+        }
+        checks = []
+        if status == "present" and len(body) < 300 and item != "3":
+            checks.append("very short")
+        if item in ("1C", "3") and len(body) > 40_000:
+            checks.append("very long: may run past the real end")
+        if item == "7" and status == "present" and len(body) < 3000:
+            checks.append("short for an MD&A")
+        if spec:
+            entry["note"] = spec["note"]
+        elif checks:
+            entry["note"] = "Check: " + "; ".join(checks) + "."
+        sections[item] = entry
+    return {"lineCount": len(lines), "sections": sections}
+
+
+def main() -> int:
+    manifest = json.loads(MANIFEST.read_text())
+    out = {
+        "status": "UNVERIFIED",
+        "about": "Draft expected section boundaries for the Phase 2 test filings, made by scripts/draft_boundaries.py. "
+        "Every entry is UNVERIFIED until a person marks it Correct in tests/review.html (verdicts go to verdicts.json). "
+        "Line numbers refer to the text extraction rules in scripts/draft_boundaries.py. "
+        "status: present | not-required (Item 1A or 1C says it is not required or not applicable) | pointer (only points elsewhere; see PLAN.md) | absent.",
+        "filings": {},
+    }
+    for f in manifest["filings"]:
+        path = CACHE / f"{f['accession']}_{f['primaryDocument']}"
+        if not path.exists():
+            print(f"missing {path}: run npm run fetch-filings first", file=sys.stderr)
+            return 1
+        data = path.read_bytes()
+        if hashlib.sha256(data).hexdigest() != f["sha256"]:
+            print(f"checksum mismatch for {f['id']}", file=sys.stderr)
+            return 1
+        out["filings"][f["id"]] = draft(f, extract_lines(data))
+    OUT.write_text(json.dumps(out, indent=1, ensure_ascii=False) + "\n")
+    print(f"wrote {OUT.relative_to(ROOT)}")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
