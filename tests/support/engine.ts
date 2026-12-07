@@ -238,4 +238,8 @@ export interface PanelTextModule {
     state: Exclude<SectionState, 'compared'>,
     ctx: { company: string; item: ItemId; currentReportDate: string; pointerText?: { current: string | null; prior: string | null } },
   ): string;
+  /** The labels drawn on a paragraph: its kind, then "Moved", then a minor-change marker. */
+  paragraphLabels(p: DisplayParagraph): string[];
+  /** Only an unchanged, unmoved paragraph whose text is exactly the same in both years is folded under "Unchanged". */
+  foldedUnderUnchanged(p: DisplayParagraph): boolean;
 }

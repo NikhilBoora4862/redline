@@ -5,7 +5,7 @@
 import { describe, test } from 'node:test';
 import assert from 'node:assert/strict';
 import { assertPlainMessage } from '../support/cases.ts';
-import { loadSource, untilSource, type ItemId, type PanelTextModule, type SectionState } from '../support/engine.ts';
+import { loadSource, untilSource, type DisplayParagraph, type ItemId, type PanelTextModule, type SectionState } from '../support/engine.ts';
 
 const opts = untilSource('sidepanel/panel-text');
 const load = () => loadSource<PanelTextModule>('sidepanel/panel-text');
@@ -82,5 +82,63 @@ describe('side panel text', () => {
         for (const p of patterns) assert.match(t, p);
       });
     }
+  });
+
+  describe('paragraph markers: a changed number never looks untouched', () => {
+    const para = (over: Partial<DisplayParagraph>): DisplayParagraph => ({
+      kind: 'unchanged',
+      oldText: 'The Company had $6.0 billion of commercial paper outstanding.',
+      newText: 'The Company had $6.0 billion of commercial paper outstanding.',
+      moved: false,
+      minorEdits: false,
+      similarity: 1,
+      diff: null,
+      ...over,
+    });
+    const dollarChanged = para({
+      newText: 'The Company had $10.0 billion of commercial paper outstanding.',
+      minorEdits: true,
+      diff: [
+        { op: 'equal', text: 'The Company had ' },
+        { op: 'delete', text: '$6.0' },
+        { op: 'insert', text: '$10.0' },
+        { op: 'equal', text: ' billion of commercial paper outstanding.' },
+      ],
+    });
+
+    test('identical text: folded under Unchanged, no marker', opts, async () => {
+      const { paragraphLabels, foldedUnderUnchanged } = await load();
+      assert.equal(foldedUnderUnchanged(para({})), true);
+      assert.deepEqual(paragraphLabels(para({})), ['Unchanged']);
+    });
+
+    test('a dollar amount changed: shown in place with its marker', opts, async () => {
+      const { paragraphLabels, foldedUnderUnchanged } = await load();
+      assert.equal(foldedUnderUnchanged(dollarChanged), false);
+      assert.deepEqual(paragraphLabels(dollarChanged), ['Unchanged', 'Only numbers, dates or punctuation changed']);
+      assert.notDeepEqual(paragraphLabels(dollarChanged), paragraphLabels(para({})));
+    });
+
+    test('small wording changes above 0.95: shown in place with its marker', opts, async () => {
+      const { paragraphLabels, foldedUnderUnchanged } = await load();
+      const p = para({ newText: 'The Company had $6.0 billion of commercial paper outstanding at year end.', similarity: 0.97, diff: [] });
+      assert.equal(foldedUnderUnchanged(p), false);
+      assert.deepEqual(paragraphLabels(p), ['Unchanged', 'Small wording changes']);
+    });
+
+    test('a moved paragraph is shown in place, even with identical text', opts, async () => {
+      const { paragraphLabels, foldedUnderUnchanged } = await load();
+      assert.equal(foldedUnderUnchanged(para({ moved: true })), false);
+      assert.deepEqual(paragraphLabels(para({ moved: true })), ['Unchanged', 'Moved']);
+    });
+
+    test('other kinds', opts, async () => {
+      const { paragraphLabels, foldedUnderUnchanged } = await load();
+      assert.deepEqual(paragraphLabels(para({ kind: 'added', oldText: null })), ['Added']);
+      assert.deepEqual(paragraphLabels(para({ kind: 'deleted', newText: null })), ['Removed']);
+      assert.deepEqual(paragraphLabels(para({ kind: 'reworded', similarity: 0.7, moved: true })), ['Reworded', 'Moved']);
+      assert.deepEqual(paragraphLabels(para({ kind: 'new', oldText: null })), []);
+      for (const kind of ['added', 'deleted', 'reworded', 'new'] as const) assert.equal(foldedUnderUnchanged(para({ kind })), false);
+    });
   });
 });

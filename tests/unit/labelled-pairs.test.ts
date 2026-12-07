@@ -32,6 +32,10 @@ describe('hand-labelled paragraph pairs', () => {
     assert.ok(pairs.filter((p) => p.kind === 'real').length >= 15, 'mostly real filing text');
   });
 
+  test('R10 (negation flip) is labelled reworded', () => {
+    assert.equal(pairs.find((p) => p.id === 'R10')?.expected, 'reworded');
+  });
+
   for (const p of pairs) {
     test(`${p.id}: ${p.expected} (${p.old.source} -> ${p.new.source})`, until('normalize', 'similarity', 'paragraph-match', 'thresholds'), async () => {
       const { normalizeTokens } = await loadEngine<NormalizeModule>('normalize');

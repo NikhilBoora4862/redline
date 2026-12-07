@@ -85,9 +85,17 @@ describe('STOP_WORDS', () => {
     assert.deepEqual([...STOP_WORDS].sort(), listed![2]!.split(', ').sort());
   });
 
+  test('PLAN.md\'s list has no negation words', () => {
+    const listedWords = listed![2]!.split(', ');
+    for (const w of ['no', 'not', 'nor', 'never', 'none', 'without', 'cannot', 'neither', 'nothing', 'nobody', 'nowhere']) {
+      assert.ok(!listedWords.includes(w), `${w} is a negation and must not be a stop word`);
+    }
+    assert.deepEqual(listedWords.filter((w) => /n['’]?t$/.test(w)), [], "no n't forms");
+  });
+
   test('negations and modal verbs are not stop words', opts, async () => {
     const { STOP_WORDS } = await loadEngine<NormalizeModule>('normalize');
-    for (const w of ['no', 'not', 'nor', 'may', 'might', 'can', 'could', 'will', 'would', 'shall', 'should', 'must']) {
+    for (const w of ['no', 'not', 'nor', 'never', 'none', 'without', 'cannot', 'isn', 't', 'may', 'might', 'can', 'could', 'will', 'would', 'shall', 'should', 'must']) {
       assert.ok(!STOP_WORDS.has(w), `${w} must be kept`);
     }
   });
@@ -96,4 +104,22 @@ describe('STOP_WORDS', () => {
     const { STOP_WORDS } = await loadEngine<NormalizeModule>('normalize');
     for (const w of ['_date_', '_money_', '_pct_', '_num_']) assert.ok(!STOP_WORDS.has(w));
   });
+});
+
+describe('negations survive normalization', () => {
+  const pairs: [string, string][] = [
+    ['The Company is not currently subject to any material legal proceedings.', 'The Company is currently subject to material legal proceedings.'],
+    ['is not currently subject to', 'is currently subject to'],
+    ['The Company isn’t currently subject to', 'The Company is currently subject to'],
+    ["The Company can't guarantee supply", 'The Company can guarantee supply'],
+    ['The Company cannot guarantee supply', 'The Company can guarantee supply'],
+    ['There is no assurance', 'There is assurance'],
+    ['It never failed', 'It failed'],
+    ['without approval', 'with approval'],
+  ];
+  for (const [a, b] of pairs) {
+    test(`${JSON.stringify(a)} and ${JSON.stringify(b)} stay different`, opts, async () => {
+      assert.notDeepEqual(await tokens(a), await tokens(b));
+    });
+  }
 });
