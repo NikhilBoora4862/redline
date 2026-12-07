@@ -148,3 +148,23 @@ One entry per work session: date, what was built, what broke, what's next.
 - README.md and PRIVACY.md now have a "Third-party code" line.
 
 **Next.** The section finder plan, tests first, for approval.
+
+## 2026-12-07: Phase 2 section finder, tests first
+
+**Decisions (approved by Nikhil)**
+- Module plan, tests before code, and option A for cross-reference layouts: the finder detects a 10-K laid out with a "Form 10-K cross-reference index" instead of Item headings, flags it, and returns no boundaries. In the test set these are GE Aerospace FY2024 and Citigroup FY2023.
+- **Research note:** filings flagged as cross-reference layouts are excluded from the study sample. The pipeline must count them by year and report the count, with the reason, in the paper's limitations section, so readers can see which large companies are missing. Until version 2 reads these layouts, the sample under-represents companies that use them. Those tend to be large conglomerates and banks.
+- The acceptance test allows only GE and Citigroup to be flagged. It fails if any other filing is flagged, and a flagged filing must return no boundaries.
+
+**Built (tests and fixtures only; no engine code yet)**
+- `boundaries.json` now has a checksum of each filing's extracted lines (`linesSha256`). Its status is REVIEWED, which the drafting script sets only when all 200 sections have a Correct verdict on exactly the current draft. No section moved, and all 200 verdicts still match.
+- Unit tests for every planned engine module, with expected values checked against the Python drafting rules:
+  - `decode`, `text-lines`, `headings`, `section-end`, `classify`, `sections`;
+  - `layout`: the GE and Citigroup index pages are detected, and Apple's normal contents page is not.
+  Each runs as TODO until its module file exists, then as a normal test (`tests/support/engine.ts` also records the approved API).
+- `tests/unit/expected-boundaries.test.ts` checks that the expected boundaries stay fully reviewed.
+- `npm run test:phase2` runs the acceptance test on the 50 real filings. It checks that extracted lines are identical to the reviewed drafts, then that 48 filings match exactly and only GE and Citigroup are flagged.
+- PLAN.md Version 2 list and README Known limitations: cross-reference layouts.
+
+**Next**
+- Engine modules in this order: decode, text-lines (then stop if any filing's lines differ from the drafts), headings, section-end, classify, layout, sections.

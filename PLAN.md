@@ -71,6 +71,7 @@ Version 1 is five features that work for any large U.S. company's 10-K, with no 
 - Quarterly reports (10-Qs)
 - A shareable image of a comparison for social posts
 - Follow in-filing note references (e.g. "See Note 15") for Legal Proceedings
+- Cross-reference layouts: read 10-Ks that use a Form 10-K cross-reference index instead of Item headings (GE, Citigroup); v1 flags them
 
 ### Out of scope
 

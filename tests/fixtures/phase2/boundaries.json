@@ -1,9 +1,10 @@
 {
- "status": "UNVERIFIED",
- "about": "Draft expected section boundaries for the Phase 2 test filings, made by scripts/draft_boundaries.py. Every entry is UNVERIFIED until a person marks it Correct in tests/review.html (verdicts go to verdicts.json). Line numbers refer to the text extraction rules in scripts/draft_boundaries.py. status: present | not-required (Item 1A or 1C says it is not required or not applicable) | pointer (only points elsewhere; see PLAN.md) | absent.",
+ "status": "REVIEWED",
+ "about": "Expected section boundaries for the Phase 2 test filings, drafted by scripts/draft_boundaries.py and reviewed in tests/review.html. status is REVIEWED only when every section has a Correct verdict in verdicts.json given on exactly this draft. Line numbers refer to the text extraction rules in scripts/draft_boundaries.py; linesSha256 is the checksum of each filing's lines. status: present | not-required (Item 1A or 1C says it is not required or not applicable) | pointer (only points elsewhere; see PLAN.md) | absent.",
  "filings": {
   "AAPL-2024-09-28": {
    "lineCount": 1536,
+   "linesSha256": "c7854b3639b798e5bac40430ebbdee7d996bb3840e245d3e2e315ecf1550b146",
    "sections": {
     "1A": {
      "status": "present",
@@ -81,6 +82,7 @@
   },
   "AAPL-2023-09-30": {
    "lineCount": 1551,
+   "linesSha256": "a1dbd54cdcc28999be7752ecc9e94920ecd6e962ef8c18ed6c9f27d16f307785",
    "sections": {
     "1A": {
      "status": "present",
@@ -156,6 +158,7 @@
   },
   "MSFT-2025-06-30": {
    "lineCount": 5315,
+   "linesSha256": "79ffc3f69e8c664cacf4c78bf3a809dace11c7a8a9faea42b98eb40b9c6f5797",
    "sections": {
     "1A": {
      "status": "present",
@@ -231,6 +234,7 @@
   },
   "MSFT-2023-06-30": {
    "lineCount": 5459,
+   "linesSha256": "b63e6b2441cb82fabaa9146ce60ec09ecb76a0e2971ba7f2c778571d20c65d32",
    "sections": {
     "1A": {
      "status": "present",
@@ -292,6 +296,7 @@
   },
   "TSLA-2025-12-31": {
    "lineCount": 2164,
+   "linesSha256": "f6f59cdcfeb77d60e3c5ab460331e608dda2c7e0c3fbf59c43b7e32ea58683e3",
    "sections": {
     "1A": {
      "status": "present",
@@ -367,6 +372,7 @@
   },
   "TSLA-2024-12-31": {
    "lineCount": 2382,
+   "linesSha256": "2a360d7954ef5d0576618f6a48cf903f00cee6790680fcf8c25ed3cdce738e0c",
    "sections": {
     "1A": {
      "status": "present",
@@ -442,6 +448,7 @@
   },
   "BRK-B-2025-12-31": {
    "lineCount": 8961,
+   "linesSha256": "cae955969e344735f74d32fa52afafe42602661b6bb60d66e2f3166028656ecf",
    "sections": {
     "1A": {
      "status": "present",
@@ -519,6 +526,7 @@
   },
   "NVDA-2025-01-26": {
    "lineCount": 2151,
+   "linesSha256": "0a6a1be867e2913a76208ac7558bc3df5fa43243009b32be4618704ea0289f14",
    "sections": {
     "1A": {
      "status": "present",
@@ -594,6 +602,7 @@
   },
   "GOOGL-2023-12-31": {
    "lineCount": 2502,
+   "linesSha256": "6b824a8b51dab93fbba038ddd4a36e58197d3c8c3527a99cbcf5dfb2785f9038",
    "sections": {
     "1A": {
      "status": "present",
@@ -669,6 +678,7 @@
   },
   "JPM-2025-12-31": {
    "lineCount": 11146,
+   "linesSha256": "99e9d3704f9b5a4b2091a16d4ca719707ec4254e2043dc63a5af46a8ef657bc2",
    "sections": {
     "1A": {
      "status": "present",
@@ -740,6 +750,7 @@
   },
   "C-2023-12-31": {
    "lineCount": 10489,
+   "linesSha256": "ccb22a8af41baf6860c60deedc27eaa484b1b10f6b652aed995649e6bc1aa23e",
    "sections": {
     "1A": {
      "status": "present",
@@ -809,6 +820,7 @@
   },
   "IBM-2024-12-31": {
    "lineCount": 657,
+   "linesSha256": "bc8bc8265b3988e84d57dc359ee45382cc0c72fda5e0b84aabc84dadf352d2f3",
    "sections": {
     "1A": {
      "status": "present",
@@ -882,6 +894,7 @@
   },
   "GE-2024-12-31": {
    "lineCount": 2245,
+   "linesSha256": "f305e84c8aaf2815473bbdc8c01f78110ab50ebea1186097bf967bcb2592255f",
    "sections": {
     "1A": {
      "status": "present",
@@ -959,6 +972,7 @@
   },
   "XOM-2024-12-31": {
    "lineCount": 4000,
+   "linesSha256": "49159b9a439388cf06813c8e76682c71709303968cdfb70dbc1ab71f510853e1",
    "sections": {
     "1A": {
      "status": "present",
@@ -1034,6 +1048,7 @@
   },
   "CVX-2023-12-31": {
    "lineCount": 3745,
+   "linesSha256": "dbf0f7a5e71fe5a7a392122b52543ec114ab8af3862ca875814e12bbd382dd28",
    "sections": {
     "1A": {
      "status": "present",
@@ -1109,6 +1124,7 @@
   },
   "DUK-2024-12-31": {
    "lineCount": 10326,
+   "linesSha256": "56aea812209f0f48b1511b38de3f376b25c8e91b50320cf4be9c81eb74565043",
    "sections": {
     "1A": {
      "status": "present",
@@ -1186,6 +1202,7 @@
   },
   "O-2024-12-31": {
    "lineCount": 3151,
+   "linesSha256": "2c84879078678fbafb8f7d2afc5334332f9ab41734978a1d5f2f19566663b267",
    "sections": {
     "1A": {
      "status": "present",
@@ -1261,6 +1278,7 @@
   },
   "PGR-2024-12-31": {
    "lineCount": 1313,
+   "linesSha256": "a42251aca33ee50eefa57fc2786e3fa076a2dfbad3a452623f9390af23922630",
    "sections": {
     "1A": {
      "status": "present",
@@ -1334,6 +1352,7 @@
   },
   "FERG-2025-07-31": {
    "lineCount": 2079,
+   "linesSha256": "99559edda5facdc1a4d691dd5ff1d6537ca9d4016543f42c04c67512f01a16c3",
    "sections": {
     "1A": {
      "status": "present",
@@ -1409,6 +1428,7 @@
   },
   "SHOP-2024-12-31": {
    "lineCount": 2363,
+   "linesSha256": "8c3139c15467a6ddeeeab2b3246de8cf54827db81540717f48eadf8bf6f35456",
    "sections": {
     "1A": {
      "status": "present",
@@ -1484,6 +1504,7 @@
   },
   "CRWV-2025-12-31": {
    "lineCount": 3102,
+   "linesSha256": "8b9fe4930259a41346adbfa1d3ac512f454b4389676b7422dfd4bd5dea4021df",
    "sections": {
     "1A": {
      "status": "present",
@@ -1559,6 +1580,7 @@
   },
   "GSBC-2025-12-31": {
    "lineCount": 13398,
+   "linesSha256": "92532559fe6adf55633e96918428e9207eb57d074bc52250ef7f1a09ef6853d1",
    "sections": {
     "1A": {
      "status": "present",
@@ -1636,6 +1658,7 @@
   },
   "AMPY-2025-12-31": {
    "lineCount": 4320,
+   "linesSha256": "3a31fd3b87e2038be292236ec6879e0b3b8a9d72b22d205adb51ac995da5c07d",
    "sections": {
     "1A": {
      "status": "present",
@@ -1711,6 +1734,7 @@
   },
   "LFWD-2025-12-31": {
    "lineCount": 4515,
+   "linesSha256": "1fc350973d3d5c791236c4e4c626850e5517587dbac1e58278a5a9b2e9ece08f",
    "sections": {
     "1A": {
      "status": "present",
@@ -1788,6 +1812,7 @@
   },
   "COST-2020-08-30": {
    "lineCount": 1709,
+   "linesSha256": "e40f87b9102b3e80618ed0d9e1dc51bf52cb14ed38d2ac829277a2eb36ba9d70",
    "sections": {
     "1A": {
      "status": "present",
@@ -1849,6 +1874,7 @@
   },
   "PTCT-2020-12-31": {
    "lineCount": 5991,
+   "linesSha256": "bb213321138cbbc6d4628feb43af40dc91c9587e7e751a266328402690906a3c",
    "sections": {
     "1A": {
      "status": "present",
@@ -1910,6 +1936,7 @@
   },
   "GS-2020-12-31": {
    "lineCount": 17844,
+   "linesSha256": "07d68eef9912ffb803fa7ec13421ca33394404aedce419909317bf0d80ad9ca4",
    "sections": {
     "1A": {
      "status": "present",
@@ -1973,6 +2000,7 @@
   },
   "WMT-2022-01-31": {
    "lineCount": 1988,
+   "linesSha256": "5abd4985114c2a17283877afc91d73a8e8ea8c31cbfe6c1dda889eaecfe0e4e7",
    "sections": {
     "1A": {
      "status": "present",
@@ -2036,6 +2064,7 @@
   },
   "AMZN-2022-12-31": {
    "lineCount": 1788,
+   "linesSha256": "f9a7d5968100a3d92789fba2362d3bc1e3426a129529da8689c7c68114a79552",
    "sections": {
     "1A": {
      "status": "present",
@@ -2097,6 +2126,7 @@
   },
   "AMPY-2022-12-31": {
    "lineCount": 4386,
+   "linesSha256": "86f45e1db8594c1f97ac147d361c3f817b5559f6c99e7e611caeeee576616cae",
    "sections": {
     "1A": {
      "status": "present",
@@ -2160,6 +2190,7 @@
   },
   "MSFT-2021-06-30": {
    "lineCount": 5487,
+   "linesSha256": "fc0960f34a553510fdfc1237791b058ffca6e948d5d93bad0ee10d75bad228a9",
    "sections": {
     "1A": {
      "status": "present",
@@ -2223,6 +2254,7 @@
   },
   "TSLA-2021-12-31": {
    "lineCount": 6066,
+   "linesSha256": "9fafc12565ca0a80d74fba3c6408cde1b2d154b9a7a14c6348ca4fdbc45c64e2",
    "sections": {
     "1A": {
      "status": "present",
@@ -2286,6 +2318,7 @@
   },
   "NVDA-2022-01-30": {
    "lineCount": 2127,
+   "linesSha256": "7d4b1a89377e5cea0c057fe9752d38be8aeb0c301436e3984c5abb6c01fc07f4",
    "sections": {
     "1A": {
      "status": "present",
@@ -2347,6 +2380,7 @@
   },
   "BRK-B-2021-12-31": {
    "lineCount": 8638,
+   "linesSha256": "562217f5776446cbeae56cf32d242a9e4a0fb76fbf21efc6a7da21f94ffe18c9",
    "sections": {
     "1A": {
      "status": "present",
@@ -2408,6 +2442,7 @@
   },
   "AMZN-2020-12-31": {
    "lineCount": 1786,
+   "linesSha256": "71b65c9f9bbf102187826eb5c9ce24b587f6885ad0b77a80243b1b0bc3258046",
    "sections": {
     "1A": {
      "status": "present",
@@ -2469,6 +2504,7 @@
   },
   "KO-2022-12-31": {
    "lineCount": 3365,
+   "linesSha256": "a6f3010bcadad2476bd00913b9a75591d487c3c4fd4a6375902a844afdd5e99c",
    "sections": {
     "1A": {
      "status": "present",
@@ -2532,6 +2568,7 @@
   },
   "WMT-2019-01-31": {
    "lineCount": 6247,
+   "linesSha256": "b3e820232d397a9bee82dbe805f37eae9eeddc6bf03766fb54057fcc3b4316ec",
    "sections": {
     "1A": {
      "status": "present",
@@ -2595,6 +2632,7 @@
   },
   "NVDA-2019-01-27": {
    "lineCount": 4734,
+   "linesSha256": "421bb4229508faad12edfc26136df44c2c941fb7cb05c41f2ebc4157b01b23d8",
    "sections": {
     "1A": {
      "status": "present",
@@ -2656,6 +2694,7 @@
   },
   "GSBC-2019-12-31": {
    "lineCount": 12597,
+   "linesSha256": "4327438b3e673b2a199c8284ddf82e9700b001a4fbd81dd95162dc0cf8d8dc7c",
    "sections": {
     "1A": {
      "status": "present",
@@ -2717,6 +2756,7 @@
   },
   "LFWD-2019-12-31": {
    "lineCount": 1857,
+   "linesSha256": "7d721195e1352502906438af4644c9a7cc0fb096603241af8aa25de352dd2e98",
    "sections": {
     "1A": {
      "status": "present",
@@ -2780,6 +2820,7 @@
   },
   "AMPY-2019-12-31": {
    "lineCount": 8342,
+   "linesSha256": "fba73f00afaa601e31dd4d7e2359b15e01916b2a1446bb01d5f8ce068b4d3b2c",
    "sections": {
     "1A": {
      "status": "present",
@@ -2843,6 +2884,7 @@
   },
   "KAVL-2019-10-31": {
    "lineCount": 616,
+   "linesSha256": "39da00ded631d1577ed58d345907bd24198359214fc6282f5404526ad6e1f505",
    "sections": {
     "1A": {
      "status": "not-required",
@@ -2902,6 +2944,7 @@
   },
   "VPLM-2020-09-30": {
    "lineCount": 854,
+   "linesSha256": "41bb42c010e2c96e77f3d647fc2467fa1a525f720b8869d0f9bcd7b0927fe2bc",
    "sections": {
     "1A": {
      "status": "not-required",
@@ -2963,6 +3006,7 @@
   },
   "WHLR-2020-12-31": {
    "lineCount": 1968,
+   "linesSha256": "1b2374172e977af70f9e28d3ef90b3269499d76511fa2af989dc1cb84a0a9aa2",
    "sections": {
     "1A": {
      "status": "not-required",
@@ -3024,6 +3068,7 @@
   },
   "RMSL-2021-12-31": {
    "lineCount": 997,
+   "linesSha256": "e309543a54a1ceb68430ff47362ac64639f6b2e5943ea8487fac6f3ab3d132d2",
    "sections": {
     "1A": {
      "status": "not-required",
@@ -3083,6 +3128,7 @@
   },
   "HSTI-2021-12-31": {
    "lineCount": 1329,
+   "linesSha256": "065b7af276e34033c2b045f0dbcbf40c456a9fcde636cc2a4275345eda1228ed",
    "sections": {
     "1A": {
      "status": "not-required",
@@ -3142,6 +3188,7 @@
   },
   "PWDY-2022-12-31": {
    "lineCount": 680,
+   "linesSha256": "e3c8ed3b28547376f2c7ac2e8e0a68d3f193c704d4f66293e3063755020f0757",
    "sections": {
     "1A": {
      "status": "not-required",
@@ -3201,6 +3248,7 @@
   },
   "VNJA-2023-12-31": {
    "lineCount": 477,
+   "linesSha256": "a56f5814d62c416867f0a90b4c015755fa300b89745041c5d3fd6230fe6178dd",
    "sections": {
     "1A": {
      "status": "not-required",
@@ -3260,6 +3308,7 @@
   },
   "AITX-2025-02-28": {
    "lineCount": 2607,
+   "linesSha256": "c375b39d8dcd568e2959481fc22c3e1f84c918b76ff815be32f8a7176c6c5630",
    "sections": {
     "1A": {
      "status": "not-required",
@@ -3335,6 +3384,7 @@
   },
   "CUB-2024-12-31": {
    "lineCount": 1056,
+   "linesSha256": "42f10f4fdf43a005af82a6bd85bdca35dc516315de6465fb8e82713763a94ee5",
    "sections": {
     "1A": {
      "status": "present",

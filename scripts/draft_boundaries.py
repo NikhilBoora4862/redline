@@ -31,6 +31,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 MANIFEST = ROOT / "tests" / "fixtures" / "phase2" / "filings.json"
 OUT = ROOT / "tests" / "fixtures" / "phase2" / "boundaries.json"
+VERDICTS = ROOT / "tests" / "fixtures" / "phase2" / "verdicts.json"
 CACHE = ROOT / ".cache" / "filings"
 
 SECTIONS = ["1A", "1C", "3", "7"]
@@ -318,16 +319,45 @@ def draft(f: dict, lines: list[str]) -> dict:
         elif checks:
             entry["note"] = "Check: " + "; ".join(checks) + "."
         sections[item] = entry
-    return {"lineCount": len(lines), "sections": sections}
+    return {"lineCount": len(lines), "linesSha256": lines_sha256(lines), "sections": sections}
+
+
+def lines_sha256(lines: list[str]) -> str:
+    """Checksum of the extracted lines (joined with newlines, UTF-8). The extension's extractor must produce the same."""
+    return hashlib.sha256("\n".join(lines).encode("utf-8")).hexdigest()
+
+
+def draft_hash(entry: dict) -> str:
+    """Same FNV-1a hash as tests/review.html: over JSON.stringify(entry), counted in UTF-16 code units."""
+    s = json.dumps(entry, ensure_ascii=False, separators=(",", ":"))
+    units = s.encode("utf-16-le")
+    h = 0x811C9DC5
+    for i in range(0, len(units), 2):
+        h ^= units[i] | (units[i + 1] << 8)
+        h = (h * 0x01000193) & 0xFFFFFFFF
+    return f"{h:08x}"
+
+
+def review_status(filings: dict) -> str:
+    """REVIEWED only when every section has a Correct verdict given on exactly this draft."""
+    if not VERDICTS.exists():
+        return "UNVERIFIED"
+    verdicts = json.loads(VERDICTS.read_text())["verdicts"]
+    for fid, f in filings.items():
+        for item, entry in f["sections"].items():
+            v = verdicts.get(fid, {}).get(item)
+            if not v or v["verdict"] != "correct" or v["draftHash"] != draft_hash(entry):
+                return "UNVERIFIED"
+    return "REVIEWED"
 
 
 def main() -> int:
     manifest = json.loads(MANIFEST.read_text())
     out = {
         "status": "UNVERIFIED",
-        "about": "Draft expected section boundaries for the Phase 2 test filings, made by scripts/draft_boundaries.py. "
-        "Every entry is UNVERIFIED until a person marks it Correct in tests/review.html (verdicts go to verdicts.json). "
-        "Line numbers refer to the text extraction rules in scripts/draft_boundaries.py. "
+        "about": "Expected section boundaries for the Phase 2 test filings, drafted by scripts/draft_boundaries.py and reviewed in tests/review.html. "
+        "status is REVIEWED only when every section has a Correct verdict in verdicts.json given on exactly this draft. "
+        "Line numbers refer to the text extraction rules in scripts/draft_boundaries.py; linesSha256 is the checksum of each filing's lines. "
         "status: present | not-required (Item 1A or 1C says it is not required or not applicable) | pointer (only points elsewhere; see PLAN.md) | absent.",
         "filings": {},
     }
@@ -341,8 +371,9 @@ def main() -> int:
             print(f"checksum mismatch for {f['id']}", file=sys.stderr)
             return 1
         out["filings"][f["id"]] = draft(f, extract_lines(data))
+    out["status"] = review_status(out["filings"])
     OUT.write_text(json.dumps(out, indent=1, ensure_ascii=False) + "\n")
-    print(f"wrote {OUT.relative_to(ROOT)}")
+    print(f"wrote {OUT.relative_to(ROOT)} (status {out['status']})")
     return 0
 
 

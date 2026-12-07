@@ -3,13 +3,13 @@
  * excluding trailing page numbers, "Table of Contents" lines, running headers and separator lines.
  *
  * 1. The expected boundaries in tests/fixtures/phase2/boundaries.json obey the rule.
- * 2. The section finder applies the rule. This part is marked TODO until the finder exists (Phase 2 engine,
- *    tests first); it must pass, with the TODO removed, before the finder is done.
+ * 2. The section finder applies the rule (TODO until extension/src/engine/section-end.ts exists; see tests/support/engine.ts).
  */
 import { describe, test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { loadEngine, until, type SectionEndModule } from '../support/engine.ts';
 
 const FIX = join(import.meta.dirname, '..', 'fixtures', 'phase2');
 const boundaries = JSON.parse(readFileSync(join(FIX, 'boundaries.json'), 'utf8'));
@@ -74,17 +74,26 @@ describe('section end rule cases', () => {
     }
   });
 
-  // The engine module is loaded by a computed path so this file type-checks before the finder exists.
-  const ENGINE = '../../extension/src/engine/section-end.ts';
   for (const c of cases) {
-    test(`section finder trims ${c.filing} Item ${c.item}: ${c.why}`, { todo: 'section finder not written yet' }, async () => {
-      const { trimSectionEnd } = (await import(ENGINE)) as {
-        trimSectionEnd: (lines: string[], start: number, end: number, lineCounts: Map<string, number>) => number;
-      };
+    test(`section finder trims ${c.filing} Item ${c.item}: ${c.why}`, until('section-end'), async () => {
+      const { trimSectionEnd } = await loadEngine<SectionEndModule>('section-end');
       const counts = new Map<string, number>();
       for (const l of c.lines) counts.set(l, (counts.get(l) ?? 0) + 1);
       for (const [l, n] of Object.entries(c.documentLineCounts)) counts.set(l, n);
       assert.equal(trimSectionEnd(c.lines, 0, c.lines.length - 1, counts), c.expectedLastLine);
     });
   }
+});
+
+describe('countLines', () => {
+  test('counts each exact line', until('section-end'), async () => {
+    const { countLines } = await loadEngine<SectionEndModule>('section-end');
+    assert.deepEqual([...countLines(['a', 'b', 'a', 'Alphabet Inc.', 'a'])].sort(), [['Alphabet Inc.', 1], ['a', 3], ['b', 1]]);
+  });
+
+  test('the section never shrinks past its heading line', until('section-end'), async () => {
+    const { trimSectionEnd, countLines } = await loadEngine<SectionEndModule>('section-end');
+    const lines = ['Item 3. Legal Proceedings', '12', 'Table of Contents'];
+    assert.equal(trimSectionEnd(lines, 0, 2, countLines(lines)), 0);
+  });
 });
