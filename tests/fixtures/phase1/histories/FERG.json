@@ -1,0 +1,38 @@
+{
+ "company": {
+  "cik": 2011641,
+  "name": "Ferguson Enterprises Inc. /DE/"
+ },
+ "filings": [
+  {
+   "form": "10-KT",
+   "filingDate": "2026-02-27",
+   "reportDate": "2025-12-31",
+   "accession": "0002011641-26-000006",
+   "primaryDocument": "ferg-20251231.htm"
+  },
+  {
+   "form": "10-K",
+   "filingDate": "2025-09-26",
+   "reportDate": "2025-07-31",
+   "accession": "0002011641-25-000027",
+   "primaryDocument": "ferg-20250731.htm"
+  },
+  {
+   "form": "10-K",
+   "filingDate": "2024-09-25",
+   "reportDate": "2024-07-31",
+   "accession": "0002011641-24-000005",
+   "primaryDocument": "ferg-20240731.htm"
+  },
+  {
+   "form": "8-K12B",
+   "filingDate": "2024-08-01",
+   "reportDate": "2024-08-01",
+   "accession": "0001193125-24-190512",
+   "primaryDocument": "d866383d8k12b.htm"
+  }
+ ],
+ "complete": true,
+ "stale": false
+}

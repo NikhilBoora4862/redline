@@ -1,0 +1,136 @@
+{
+ "company": {
+  "cik": 1607962,
+  "name": "Lifeward Ltd."
+ },
+ "filings": [
+  {
+   "form": "10-K",
+   "filingDate": "2026-03-18",
+   "reportDate": "2025-12-31",
+   "accession": "0001178913-26-001208",
+   "primaryDocument": "zk2634619.htm"
+  },
+  {
+   "form": "10-K",
+   "filingDate": "2025-03-07",
+   "reportDate": "2024-12-31",
+   "accession": "0001178913-25-000736",
+   "primaryDocument": "zk2532799.htm"
+  },
+  {
+   "form": "10-K/A",
+   "filingDate": "2024-04-29",
+   "reportDate": "2023-12-31",
+   "accession": "0001178913-24-001464",
+   "primaryDocument": "zk2431343.htm"
+  },
+  {
+   "form": "10-K",
+   "filingDate": "2024-02-27",
+   "reportDate": "2023-12-31",
+   "accession": "0001178913-24-000730",
+   "primaryDocument": "zk2431037.htm"
+  },
+  {
+   "form": "10-K/A",
+   "filingDate": "2023-05-01",
+   "reportDate": "2022-12-31",
+   "accession": "0001178913-23-001636",
+   "primaryDocument": "zk2329611.htm"
+  },
+  {
+   "form": "10-K",
+   "filingDate": "2023-02-23",
+   "reportDate": "2022-12-31",
+   "accession": "0001178913-23-000722",
+   "primaryDocument": "zk2329265.htm"
+  },
+  {
+   "form": "10-K/A",
+   "filingDate": "2022-05-02",
+   "reportDate": "2021-12-31",
+   "accession": "0001178913-22-001766",
+   "primaryDocument": "zk2227709.htm"
+  },
+  {
+   "form": "10-K",
+   "filingDate": "2022-02-24",
+   "reportDate": "2021-12-31",
+   "accession": "0001178913-22-000800",
+   "primaryDocument": "zk2227327.htm"
+  },
+  {
+   "form": "10-K",
+   "filingDate": "2021-02-18",
+   "reportDate": "2020-12-31",
+   "accession": "0001178913-21-000678",
+   "primaryDocument": "zk2125569.htm"
+  },
+  {
+   "form": "10-K/A",
+   "filingDate": "2020-12-18",
+   "reportDate": "2019-12-31",
+   "accession": "0001178913-20-003397",
+   "primaryDocument": "zk2025269.htm"
+  },
+  {
+   "form": "10-K",
+   "filingDate": "2020-02-20",
+   "reportDate": "2019-12-31",
+   "accession": "0001213900-20-004363",
+   "primaryDocument": "f10k2019_rewalkrobotics.htm"
+  },
+  {
+   "form": "10-K",
+   "filingDate": "2019-02-08",
+   "reportDate": "2018-12-31",
+   "accession": "0001213900-19-001871",
+   "primaryDocument": "f10k2018_rewalkrobotics.htm"
+  },
+  {
+   "form": "10-K",
+   "filingDate": "2018-03-08",
+   "reportDate": "2017-12-31",
+   "accession": "0001607962-18-000007",
+   "primaryDocument": "rwlk1231201710-k.htm"
+  },
+  {
+   "form": "10-K/A",
+   "filingDate": "2017-04-27",
+   "reportDate": "2016-12-31",
+   "accession": "0001628280-17-004367",
+   "primaryDocument": "rwlk1231201610-ka.htm"
+  },
+  {
+   "form": "10-K",
+   "filingDate": "2017-02-17",
+   "reportDate": "2016-12-31",
+   "accession": "0001607962-17-000006",
+   "primaryDocument": "rwlk1231201610-k.htm"
+  },
+  {
+   "form": "10-K/A",
+   "filingDate": "2016-05-06",
+   "reportDate": "2015-12-31",
+   "accession": "0001144204-16-099351",
+   "primaryDocument": "v439009_10ka.htm"
+  },
+  {
+   "form": "10-K",
+   "filingDate": "2016-02-29",
+   "reportDate": "2015-12-31",
+   "accession": "0001607962-16-000007",
+   "primaryDocument": "rwlk1231201510-k.htm"
+  },
+  {
+   "form": "20-F",
+   "filingDate": "2015-02-27",
+   "reportDate": "2014-12-31",
+   "accession": "0001178913-15-000744",
+   "primaryDocument": "zk1516361.htm"
+  }
+ ],
+ "complete": true,
+ "stale": false
+}

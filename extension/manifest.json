@@ -1,0 +1,25 @@
+{
+  "manifest_version": 3,
+  "name": "Redline",
+  "version": "0.1.0",
+  "description": "See what changed in a company's yearly report (Form 10-K) since last year. Not investment advice.",
+  "minimum_chrome_version": "116",
+  "action": {
+    "default_title": "Redline",
+    "default_popup": "popup/popup.html"
+  },
+  "background": {
+    "service_worker": "background/service-worker.js",
+    "type": "module"
+  },
+  "side_panel": {
+    "default_path": "sidepanel/sidepanel.html"
+  },
+  "permissions": ["declarativeNetRequestWithHostAccess", "sidePanel"],
+  "host_permissions": ["https://www.sec.gov/*", "https://data.sec.gov/*"],
+  "declarative_net_request": {
+    "rule_resources": [
+      { "id": "sec_user_agent", "enabled": true, "path": "rules/sec_user_agent.json" }
+    ]
+  }
+}

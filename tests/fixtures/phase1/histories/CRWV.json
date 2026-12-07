@@ -1,0 +1,17 @@
+{
+ "company": {
+  "cik": 1769628,
+  "name": "CoreWeave, Inc."
+ },
+ "filings": [
+  {
+   "form": "10-K",
+   "filingDate": "2026-03-02",
+   "reportDate": "2025-12-31",
+   "accession": "0001769628-26-000104",
+   "primaryDocument": "crwv-20251231.htm"
+  }
+ ],
+ "complete": true,
+ "stale": false
+}

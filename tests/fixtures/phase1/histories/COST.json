@@ -1,0 +1,80 @@
+{
+ "company": {
+  "cik": 909832,
+  "name": "COSTCO WHOLESALE CORP /NEW"
+ },
+ "filings": [
+  {
+   "form": "10-K",
+   "filingDate": "2026-10-07",
+   "reportDate": "2026-08-30",
+   "accession": "0000909832-26-000093",
+   "primaryDocument": "cost-20260830.htm"
+  },
+  {
+   "form": "10-K",
+   "filingDate": "2025-10-08",
+   "reportDate": "2025-08-31",
+   "accession": "0000909832-25-000101",
+   "primaryDocument": "cost-20250831.htm"
+  },
+  {
+   "form": "10-K",
+   "filingDate": "2024-10-09",
+   "reportDate": "2024-09-01",
+   "accession": "0000909832-24-000049",
+   "primaryDocument": "cost-20240901.htm"
+  },
+  {
+   "form": "10-K",
+   "filingDate": "2023-10-11",
+   "reportDate": "2023-09-03",
+   "accession": "0000909832-23-000042",
+   "primaryDocument": "cost-20230903.htm"
+  },
+  {
+   "form": "10-K",
+   "filingDate": "2022-10-05",
+   "reportDate": "2022-08-28",
+   "accession": "0000909832-22-000021",
+   "primaryDocument": "cost-20220828.htm"
+  },
+  {
+   "form": "10-K",
+   "filingDate": "2021-10-06",
+   "reportDate": "2021-08-29",
+   "accession": "0000909832-21-000014",
+   "primaryDocument": "cost-20210829.htm"
+  },
+  {
+   "form": "10-K",
+   "filingDate": "2020-10-07",
+   "reportDate": "2020-08-30",
+   "accession": "0000909832-20-000017",
+   "primaryDocument": "cost-20200830.htm"
+  },
+  {
+   "form": "10-K",
+   "filingDate": "2019-10-11",
+   "reportDate": "2019-09-01",
+   "accession": "0000909832-19-000019",
+   "primaryDocument": "cost10k9119.htm"
+  },
+  {
+   "form": "10-K",
+   "filingDate": "2018-10-26",
+   "reportDate": "2018-09-02",
+   "accession": "0000909832-18-000013",
+   "primaryDocument": "cost10k9218.htm"
+  },
+  {
+   "form": "10-K",
+   "filingDate": "2017-10-18",
+   "reportDate": "2017-09-03",
+   "accession": "0000909832-17-000014",
+   "primaryDocument": "cost10k90317.htm"
+  }
+ ],
+ "complete": false,
+ "stale": false
+}

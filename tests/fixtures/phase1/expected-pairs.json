@@ -1,0 +1,25 @@
+{
+  "about": "Phase 1 acceptance cases. Expected filings were read from EDGAR filing lists (data.sec.gov submissions, including older pages for JPM and GS) on 2026-12-07, independently of Redline's matching code. Accession numbers can be checked at https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=<cik>&type=10-K. Filings after the cutoff in tests/config.ts are ignored.",
+  "cases": [
+    { "ticker": "AAPL",  "cik": 320193,  "why": "52/53-week year ending in late September", "expect": "pair", "current": "0000320193-26-000026", "prior": "0000320193-25-000079", "notes": [] },
+    { "ticker": "MSFT",  "cik": 789019,  "why": "June year-end", "expect": "pair", "current": "0001193125-26-323660", "prior": "0000950170-25-100235", "notes": [] },
+    { "ticker": "GOOGL", "cik": 1652044, "why": "December year-end", "expect": "pair", "current": "0001652044-26-000018", "prior": "0001652044-25-000014", "notes": [] },
+    { "ticker": "GOOG",  "cik": 1652044, "why": "second share class of the same company", "expect": "pair", "current": "0001652044-26-000018", "prior": "0001652044-25-000014", "notes": [] },
+    { "ticker": "BRK.B", "cik": 1067983, "why": "class ticker typed with a dot (SEC writes BRK-B)", "expect": "pair", "current": "0001193125-26-083899", "prior": "0000950170-25-025210", "notes": [] },
+    { "ticker": "WMT",   "cik": 104169,  "why": "January 31 year-end", "expect": "pair", "current": "0000104169-26-000055", "prior": "0000104169-25-000021", "notes": [] },
+    { "ticker": "NVDA",  "cik": 1045810, "why": "52/53-week year ending in late January (364 days apart)", "expect": "pair", "current": "0001045810-26-000021", "prior": "0001045810-25-000023", "notes": [] },
+    { "ticker": "COST",  "cik": 909832,  "why": "52/53-week year ending around August 31 (364 days apart)", "expect": "pair", "current": "0000909832-26-000093", "prior": "0000909832-25-000101", "notes": [] },
+    { "ticker": "AMZN",  "cik": 1018724, "why": "December year-end", "expect": "pair", "current": "0001018724-26-000004", "prior": "0001018724-25-000004", "notes": [] },
+    { "ticker": "JPM",   "cik": 19617,   "why": "heavy filer: prior 10-K is only in an older history page", "expect": "pair", "current": "0001628280-26-008131", "prior": "0000019617-25-000270", "notes": [] },
+    { "ticker": "GS",    "cik": 886982,  "why": "heavy filer: prior 10-K is only in an older history page", "expect": "pair", "current": "0000886982-26-000091", "prior": "0000886982-25-000005", "notes": [] },
+    { "ticker": "TSLA",  "cik": 1318605, "why": "10-K/A: amendments filed after both originals; newest yearly filing is an amendment", "expect": "pair", "current": "0001628280-26-003952", "prior": "0001628280-25-003063", "notes": ["amended"] },
+    { "ticker": "AMPY",  "cik": 1533924, "why": "smaller reporting company with a 10-K/A on the prior year", "expect": "pair", "current": "0001104659-26-025299", "prior": "0001558370-25-002273", "notes": ["amended"] },
+    { "ticker": "LFWD",  "cik": 1607962, "why": "smaller reporting company (non-accelerated); amendments only on older years", "expect": "pair", "current": "0001178913-26-001208", "prior": "0001178913-25-000736", "notes": [] },
+    { "ticker": "SHOP",  "cik": 1594805, "why": "switched from 40-F to 10-K in 2025; amendments on both years", "expect": "pair", "current": "0001594805-26-000007", "prior": "0001594805-25-000012", "notes": ["amended"] },
+    { "ticker": "FERG",  "cik": 2011641, "why": "changed fiscal year; newest yearly filing is a 10-KT transition report", "expect": "pair", "current": "0002011641-25-000027", "prior": "0002011641-24-000005", "notes": ["transition-report"] },
+    { "ticker": "TSM",   "cik": 1046179, "why": "foreign company filing 20-F", "expect": "no-pair", "reason": "files-20f" },
+    { "ticker": "CNQ",   "cik": 1017413, "why": "Canadian company filing 40-F", "expect": "no-pair", "reason": "files-40f" },
+    { "ticker": "CRWV",  "cik": 1769628, "why": "2025 IPO with only one 10-K", "expect": "no-pair", "reason": "only-one-10k" },
+    { "ticker": "XOM",   "cik": 2115436, "why": "ticker now belongs to a successor holding company (8-K12B, July 2026) with no 10-K yet", "expect": "no-pair", "reason": "successor-no-10k" }
+  ]
+}

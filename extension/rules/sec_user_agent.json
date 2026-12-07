@@ -1,0 +1,17 @@
+[
+  {
+    "id": 1,
+    "priority": 1,
+    "action": {
+      "type": "modifyHeaders",
+      "requestHeaders": [
+        { "header": "User-Agent", "operation": "set", "value": "Redline research redlineproject68@gmail.com" }
+      ]
+    },
+    "condition": {
+      "requestDomains": ["www.sec.gov", "data.sec.gov"],
+      "resourceTypes": ["xmlhttprequest"],
+      "excludedInitiatorDomains": ["sec.gov"]
+    }
+  }
+]

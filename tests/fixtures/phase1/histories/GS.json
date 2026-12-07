@@ -1,0 +1,24 @@
+{
+ "company": {
+  "cik": 886982,
+  "name": "GOLDMAN SACHS GROUP INC"
+ },
+ "filings": [
+  {
+   "form": "10-K",
+   "filingDate": "2026-02-25",
+   "reportDate": "2025-12-31",
+   "accession": "0000886982-26-000091",
+   "primaryDocument": "gs-20251231.htm"
+  },
+  {
+   "form": "10-K",
+   "filingDate": "2025-02-27",
+   "reportDate": "2024-12-31",
+   "accession": "0000886982-25-000005",
+   "primaryDocument": "gs-20241231.htm"
+  }
+ ],
+ "complete": false,
+ "stale": false
+}

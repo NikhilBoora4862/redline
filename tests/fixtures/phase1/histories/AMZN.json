@@ -1,0 +1,52 @@
+{
+ "company": {
+  "cik": 1018724,
+  "name": "AMAZON COM INC"
+ },
+ "filings": [
+  {
+   "form": "10-K",
+   "filingDate": "2026-02-06",
+   "reportDate": "2025-12-31",
+   "accession": "0001018724-26-000004",
+   "primaryDocument": "amzn-20251231.htm"
+  },
+  {
+   "form": "10-K",
+   "filingDate": "2025-02-07",
+   "reportDate": "2024-12-31",
+   "accession": "0001018724-25-000004",
+   "primaryDocument": "amzn-20241231.htm"
+  },
+  {
+   "form": "10-K",
+   "filingDate": "2024-02-02",
+   "reportDate": "2023-12-31",
+   "accession": "0001018724-24-000008",
+   "primaryDocument": "amzn-20231231.htm"
+  },
+  {
+   "form": "10-K",
+   "filingDate": "2023-02-03",
+   "reportDate": "2022-12-31",
+   "accession": "0001018724-23-000004",
+   "primaryDocument": "amzn-20221231.htm"
+  },
+  {
+   "form": "10-K",
+   "filingDate": "2022-02-04",
+   "reportDate": "2021-12-31",
+   "accession": "0001018724-22-000005",
+   "primaryDocument": "amzn-20211231.htm"
+  },
+  {
+   "form": "10-K",
+   "filingDate": "2021-02-03",
+   "reportDate": "2020-12-31",
+   "accession": "0001018724-21-000004",
+   "primaryDocument": "amzn-20201231.htm"
+  }
+ ],
+ "complete": false,
+ "stale": false
+}

@@ -1,0 +1,31 @@
+{
+ "company": {
+  "cik": 1652044,
+  "name": "Alphabet Inc."
+ },
+ "filings": [
+  {
+   "form": "10-K",
+   "filingDate": "2026-02-05",
+   "reportDate": "2025-12-31",
+   "accession": "0001652044-26-000018",
+   "primaryDocument": "goog-20251231.htm"
+  },
+  {
+   "form": "10-K",
+   "filingDate": "2025-02-05",
+   "reportDate": "2024-12-31",
+   "accession": "0001652044-25-000014",
+   "primaryDocument": "goog-20241231.htm"
+  },
+  {
+   "form": "10-K",
+   "filingDate": "2024-01-31",
+   "reportDate": "2023-12-31",
+   "accession": "0001652044-24-000022",
+   "primaryDocument": "goog-20231231.htm"
+  }
+ ],
+ "complete": false,
+ "stale": false
+}

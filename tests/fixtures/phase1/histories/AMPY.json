@@ -1,0 +1,115 @@
+{
+ "company": {
+  "cik": 1533924,
+  "name": "Amplify Energy Corp."
+ },
+ "filings": [
+  {
+   "form": "10-K",
+   "filingDate": "2026-03-09",
+   "reportDate": "2025-12-31",
+   "accession": "0001104659-26-025299",
+   "primaryDocument": "ampy-20251231x10k.htm"
+  },
+  {
+   "form": "10-K/A",
+   "filingDate": "2025-04-17",
+   "reportDate": "2024-12-31",
+   "accession": "0001104659-25-036005",
+   "primaryDocument": "ampy-20241231x10ka.htm"
+  },
+  {
+   "form": "10-K",
+   "filingDate": "2025-03-05",
+   "reportDate": "2024-12-31",
+   "accession": "0001558370-25-002273",
+   "primaryDocument": "ampy-20241231x10k.htm"
+  },
+  {
+   "form": "10-K",
+   "filingDate": "2024-03-07",
+   "reportDate": "2023-12-31",
+   "accession": "0001558370-24-002637",
+   "primaryDocument": "ampy-20231231x10k.htm"
+  },
+  {
+   "form": "10-K",
+   "filingDate": "2023-03-09",
+   "reportDate": "2022-12-31",
+   "accession": "0001558370-23-003321",
+   "primaryDocument": "ampy-20221231x10k.htm"
+  },
+  {
+   "form": "10-K",
+   "filingDate": "2022-03-09",
+   "reportDate": "2021-12-31",
+   "accession": "0001558370-22-003152",
+   "primaryDocument": "ampy-20211231x10k.htm"
+  },
+  {
+   "form": "10-K",
+   "filingDate": "2021-03-11",
+   "reportDate": "2020-12-31",
+   "accession": "0001564590-21-012491",
+   "primaryDocument": "ampy-10k_20201231.htm"
+  },
+  {
+   "form": "10-K",
+   "filingDate": "2020-03-05",
+   "reportDate": "2019-12-31",
+   "accession": "0001564590-20-008959",
+   "primaryDocument": "ampy-10k_20191231.htm"
+  },
+  {
+   "form": "10-K",
+   "filingDate": "2019-03-14",
+   "reportDate": "2018-12-31",
+   "accession": "0001104659-19-014838",
+   "primaryDocument": "a19-30084_110k.htm"
+  },
+  {
+   "form": "10-K",
+   "filingDate": "2018-03-14",
+   "reportDate": "2017-12-31",
+   "accession": "0001104659-18-017491",
+   "primaryDocument": "a18-1061_110k.htm"
+  },
+  {
+   "form": "10-K",
+   "filingDate": "2017-03-30",
+   "reportDate": "2016-12-31",
+   "accession": "0001047469-17-002204",
+   "primaryDocument": "a2231529z10-k.htm"
+  },
+  {
+   "form": "10-K",
+   "filingDate": "2016-03-30",
+   "reportDate": "2015-12-31",
+   "accession": "0001047469-16-011743",
+   "primaryDocument": "a2228030z10-k.htm"
+  },
+  {
+   "form": "10-K",
+   "filingDate": "2015-03-16",
+   "reportDate": "2014-12-31",
+   "accession": "0001047469-15-002257",
+   "primaryDocument": "a2223529z10-k.htm"
+  },
+  {
+   "form": "10-K",
+   "filingDate": "2014-03-24",
+   "reportDate": "2013-12-31",
+   "accession": "0001047469-14-002865",
+   "primaryDocument": "a2218798z10-k.htm"
+  },
+  {
+   "form": "10-K",
+   "filingDate": "2013-03-21",
+   "reportDate": "2012-12-31",
+   "accession": "0001047469-13-003196",
+   "primaryDocument": "a2213607z10-k.htm"
+  }
+ ],
+ "complete": false,
+ "stale": false
+}

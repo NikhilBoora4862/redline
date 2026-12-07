@@ -1,0 +1,17 @@
+{
+ "company": {
+  "cik": 2115436,
+  "name": "ExxonMobil Holdings Corp"
+ },
+ "filings": [
+  {
+   "form": "8-K12B",
+   "filingDate": "2026-07-01",
+   "reportDate": "2026-07-01",
+   "accession": "0001193125-26-291990",
+   "primaryDocument": "d71068d8k12b.htm"
+  }
+ ],
+ "complete": true,
+ "stale": false
+}

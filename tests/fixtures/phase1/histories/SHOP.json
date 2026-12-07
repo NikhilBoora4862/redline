@@ -1,0 +1,101 @@
+{
+ "company": {
+  "cik": 1594805,
+  "name": "SHOPIFY INC."
+ },
+ "filings": [
+  {
+   "form": "10-K/A",
+   "filingDate": "2026-04-29",
+   "reportDate": "2025-12-31",
+   "accession": "0001594805-26-000011",
+   "primaryDocument": "shop-20251231.htm"
+  },
+  {
+   "form": "10-K",
+   "filingDate": "2026-02-11",
+   "reportDate": "2025-12-31",
+   "accession": "0001594805-26-000007",
+   "primaryDocument": "shop-20251231.htm"
+  },
+  {
+   "form": "10-K/A",
+   "filingDate": "2025-04-29",
+   "reportDate": "2024-12-31",
+   "accession": "0001594805-25-000039",
+   "primaryDocument": "shop-20241231.htm"
+  },
+  {
+   "form": "10-K",
+   "filingDate": "2025-02-11",
+   "reportDate": "2024-12-31",
+   "accession": "0001594805-25-000012",
+   "primaryDocument": "shop-20241231.htm"
+  },
+  {
+   "form": "40-F",
+   "filingDate": "2024-02-13",
+   "reportDate": "2023-12-31",
+   "accession": "0001594805-24-000007",
+   "primaryDocument": "shop-20231231.htm"
+  },
+  {
+   "form": "40-F",
+   "filingDate": "2023-02-16",
+   "reportDate": "2022-12-31",
+   "accession": "0001594805-23-000011",
+   "primaryDocument": "shop-20221231.htm"
+  },
+  {
+   "form": "40-F",
+   "filingDate": "2022-02-16",
+   "reportDate": "2021-12-31",
+   "accession": "0001594805-22-000011",
+   "primaryDocument": "shop-20211231.htm"
+  },
+  {
+   "form": "40-F",
+   "filingDate": "2021-02-17",
+   "reportDate": "2020-12-31",
+   "accession": "0001594805-21-000008",
+   "primaryDocument": "shop-20201231.htm"
+  },
+  {
+   "form": "40-F",
+   "filingDate": "2020-02-12",
+   "reportDate": "2019-12-31",
+   "accession": "0001594805-20-000010",
+   "primaryDocument": "form40-f2019.htm"
+  },
+  {
+   "form": "40-F",
+   "filingDate": "2019-02-12",
+   "reportDate": "2018-12-31",
+   "accession": "0001594805-19-000010",
+   "primaryDocument": "form40-f2018.htm"
+  },
+  {
+   "form": "40-F",
+   "filingDate": "2018-02-15",
+   "reportDate": "2017-12-31",
+   "accession": "0001594805-18-000009",
+   "primaryDocument": "form40-f2017.htm"
+  },
+  {
+   "form": "40-F",
+   "filingDate": "2017-02-15",
+   "reportDate": "2016-12-31",
+   "accession": "0001594805-17-000007",
+   "primaryDocument": "form40-f.htm"
+  },
+  {
+   "form": "20-F",
+   "filingDate": "2016-02-17",
+   "reportDate": "2015-12-31",
+   "accession": "0001594805-16-000019",
+   "primaryDocument": "shopify20fbody.htm"
+  }
+ ],
+ "complete": true,
+ "stale": false
+}

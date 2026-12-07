@@ -1,0 +1,125 @@
+:root {
+  --ink: #1d1d1f;
+  --muted: #5f6368;
+  --line: #dadce0;
+  --accent: #b3261e;
+  --note-bg: #f6f7f9;
+  font: 14px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif;
+  color: var(--ink);
+}
+
+body {
+  width: 380px;
+  margin: 0;
+  padding: 14px 16px 10px;
+}
+
+h1 {
+  margin: 0;
+  font-size: 18px;
+  color: var(--accent);
+}
+
+.tagline {
+  margin: 2px 0 12px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+
+.row {
+  display: flex;
+  gap: 8px;
+}
+
+input {
+  flex: 1;
+  padding: 6px 8px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  font: inherit;
+  text-transform: uppercase;
+}
+
+button {
+  font: inherit;
+  cursor: pointer;
+}
+
+#go {
+  padding: 6px 12px;
+  border: 0;
+  border-radius: 6px;
+  background: var(--accent);
+  color: #fff;
+}
+
+#go:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+#result {
+  margin-top: 14px;
+}
+
+#result h2 {
+  margin: 0 0 8px;
+  font-size: 15px;
+}
+
+.report {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 8px 10px;
+  margin-bottom: 8px;
+}
+
+.report .label {
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+}
+
+.report a {
+  color: #0b57d0;
+}
+
+.note,
+.message {
+  background: var(--note-bg);
+  border-radius: 8px;
+  padding: 8px 10px;
+  margin: 8px 0 0;
+}
+
+.busy {
+  color: var(--muted);
+}
+
+footer {
+  margin-top: 14px;
+  border-top: 1px solid var(--line);
+  padding-top: 8px;
+  font-size: 11px;
+  color: var(--muted);
+}
+
+footer p {
+  margin: 4px 0 0;
+}
+
+.link {
+  border: 0;
+  background: none;
+  padding: 0;
+  color: #0b57d0;
+  font-size: 12px;
+}

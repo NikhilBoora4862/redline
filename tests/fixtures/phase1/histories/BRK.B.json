@@ -1,0 +1,80 @@
+{
+ "company": {
+  "cik": 1067983,
+  "name": "BERKSHIRE HATHAWAY INC"
+ },
+ "filings": [
+  {
+   "form": "10-K",
+   "filingDate": "2026-03-02",
+   "reportDate": "2025-12-31",
+   "accession": "0001193125-26-083899",
+   "primaryDocument": "brka-20251231.htm"
+  },
+  {
+   "form": "10-K",
+   "filingDate": "2025-02-24",
+   "reportDate": "2024-12-31",
+   "accession": "0000950170-25-025210",
+   "primaryDocument": "brka-20241231.htm"
+  },
+  {
+   "form": "10-K",
+   "filingDate": "2024-02-26",
+   "reportDate": "2023-12-31",
+   "accession": "0000950170-24-019719",
+   "primaryDocument": "brka-20231231.htm"
+  },
+  {
+   "form": "10-K",
+   "filingDate": "2023-02-27",
+   "reportDate": "2022-12-31",
+   "accession": "0000950170-23-004451",
+   "primaryDocument": "brka-20221231.htm"
+  },
+  {
+   "form": "10-K",
+   "filingDate": "2022-02-28",
+   "reportDate": "2021-12-31",
+   "accession": "0001564590-22-007322",
+   "primaryDocument": "brka-10k_20211231.htm"
+  },
+  {
+   "form": "10-K",
+   "filingDate": "2021-03-01",
+   "reportDate": "2020-12-31",
+   "accession": "0001564590-21-009611",
+   "primaryDocument": "brka-10k_20201231.htm"
+  },
+  {
+   "form": "10-K",
+   "filingDate": "2020-02-24",
+   "reportDate": "2019-12-31",
+   "accession": "0001564590-20-005874",
+   "primaryDocument": "brka-10k_20191231.htm"
+  },
+  {
+   "form": "10-K",
+   "filingDate": "2019-02-25",
+   "reportDate": "2018-12-31",
+   "accession": "0001193125-19-048926",
+   "primaryDocument": "d678758d10k.htm"
+  },
+  {
+   "form": "10-K",
+   "filingDate": "2018-02-26",
+   "reportDate": "2017-12-31",
+   "accession": "0001193125-18-057033",
+   "primaryDocument": "d437858d10k.htm"
+  },
+  {
+   "form": "10-K",
+   "filingDate": "2017-02-27",
+   "reportDate": "2016-12-31",
+   "accession": "0001193125-17-056969",
+   "primaryDocument": "d303001d10k.htm"
+  }
+ ],
+ "complete": false,
+ "stale": false
+}

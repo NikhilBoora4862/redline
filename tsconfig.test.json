@@ -1,0 +1,9 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "noEmit": true,
+    "rootDir": ".",
+    "types": ["node", "chrome"]
+  },
+  "include": ["extension/src", "tests", "scripts/**/*.ts"]
+}

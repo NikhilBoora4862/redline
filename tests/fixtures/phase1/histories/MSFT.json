@@ -1,0 +1,52 @@
+{
+ "company": {
+  "cik": 789019,
+  "name": "MICROSOFT CORP"
+ },
+ "filings": [
+  {
+   "form": "10-K",
+   "filingDate": "2026-07-29",
+   "reportDate": "2026-06-30",
+   "accession": "0001193125-26-323660",
+   "primaryDocument": "msft-20260630.htm"
+  },
+  {
+   "form": "10-K",
+   "filingDate": "2025-07-30",
+   "reportDate": "2025-06-30",
+   "accession": "0000950170-25-100235",
+   "primaryDocument": "msft-20250630.htm"
+  },
+  {
+   "form": "10-K",
+   "filingDate": "2024-07-30",
+   "reportDate": "2024-06-30",
+   "accession": "0000950170-24-087843",
+   "primaryDocument": "msft-20240630.htm"
+  },
+  {
+   "form": "10-K",
+   "filingDate": "2023-07-27",
+   "reportDate": "2023-06-30",
+   "accession": "0000950170-23-035122",
+   "primaryDocument": "msft-20230630.htm"
+  },
+  {
+   "form": "10-K",
+   "filingDate": "2022-07-28",
+   "reportDate": "2022-06-30",
+   "accession": "0001564590-22-026876",
+   "primaryDocument": "msft-10k_20220630.htm"
+  },
+  {
+   "form": "10-K",
+   "filingDate": "2021-07-29",
+   "reportDate": "2021-06-30",
+   "accession": "0001564590-21-039151",
+   "primaryDocument": "msft-10k_20210630.htm"
+  }
+ ],
+ "complete": false,
+ "stale": false
+}

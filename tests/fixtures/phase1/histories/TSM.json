@@ -1,0 +1,94 @@
+{
+ "company": {
+  "cik": 1046179,
+  "name": "TAIWAN SEMICONDUCTOR MANUFACTURING CO LTD"
+ },
+ "filings": [
+  {
+   "form": "20-F",
+   "filingDate": "2026-04-16",
+   "reportDate": "2025-12-31",
+   "accession": "0001628280-26-025362",
+   "primaryDocument": "tsm-20251231.htm"
+  },
+  {
+   "form": "20-F",
+   "filingDate": "2025-04-17",
+   "reportDate": "2024-12-31",
+   "accession": "0001193125-25-083423",
+   "primaryDocument": "d896993d20f.htm"
+  },
+  {
+   "form": "20-F",
+   "filingDate": "2024-04-18",
+   "reportDate": "2023-12-31",
+   "accession": "0001193125-24-099840",
+   "primaryDocument": "d592628d20f.htm"
+  },
+  {
+   "form": "20-F",
+   "filingDate": "2023-04-20",
+   "reportDate": "2022-12-31",
+   "accession": "0001193125-23-107214",
+   "primaryDocument": "d428519d20f.htm"
+  },
+  {
+   "form": "20-F",
+   "filingDate": "2022-04-14",
+   "reportDate": "2021-12-31",
+   "accession": "0001193125-22-104891",
+   "primaryDocument": "d204786d20f.htm"
+  },
+  {
+   "form": "20-F",
+   "filingDate": "2021-04-16",
+   "reportDate": "2020-12-31",
+   "accession": "0001193125-21-118512",
+   "primaryDocument": "d94821d20f.htm"
+  },
+  {
+   "form": "20-F",
+   "filingDate": "2020-04-15",
+   "reportDate": "2019-12-31",
+   "accession": "0001193125-20-107579",
+   "primaryDocument": "d831201d20f.htm"
+  },
+  {
+   "form": "20-F",
+   "filingDate": "2019-04-17",
+   "reportDate": "2018-12-31",
+   "accession": "0001193125-19-108390",
+   "primaryDocument": "d665387d20f.htm"
+  },
+  {
+   "form": "20-F",
+   "filingDate": "2018-04-19",
+   "reportDate": "2017-12-31",
+   "accession": "0001193125-18-121866",
+   "primaryDocument": "d459142d20f.htm"
+  },
+  {
+   "form": "20-F",
+   "filingDate": "2017-04-13",
+   "reportDate": "2016-12-31",
+   "accession": "0001193125-17-122097",
+   "primaryDocument": "d366455d20f.htm"
+  },
+  {
+   "form": "20-F",
+   "filingDate": "2016-04-11",
+   "reportDate": "2015-12-31",
+   "accession": "0001193125-16-536225",
+   "primaryDocument": "d138743d20f.htm"
+  },
+  {
+   "form": "20-F",
+   "filingDate": "2015-04-13",
+   "reportDate": "2014-12-31",
+   "accession": "0001193125-15-126836",
+   "primaryDocument": "d901494d20f.htm"
+  }
+ ],
+ "complete": false,
+ "stale": false
+}

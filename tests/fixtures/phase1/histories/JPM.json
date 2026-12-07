@@ -1,0 +1,24 @@
+{
+ "company": {
+  "cik": 19617,
+  "name": "JPMORGAN CHASE & CO"
+ },
+ "filings": [
+  {
+   "form": "10-K",
+   "filingDate": "2026-02-13",
+   "reportDate": "2025-12-31",
+   "accession": "0001628280-26-008131",
+   "primaryDocument": "jpm-20251231.htm"
+  },
+  {
+   "form": "10-K",
+   "filingDate": "2025-02-14",
+   "reportDate": "2024-12-31",
+   "accession": "0000019617-25-000270",
+   "primaryDocument": "jpm-20241231.htm"
+  }
+ ],
+ "complete": false,
+ "stale": false
+}

@@ -1,0 +1,52 @@
+{
+ "company": {
+  "cik": 1045810,
+  "name": "NVIDIA CORP"
+ },
+ "filings": [
+  {
+   "form": "10-K",
+   "filingDate": "2026-02-25",
+   "reportDate": "2026-01-25",
+   "accession": "0001045810-26-000021",
+   "primaryDocument": "nvda-20260125.htm"
+  },
+  {
+   "form": "10-K",
+   "filingDate": "2025-02-26",
+   "reportDate": "2025-01-26",
+   "accession": "0001045810-25-000023",
+   "primaryDocument": "nvda-20250126.htm"
+  },
+  {
+   "form": "10-K",
+   "filingDate": "2024-02-21",
+   "reportDate": "2024-01-28",
+   "accession": "0001045810-24-000029",
+   "primaryDocument": "nvda-20240128.htm"
+  },
+  {
+   "form": "10-K",
+   "filingDate": "2023-02-24",
+   "reportDate": "2023-01-29",
+   "accession": "0001045810-23-000017",
+   "primaryDocument": "nvda-20230129.htm"
+  },
+  {
+   "form": "10-K",
+   "filingDate": "2022-03-18",
+   "reportDate": "2022-01-30",
+   "accession": "0001045810-22-000036",
+   "primaryDocument": "nvda-20220130.htm"
+  },
+  {
+   "form": "10-K",
+   "filingDate": "2021-02-26",
+   "reportDate": "2021-01-31",
+   "accession": "0001045810-21-000010",
+   "primaryDocument": "nvda-20210131.htm"
+  }
+ ],
+ "complete": false,
+ "stale": false
+}

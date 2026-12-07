@@ -10,4 +10,24 @@ Built with help from Claude Code. The design, testing and research method are do
 
 ## Status
 
-In development. See PLAN.md for the phases.
+In development. See PLAN.md for the phases. Phase 1 is done: type a ticker and Redline finds the company's two most recent back-to-back yearly reports (10-Ks).
+
+## Known limitations
+
+- **Companies that replaced an earlier company in SEC filings.** When a business moves under a new parent company, the ticker can move to a new SEC record that has no yearly report yet, while all earlier reports stay under the old record. Example: since July 2026, XOM points to ExxonMobil Holdings Corp, whose first 10-K is not filed yet; Exxon Mobil Corp's earlier 10-Ks are under its old record. Redline explains this instead of comparing, and it can't follow a company across that change yet.
+- **Only original 10-Ks are compared.** Amendments (10-K/A) and transition reports (10-KT) are mentioned in a note but not compared.
+- **Foreign companies are not covered yet.** Companies that file 20-F or 40-F yearly reports get a message instead of a comparison.
+- **Back-to-back years only.** If a company changed its fiscal year or skipped a year, Redline says so instead of comparing reports that cover different periods.
+
+## Development
+
+Requires Node.js 22.18 or later.
+
+```
+npm install
+npm test             # offline unit tests
+npm run test:live    # Phase 1 acceptance test against live SEC data (about 15 seconds)
+npm run build        # builds extension/dist
+```
+
+To try it: open `chrome://extensions`, turn on **Developer mode**, click **Load unpacked** and choose `extension/dist`.
