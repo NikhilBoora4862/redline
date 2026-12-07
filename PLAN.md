@@ -171,6 +171,7 @@ Claude Code builds Redline in six phases; each phase ends only when its acceptan
 | Section change score | 100 × (1 − cosine similarity of the two sections' term-frequency vectors), rounded to a whole number |
 | Season percentile | Rank against all 10-Ks scored this filing season; until 500 are scored, rank against last full season |
 | New section | A section with no prior-year version; shown as "New section", no score |
+| Pointer-only section | *(Added 2026-12-07.)* A section whose text under its item heading only points elsewhere instead of giving the content, for example "Refer to pages 6 through 42 of the Annual Report to Stockholders, which are incorporated herein by reference" or "Refer to Note 15 – Contingencies". Its expected boundary is that pointer text, marked `pointer`; the section finder counts as exact when it returns the pointer text with the mark. The side panel tells the user in plain English that this section's content is elsewhere (for example in an annual report exhibit or another part of the filing) and that Redline v1 doesn't read exhibits. No change score, like "New section". The research pipeline excludes pointer-only sections from the study. |
 | Topic tag | A keyword list per topic in `topics.json`, matched on whole words |
 
 ### Repo layout
