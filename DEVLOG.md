@@ -90,3 +90,19 @@ One entry per work session: date, what was built, what broke, what's next.
 
 **Next**
 - Nikhil reviews all 200 drafted sections. Then the parser choice (works in Node and service workers), then the section finder, tests first.
+
+## 2026-12-07: boundary review and the section end rule
+
+**Done**
+- Review of the 200 drafted sections finished: 193 Correct, 7 Wrong, saved in `tests/fixtures/phase2/verdicts.json`. The verdicts were entered by Claude in Chrome at Nikhil's instruction; Nikhil will spot-check about 25 of them himself.
+- All 7 Wrong had one cause: the section ended with a page footer, page number, "Table of Contents" line, running header or separator. They are GE 1C and 3, Alphabet FY2023 7, Duke 1C, Goldman Sachs FY2020 7, Berkshire FY2021 3 and Vinoble 3.
+- PLAN.md has a new "Section end" definition. `scripts/draft_boundaries.py` now applies it as a general rule, not as hand patches. After a redraft, exactly those 7 entries changed, each ending where the review note said. The other 193 are byte-identical, so their verdicts still count.
+- `tests/unit/section-end.test.ts` checks that every expected boundary obeys the rule; the old drafts fail it. It also holds 10 cases from real filings that the section finder must pass (7 trims and 3 must-keep endings). Those are marked TODO until the finder exists.
+- PLAN.md Version 2 list: follow in-filing note references for Legal Proceedings. README Known limitations: Citigroup's MD&A.
+- Review page: `?show=todo` opens only the entries that still need review.
+
+**Broke**
+- The first version of the rule treated any short line repeated 3 or more times as a running header. That cut Microsoft's signature block and Great Southern's "%" table cells. A running header now has to repeat at least 10 times and contain letters.
+
+**Next**
+- Nikhil re-reviews the 7 changed entries. Then the HTML parser proposal (must work in Node and in the service worker), with approval before installing.

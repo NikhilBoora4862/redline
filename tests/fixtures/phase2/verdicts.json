@@ -1,0 +1,1113 @@
+{
+ "about": "Verdicts on the drafted Phase 2 section boundaries, saved by tests/review.html. draftHash ties each verdict to the draft it was given on.",
+ "updated": "2026-12-07T19:06:42.430Z",
+ "verdicts": {
+  "GE-2024-12-31": {
+   "3": {
+    "verdict": "wrong",
+    "comment": "Includes the page footer \"2024 FORM 10-K 33\" (line 656). The section should end at line 655, the pointer text.",
+    "draftHash": "dd346e36",
+    "at": "2026-12-07T19:06:12.645Z"
+   },
+   "7": {
+    "verdict": "correct",
+    "draftHash": "f13267c0",
+    "at": "2026-12-07T19:06:32.682Z"
+   },
+   "1C": {
+    "verdict": "wrong",
+    "comment": "Ends with the page footer \"2024 FORM 10-K 25\" (line 613). The section should end at line 612, the last line of the cybersecurity governance text.",
+    "draftHash": "d08f26fe",
+    "at": "2026-12-07T19:05:41.792Z"
+   },
+   "1A": {
+    "verdict": "correct",
+    "draftHash": "ca1a5089",
+    "at": "2026-12-07T19:06:32.618Z"
+   }
+  },
+  "AAPL-2024-09-28": {
+   "3": {
+    "verdict": "correct",
+    "draftHash": "220d40f4",
+    "at": "2026-12-07T19:06:29.777Z"
+   },
+   "7": {
+    "verdict": "correct",
+    "draftHash": "13e84104",
+    "at": "2026-12-07T19:06:29.840Z"
+   },
+   "1A": {
+    "verdict": "correct",
+    "draftHash": "cce5748f",
+    "at": "2026-12-07T19:05:57.877Z"
+   },
+   "1C": {
+    "verdict": "correct",
+    "draftHash": "820a5cfe",
+    "at": "2026-12-07T19:06:29.716Z"
+   }
+  },
+  "GOOGL-2023-12-31": {
+   "3": {
+    "verdict": "correct",
+    "draftHash": "7451ddfd",
+    "at": "2026-12-07T19:06:31.789Z"
+   },
+   "7": {
+    "verdict": "wrong",
+    "comment": "Ends with trailing page footer lines 962-964 (\"44.\", \"Table of Contents\", \"Alphabet Inc.\"). The section should end at line 961.",
+    "draftHash": "006e8f7a",
+    "at": "2026-12-07T19:06:12.103Z"
+   },
+   "1A": {
+    "verdict": "correct",
+    "draftHash": "8352b54b",
+    "at": "2026-12-07T19:06:31.665Z"
+   },
+   "1C": {
+    "verdict": "correct",
+    "draftHash": "a3d797c2",
+    "at": "2026-12-07T19:06:31.727Z"
+   }
+  },
+  "DUK-2024-12-31": {
+   "3": {
+    "verdict": "correct",
+    "draftHash": "b8ff9c66",
+    "at": "2026-12-07T19:06:33.321Z"
+   },
+   "7": {
+    "verdict": "correct",
+    "draftHash": "b80d682d",
+    "at": "2026-12-07T19:06:33.386Z"
+   },
+   "1C": {
+    "verdict": "wrong",
+    "comment": "Ends with page number \"33\" (line 980) and the running header \"PROPERTIES\" (line 981). The section should end at line 979.",
+    "draftHash": "b6f1b1a1",
+    "at": "2026-12-07T19:06:13.173Z"
+   },
+   "1A": {
+    "verdict": "correct",
+    "draftHash": "1b39460b",
+    "at": "2026-12-07T19:06:33.257Z"
+   }
+  },
+  "GS-2020-12-31": {
+   "3": {
+    "verdict": "correct",
+    "draftHash": "70ea7913",
+    "at": "2026-12-07T19:06:36.184Z"
+   },
+   "7": {
+    "verdict": "wrong",
+    "comment": "Ends with page footer \"Goldman Sachs 2020 Form 10-K 111\", \"Table of Contents\" and running header \"THE GOLDMAN SACHS GROUP, INC. AND SUBSIDIARIES\" (lines 6016-6018). The section should end at line 6015.",
+    "draftHash": "6df43fcd",
+    "at": "2026-12-07T19:06:13.698Z"
+   },
+   "1A": {
+    "verdict": "correct",
+    "draftHash": "0a5c7119",
+    "at": "2026-12-07T19:06:36.054Z"
+   },
+   "1C": {
+    "verdict": "correct",
+    "draftHash": "7610b76d",
+    "at": "2026-12-07T19:06:36.118Z"
+   }
+  },
+  "BRK-B-2021-12-31": {
+   "3": {
+    "verdict": "wrong",
+    "comment": "Includes the page footer \"K-29\" (line 668). The section should end at line 667.",
+    "draftHash": "952731a0",
+    "at": "2026-12-07T19:06:14.223Z"
+   },
+   "7": {
+    "verdict": "correct",
+    "draftHash": "ae4153fb",
+    "at": "2026-12-07T19:06:37.936Z"
+   },
+   "1A": {
+    "verdict": "correct",
+    "draftHash": "81b8fc8b",
+    "at": "2026-12-07T19:06:37.809Z"
+   },
+   "1C": {
+    "verdict": "correct",
+    "draftHash": "7610b76d",
+    "at": "2026-12-07T19:06:37.873Z"
+   }
+  },
+  "VNJA-2023-12-31": {
+   "3": {
+    "verdict": "wrong",
+    "comment": "Ends with page number \"5\" (line 106) and a row of underscores (line 107). The section should end at line 105.",
+    "draftHash": "7ce7aebe",
+    "at": "2026-12-07T19:06:14.752Z"
+   },
+   "7": {
+    "verdict": "correct",
+    "draftHash": "b6627ea2",
+    "at": "2026-12-07T19:06:41.556Z"
+   },
+   "1A": {
+    "verdict": "correct",
+    "draftHash": "acbca1b1",
+    "at": "2026-12-07T19:06:41.422Z"
+   },
+   "1C": {
+    "verdict": "correct",
+    "draftHash": "6574807f",
+    "at": "2026-12-07T19:06:41.489Z"
+   }
+  },
+  "AAPL-2023-09-30": {
+   "3": {
+    "verdict": "correct",
+    "draftHash": "e3cd9822",
+    "at": "2026-12-07T19:06:30.028Z"
+   },
+   "7": {
+    "verdict": "correct",
+    "draftHash": "e79b6d3b",
+    "at": "2026-12-07T19:06:30.090Z"
+   },
+   "1A": {
+    "verdict": "correct",
+    "draftHash": "dcb11dc9",
+    "at": "2026-12-07T19:06:29.902Z"
+   },
+   "1C": {
+    "verdict": "correct",
+    "draftHash": "a5186bc9",
+    "at": "2026-12-07T19:06:29.965Z"
+   }
+  },
+  "MSFT-2025-06-30": {
+   "3": {
+    "verdict": "correct",
+    "draftHash": "98c75453",
+    "at": "2026-12-07T19:06:30.280Z"
+   },
+   "7": {
+    "verdict": "correct",
+    "draftHash": "fa60df9e",
+    "at": "2026-12-07T19:06:30.343Z"
+   },
+   "1A": {
+    "verdict": "correct",
+    "draftHash": "aba60345",
+    "at": "2026-12-07T19:06:30.153Z"
+   },
+   "1C": {
+    "verdict": "correct",
+    "draftHash": "fd22bef8",
+    "at": "2026-12-07T19:06:30.216Z"
+   }
+  },
+  "MSFT-2023-06-30": {
+   "3": {
+    "verdict": "correct",
+    "draftHash": "09d7c100",
+    "at": "2026-12-07T19:06:30.532Z"
+   },
+   "7": {
+    "verdict": "correct",
+    "draftHash": "2110d8f4",
+    "at": "2026-12-07T19:06:30.596Z"
+   },
+   "1A": {
+    "verdict": "correct",
+    "draftHash": "351cc2d4",
+    "at": "2026-12-07T19:06:30.407Z"
+   },
+   "1C": {
+    "verdict": "correct",
+    "draftHash": "7610b76d",
+    "at": "2026-12-07T19:06:30.469Z"
+   }
+  },
+  "TSLA-2025-12-31": {
+   "3": {
+    "verdict": "correct",
+    "draftHash": "74c16f9e",
+    "at": "2026-12-07T19:06:30.784Z"
+   },
+   "7": {
+    "verdict": "correct",
+    "draftHash": "2bdea3f3",
+    "at": "2026-12-07T19:06:30.846Z"
+   },
+   "1A": {
+    "verdict": "correct",
+    "draftHash": "0f4410c7",
+    "at": "2026-12-07T19:06:30.659Z"
+   },
+   "1C": {
+    "verdict": "correct",
+    "draftHash": "50b45e4c",
+    "at": "2026-12-07T19:06:30.722Z"
+   }
+  },
+  "TSLA-2024-12-31": {
+   "3": {
+    "verdict": "correct",
+    "draftHash": "496ed8bd",
+    "at": "2026-12-07T19:06:31.033Z"
+   },
+   "7": {
+    "verdict": "correct",
+    "draftHash": "9acad535",
+    "at": "2026-12-07T19:06:31.096Z"
+   },
+   "1A": {
+    "verdict": "correct",
+    "draftHash": "4a1b6363",
+    "at": "2026-12-07T19:06:30.908Z"
+   },
+   "1C": {
+    "verdict": "correct",
+    "draftHash": "d4c2ca4a",
+    "at": "2026-12-07T19:06:30.971Z"
+   }
+  },
+  "BRK-B-2025-12-31": {
+   "3": {
+    "verdict": "correct",
+    "draftHash": "2f9bdc91",
+    "at": "2026-12-07T19:06:31.285Z"
+   },
+   "7": {
+    "verdict": "correct",
+    "draftHash": "528e54c9",
+    "at": "2026-12-07T19:06:31.347Z"
+   },
+   "1A": {
+    "verdict": "correct",
+    "draftHash": "aecc382e",
+    "at": "2026-12-07T19:06:31.159Z"
+   },
+   "1C": {
+    "verdict": "correct",
+    "draftHash": "25071cf0",
+    "at": "2026-12-07T19:06:31.222Z"
+   }
+  },
+  "NVDA-2025-01-26": {
+   "3": {
+    "verdict": "correct",
+    "draftHash": "c8af2fb4",
+    "at": "2026-12-07T19:06:31.537Z"
+   },
+   "7": {
+    "verdict": "correct",
+    "draftHash": "7a6b31f9",
+    "at": "2026-12-07T19:06:31.601Z"
+   },
+   "1A": {
+    "verdict": "correct",
+    "draftHash": "35d32731",
+    "at": "2026-12-07T19:06:31.410Z"
+   },
+   "1C": {
+    "verdict": "correct",
+    "draftHash": "4129fc27",
+    "at": "2026-12-07T19:06:31.473Z"
+   }
+  },
+  "JPM-2025-12-31": {
+   "3": {
+    "verdict": "correct",
+    "draftHash": "c6b390aa",
+    "at": "2026-12-07T19:06:31.980Z"
+   },
+   "7": {
+    "verdict": "correct",
+    "draftHash": "0285329a",
+    "at": "2026-12-07T19:06:32.043Z"
+   },
+   "1A": {
+    "verdict": "correct",
+    "draftHash": "bb18d784",
+    "at": "2026-12-07T19:06:31.852Z"
+   },
+   "1C": {
+    "verdict": "correct",
+    "draftHash": "f0ccee80",
+    "at": "2026-12-07T19:06:31.916Z"
+   }
+  },
+  "C-2023-12-31": {
+   "3": {
+    "verdict": "correct",
+    "draftHash": "e785e16f",
+    "at": "2026-12-07T19:06:32.236Z"
+   },
+   "7": {
+    "verdict": "correct",
+    "draftHash": "1624ed9a",
+    "at": "2026-12-07T19:06:32.301Z"
+   },
+   "1A": {
+    "verdict": "correct",
+    "draftHash": "ae82cb5c",
+    "at": "2026-12-07T19:06:32.107Z"
+   },
+   "1C": {
+    "verdict": "correct",
+    "draftHash": "66734b73",
+    "at": "2026-12-07T19:06:32.171Z"
+   }
+  },
+  "IBM-2024-12-31": {
+   "3": {
+    "verdict": "correct",
+    "draftHash": "4146bd43",
+    "at": "2026-12-07T19:06:32.493Z"
+   },
+   "7": {
+    "verdict": "correct",
+    "draftHash": "2e731abf",
+    "at": "2026-12-07T19:06:32.556Z"
+   },
+   "1A": {
+    "verdict": "correct",
+    "draftHash": "4129569c",
+    "at": "2026-12-07T19:06:32.364Z"
+   },
+   "1C": {
+    "verdict": "correct",
+    "draftHash": "d6270fb2",
+    "at": "2026-12-07T19:06:32.429Z"
+   }
+  },
+  "XOM-2024-12-31": {
+   "3": {
+    "verdict": "correct",
+    "draftHash": "d9460e69",
+    "at": "2026-12-07T19:06:32.873Z"
+   },
+   "7": {
+    "verdict": "correct",
+    "draftHash": "4c5f88f1",
+    "at": "2026-12-07T19:06:32.937Z"
+   },
+   "1A": {
+    "verdict": "correct",
+    "draftHash": "9fde297f",
+    "at": "2026-12-07T19:06:32.745Z"
+   },
+   "1C": {
+    "verdict": "correct",
+    "draftHash": "697df7c8",
+    "at": "2026-12-07T19:06:32.809Z"
+   }
+  },
+  "CVX-2023-12-31": {
+   "3": {
+    "verdict": "correct",
+    "draftHash": "444d6466",
+    "at": "2026-12-07T19:06:33.128Z"
+   },
+   "7": {
+    "verdict": "correct",
+    "draftHash": "25649959",
+    "at": "2026-12-07T19:06:33.193Z"
+   },
+   "1A": {
+    "verdict": "correct",
+    "draftHash": "5e4b3e39",
+    "at": "2026-12-07T19:06:33.002Z"
+   },
+   "1C": {
+    "verdict": "correct",
+    "draftHash": "78d96d78",
+    "at": "2026-12-07T19:06:33.064Z"
+   }
+  },
+  "O-2024-12-31": {
+   "3": {
+    "verdict": "correct",
+    "draftHash": "9d1b00e6",
+    "at": "2026-12-07T19:06:33.578Z"
+   },
+   "7": {
+    "verdict": "correct",
+    "draftHash": "3618fba7",
+    "at": "2026-12-07T19:06:33.643Z"
+   },
+   "1A": {
+    "verdict": "correct",
+    "draftHash": "3ef6e6b9",
+    "at": "2026-12-07T19:06:33.450Z"
+   },
+   "1C": {
+    "verdict": "correct",
+    "draftHash": "1cd28a1e",
+    "at": "2026-12-07T19:06:33.514Z"
+   }
+  },
+  "PGR-2024-12-31": {
+   "3": {
+    "verdict": "correct",
+    "draftHash": "5b453ffe",
+    "at": "2026-12-07T19:06:33.834Z"
+   },
+   "7": {
+    "verdict": "correct",
+    "draftHash": "c0dbf083",
+    "at": "2026-12-07T19:06:33.899Z"
+   },
+   "1A": {
+    "verdict": "correct",
+    "draftHash": "87e279c5",
+    "at": "2026-12-07T19:06:33.706Z"
+   },
+   "1C": {
+    "verdict": "correct",
+    "draftHash": "cdf77f20",
+    "at": "2026-12-07T19:06:33.770Z"
+   }
+  },
+  "FERG-2025-07-31": {
+   "3": {
+    "verdict": "correct",
+    "draftHash": "00026d37",
+    "at": "2026-12-07T19:06:34.093Z"
+   },
+   "7": {
+    "verdict": "correct",
+    "draftHash": "7783ab18",
+    "at": "2026-12-07T19:06:34.158Z"
+   },
+   "1A": {
+    "verdict": "correct",
+    "draftHash": "d1b6078b",
+    "at": "2026-12-07T19:06:33.963Z"
+   },
+   "1C": {
+    "verdict": "correct",
+    "draftHash": "ed0ac102",
+    "at": "2026-12-07T19:06:34.028Z"
+   }
+  },
+  "SHOP-2024-12-31": {
+   "3": {
+    "verdict": "correct",
+    "draftHash": "2d0e4633",
+    "at": "2026-12-07T19:06:34.354Z"
+   },
+   "7": {
+    "verdict": "correct",
+    "draftHash": "348af555",
+    "at": "2026-12-07T19:06:34.420Z"
+   },
+   "1A": {
+    "verdict": "correct",
+    "draftHash": "fd4d40ba",
+    "at": "2026-12-07T19:06:34.224Z"
+   },
+   "1C": {
+    "verdict": "correct",
+    "draftHash": "c2ebbd67",
+    "at": "2026-12-07T19:06:34.290Z"
+   }
+  },
+  "CRWV-2025-12-31": {
+   "3": {
+    "verdict": "correct",
+    "draftHash": "e6e351ce",
+    "at": "2026-12-07T19:06:34.615Z"
+   },
+   "7": {
+    "verdict": "correct",
+    "draftHash": "83e03f0b",
+    "at": "2026-12-07T19:06:34.681Z"
+   },
+   "1A": {
+    "verdict": "correct",
+    "draftHash": "64682153",
+    "at": "2026-12-07T19:06:34.486Z"
+   },
+   "1C": {
+    "verdict": "correct",
+    "draftHash": "db122243",
+    "at": "2026-12-07T19:06:34.551Z"
+   }
+  },
+  "GSBC-2025-12-31": {
+   "3": {
+    "verdict": "correct",
+    "draftHash": "15c90f0a",
+    "at": "2026-12-07T19:06:34.876Z"
+   },
+   "7": {
+    "verdict": "correct",
+    "draftHash": "9a78a499",
+    "at": "2026-12-07T19:06:34.940Z"
+   },
+   "1A": {
+    "verdict": "correct",
+    "draftHash": "a287be2c",
+    "at": "2026-12-07T19:06:34.746Z"
+   },
+   "1C": {
+    "verdict": "correct",
+    "draftHash": "a1d6650b",
+    "at": "2026-12-07T19:06:34.811Z"
+   }
+  },
+  "AMPY-2025-12-31": {
+   "3": {
+    "verdict": "correct",
+    "draftHash": "3a1beeb5",
+    "at": "2026-12-07T19:06:35.137Z"
+   },
+   "7": {
+    "verdict": "correct",
+    "draftHash": "a044e76b",
+    "at": "2026-12-07T19:06:35.204Z"
+   },
+   "1A": {
+    "verdict": "correct",
+    "draftHash": "c5ece621",
+    "at": "2026-12-07T19:06:35.006Z"
+   },
+   "1C": {
+    "verdict": "correct",
+    "draftHash": "5254d63a",
+    "at": "2026-12-07T19:06:35.072Z"
+   }
+  },
+  "LFWD-2025-12-31": {
+   "3": {
+    "verdict": "correct",
+    "draftHash": "1c4b5353",
+    "at": "2026-12-07T19:06:35.401Z"
+   },
+   "7": {
+    "verdict": "correct",
+    "draftHash": "5da02f98",
+    "at": "2026-12-07T19:06:35.467Z"
+   },
+   "1A": {
+    "verdict": "correct",
+    "draftHash": "cf71a8f7",
+    "at": "2026-12-07T19:06:35.270Z"
+   },
+   "1C": {
+    "verdict": "correct",
+    "draftHash": "85405d19",
+    "at": "2026-12-07T19:06:35.336Z"
+   }
+  },
+  "COST-2020-08-30": {
+   "3": {
+    "verdict": "correct",
+    "draftHash": "5100f8c0",
+    "at": "2026-12-07T19:06:35.664Z"
+   },
+   "7": {
+    "verdict": "correct",
+    "draftHash": "7fc21ef5",
+    "at": "2026-12-07T19:06:35.728Z"
+   },
+   "1A": {
+    "verdict": "correct",
+    "draftHash": "9761b731",
+    "at": "2026-12-07T19:06:35.534Z"
+   },
+   "1C": {
+    "verdict": "correct",
+    "draftHash": "7610b76d",
+    "at": "2026-12-07T19:06:35.599Z"
+   }
+  },
+  "PTCT-2020-12-31": {
+   "3": {
+    "verdict": "correct",
+    "draftHash": "84ae59d8",
+    "at": "2026-12-07T19:06:35.923Z"
+   },
+   "7": {
+    "verdict": "correct",
+    "draftHash": "6b5f3d72",
+    "at": "2026-12-07T19:06:35.989Z"
+   },
+   "1A": {
+    "verdict": "correct",
+    "draftHash": "29e62053",
+    "at": "2026-12-07T19:06:35.794Z"
+   },
+   "1C": {
+    "verdict": "correct",
+    "draftHash": "7610b76d",
+    "at": "2026-12-07T19:06:35.860Z"
+   }
+  },
+  "WMT-2022-01-31": {
+   "3": {
+    "verdict": "correct",
+    "draftHash": "b857f491",
+    "at": "2026-12-07T19:06:36.381Z"
+   },
+   "7": {
+    "verdict": "correct",
+    "draftHash": "eb46ed93",
+    "at": "2026-12-07T19:06:36.446Z"
+   },
+   "1A": {
+    "verdict": "correct",
+    "draftHash": "145cdd74",
+    "at": "2026-12-07T19:06:36.249Z"
+   },
+   "1C": {
+    "verdict": "correct",
+    "draftHash": "7610b76d",
+    "at": "2026-12-07T19:06:36.315Z"
+   }
+  },
+  "AMZN-2022-12-31": {
+   "3": {
+    "verdict": "correct",
+    "draftHash": "d01b78e6",
+    "at": "2026-12-07T19:06:36.643Z"
+   },
+   "7": {
+    "verdict": "correct",
+    "draftHash": "109df2ad",
+    "at": "2026-12-07T19:06:36.709Z"
+   },
+   "1A": {
+    "verdict": "correct",
+    "draftHash": "68b726af",
+    "at": "2026-12-07T19:06:36.512Z"
+   },
+   "1C": {
+    "verdict": "correct",
+    "draftHash": "7610b76d",
+    "at": "2026-12-07T19:06:36.577Z"
+   }
+  },
+  "AMPY-2022-12-31": {
+   "3": {
+    "verdict": "correct",
+    "draftHash": "b5e466f2",
+    "at": "2026-12-07T19:06:36.904Z"
+   },
+   "7": {
+    "verdict": "correct",
+    "draftHash": "6cfc6026",
+    "at": "2026-12-07T19:06:36.970Z"
+   },
+   "1A": {
+    "verdict": "correct",
+    "draftHash": "63e4dad7",
+    "at": "2026-12-07T19:06:36.774Z"
+   },
+   "1C": {
+    "verdict": "correct",
+    "draftHash": "7610b76d",
+    "at": "2026-12-07T19:06:36.839Z"
+   }
+  },
+  "MSFT-2021-06-30": {
+   "3": {
+    "verdict": "correct",
+    "draftHash": "a83696a6",
+    "at": "2026-12-07T19:06:37.162Z"
+   },
+   "7": {
+    "verdict": "correct",
+    "draftHash": "b537f00d",
+    "at": "2026-12-07T19:06:37.225Z"
+   },
+   "1A": {
+    "verdict": "correct",
+    "draftHash": "a3137705",
+    "at": "2026-12-07T19:06:37.035Z"
+   },
+   "1C": {
+    "verdict": "correct",
+    "draftHash": "7610b76d",
+    "at": "2026-12-07T19:06:37.099Z"
+   }
+  },
+  "TSLA-2021-12-31": {
+   "3": {
+    "verdict": "correct",
+    "draftHash": "3696ba3b",
+    "at": "2026-12-07T19:06:37.422Z"
+   },
+   "7": {
+    "verdict": "correct",
+    "draftHash": "32c45b73",
+    "at": "2026-12-07T19:06:37.486Z"
+   },
+   "1A": {
+    "verdict": "correct",
+    "draftHash": "6ab52dc0",
+    "at": "2026-12-07T19:06:37.289Z"
+   },
+   "1C": {
+    "verdict": "correct",
+    "draftHash": "7610b76d",
+    "at": "2026-12-07T19:06:37.356Z"
+   }
+  },
+  "NVDA-2022-01-30": {
+   "3": {
+    "verdict": "correct",
+    "draftHash": "86478bb0",
+    "at": "2026-12-07T19:06:37.681Z"
+   },
+   "7": {
+    "verdict": "correct",
+    "draftHash": "c6c403cc",
+    "at": "2026-12-07T19:06:37.746Z"
+   },
+   "1A": {
+    "verdict": "correct",
+    "draftHash": "2cd1429c",
+    "at": "2026-12-07T19:06:37.552Z"
+   },
+   "1C": {
+    "verdict": "correct",
+    "draftHash": "7610b76d",
+    "at": "2026-12-07T19:06:37.616Z"
+   }
+  },
+  "AMZN-2020-12-31": {
+   "3": {
+    "verdict": "correct",
+    "draftHash": "f170ce26",
+    "at": "2026-12-07T19:06:38.127Z"
+   },
+   "7": {
+    "verdict": "correct",
+    "draftHash": "417f5a35",
+    "at": "2026-12-07T19:06:38.191Z"
+   },
+   "1A": {
+    "verdict": "correct",
+    "draftHash": "7a92f34c",
+    "at": "2026-12-07T19:06:38.000Z"
+   },
+   "1C": {
+    "verdict": "correct",
+    "draftHash": "7610b76d",
+    "at": "2026-12-07T19:06:38.063Z"
+   }
+  },
+  "KO-2022-12-31": {
+   "3": {
+    "verdict": "correct",
+    "draftHash": "c77ae16e",
+    "at": "2026-12-07T19:06:38.385Z"
+   },
+   "7": {
+    "verdict": "correct",
+    "draftHash": "6d146143",
+    "at": "2026-12-07T19:06:38.450Z"
+   },
+   "1A": {
+    "verdict": "correct",
+    "draftHash": "a74eabda",
+    "at": "2026-12-07T19:06:38.255Z"
+   },
+   "1C": {
+    "verdict": "correct",
+    "draftHash": "7610b76d",
+    "at": "2026-12-07T19:06:38.321Z"
+   }
+  },
+  "WMT-2019-01-31": {
+   "3": {
+    "verdict": "correct",
+    "draftHash": "88059a84",
+    "at": "2026-12-07T19:06:38.646Z"
+   },
+   "7": {
+    "verdict": "correct",
+    "draftHash": "fb9894ad",
+    "at": "2026-12-07T19:06:38.712Z"
+   },
+   "1A": {
+    "verdict": "correct",
+    "draftHash": "f88d81d9",
+    "at": "2026-12-07T19:06:38.515Z"
+   },
+   "1C": {
+    "verdict": "correct",
+    "draftHash": "7610b76d",
+    "at": "2026-12-07T19:06:38.581Z"
+   }
+  },
+  "NVDA-2019-01-27": {
+   "3": {
+    "verdict": "correct",
+    "draftHash": "82c7a20f",
+    "at": "2026-12-07T19:06:38.908Z"
+   },
+   "7": {
+    "verdict": "correct",
+    "draftHash": "8d673742",
+    "at": "2026-12-07T19:06:38.975Z"
+   },
+   "1A": {
+    "verdict": "correct",
+    "draftHash": "aa20f001",
+    "at": "2026-12-07T19:06:38.779Z"
+   },
+   "1C": {
+    "verdict": "correct",
+    "draftHash": "7610b76d",
+    "at": "2026-12-07T19:06:38.844Z"
+   }
+  },
+  "GSBC-2019-12-31": {
+   "3": {
+    "verdict": "correct",
+    "draftHash": "97abd9d8",
+    "at": "2026-12-07T19:06:39.173Z"
+   },
+   "7": {
+    "verdict": "correct",
+    "draftHash": "b537af84",
+    "at": "2026-12-07T19:06:39.240Z"
+   },
+   "1A": {
+    "verdict": "correct",
+    "draftHash": "02a72284",
+    "at": "2026-12-07T19:06:39.042Z"
+   },
+   "1C": {
+    "verdict": "correct",
+    "draftHash": "7610b76d",
+    "at": "2026-12-07T19:06:39.108Z"
+   }
+  },
+  "LFWD-2019-12-31": {
+   "3": {
+    "verdict": "correct",
+    "draftHash": "4cb1739b",
+    "at": "2026-12-07T19:06:39.439Z"
+   },
+   "7": {
+    "verdict": "correct",
+    "draftHash": "a47fae36",
+    "at": "2026-12-07T19:06:39.507Z"
+   },
+   "1A": {
+    "verdict": "correct",
+    "draftHash": "cca56318",
+    "at": "2026-12-07T19:06:39.305Z"
+   },
+   "1C": {
+    "verdict": "correct",
+    "draftHash": "7610b76d",
+    "at": "2026-12-07T19:06:39.372Z"
+   }
+  },
+  "AMPY-2019-12-31": {
+   "3": {
+    "verdict": "correct",
+    "draftHash": "a6640747",
+    "at": "2026-12-07T19:06:39.705Z"
+   },
+   "7": {
+    "verdict": "correct",
+    "draftHash": "7db1ddb3",
+    "at": "2026-12-07T19:06:39.772Z"
+   },
+   "1A": {
+    "verdict": "correct",
+    "draftHash": "892e25be",
+    "at": "2026-12-07T19:06:39.573Z"
+   },
+   "1C": {
+    "verdict": "correct",
+    "draftHash": "7610b76d",
+    "at": "2026-12-07T19:06:39.640Z"
+   }
+  },
+  "KAVL-2019-10-31": {
+   "3": {
+    "verdict": "correct",
+    "draftHash": "6e78c30e",
+    "at": "2026-12-07T19:06:39.970Z"
+   },
+   "7": {
+    "verdict": "correct",
+    "draftHash": "a2909608",
+    "at": "2026-12-07T19:06:40.034Z"
+   },
+   "1A": {
+    "verdict": "correct",
+    "draftHash": "8b3abb4c",
+    "at": "2026-12-07T19:06:39.839Z"
+   },
+   "1C": {
+    "verdict": "correct",
+    "draftHash": "7610b76d",
+    "at": "2026-12-07T19:06:39.905Z"
+   }
+  },
+  "VPLM-2020-09-30": {
+   "3": {
+    "verdict": "correct",
+    "draftHash": "b7ca6490",
+    "at": "2026-12-07T19:06:40.225Z"
+   },
+   "7": {
+    "verdict": "correct",
+    "draftHash": "1883a200",
+    "at": "2026-12-07T19:06:40.292Z"
+   },
+   "1A": {
+    "verdict": "correct",
+    "draftHash": "b204916b",
+    "at": "2026-12-07T19:06:40.097Z"
+   },
+   "1C": {
+    "verdict": "correct",
+    "draftHash": "7610b76d",
+    "at": "2026-12-07T19:06:40.161Z"
+   }
+  },
+  "WHLR-2020-12-31": {
+   "3": {
+    "verdict": "correct",
+    "draftHash": "b0102f75",
+    "at": "2026-12-07T19:06:40.491Z"
+   },
+   "7": {
+    "verdict": "correct",
+    "draftHash": "dbc8c7a8",
+    "at": "2026-12-07T19:06:40.557Z"
+   },
+   "1A": {
+    "verdict": "correct",
+    "draftHash": "ac3d4c00",
+    "at": "2026-12-07T19:06:40.360Z"
+   },
+   "1C": {
+    "verdict": "correct",
+    "draftHash": "7610b76d",
+    "at": "2026-12-07T19:06:40.426Z"
+   }
+  },
+  "RMSL-2021-12-31": {
+   "3": {
+    "verdict": "correct",
+    "draftHash": "2e49059b",
+    "at": "2026-12-07T19:06:40.756Z"
+   },
+   "7": {
+    "verdict": "correct",
+    "draftHash": "f14895ca",
+    "at": "2026-12-07T19:06:40.823Z"
+   },
+   "1A": {
+    "verdict": "correct",
+    "draftHash": "3c1f8558",
+    "at": "2026-12-07T19:06:40.623Z"
+   },
+   "1C": {
+    "verdict": "correct",
+    "draftHash": "7610b76d",
+    "at": "2026-12-07T19:06:40.689Z"
+   }
+  },
+  "HSTI-2021-12-31": {
+   "3": {
+    "verdict": "correct",
+    "draftHash": "8f8d8387",
+    "at": "2026-12-07T19:06:41.023Z"
+   },
+   "7": {
+    "verdict": "correct",
+    "draftHash": "ef957545",
+    "at": "2026-12-07T19:06:41.088Z"
+   },
+   "1A": {
+    "verdict": "correct",
+    "draftHash": "adbf16f0",
+    "at": "2026-12-07T19:06:40.889Z"
+   },
+   "1C": {
+    "verdict": "correct",
+    "draftHash": "7610b76d",
+    "at": "2026-12-07T19:06:40.956Z"
+   }
+  },
+  "PWDY-2022-12-31": {
+   "3": {
+    "verdict": "correct",
+    "draftHash": "a304b5e6",
+    "at": "2026-12-07T19:06:41.287Z"
+   },
+   "7": {
+    "verdict": "correct",
+    "draftHash": "9d1cb76c",
+    "at": "2026-12-07T19:06:41.354Z"
+   },
+   "1A": {
+    "verdict": "correct",
+    "draftHash": "c38fbf8b",
+    "at": "2026-12-07T19:06:41.155Z"
+   },
+   "1C": {
+    "verdict": "correct",
+    "draftHash": "7610b76d",
+    "at": "2026-12-07T19:06:41.222Z"
+   }
+  },
+  "AITX-2025-02-28": {
+   "3": {
+    "verdict": "correct",
+    "draftHash": "5d3396cd",
+    "at": "2026-12-07T19:06:41.753Z"
+   },
+   "7": {
+    "verdict": "correct",
+    "draftHash": "cf094aec",
+    "at": "2026-12-07T19:06:41.819Z"
+   },
+   "1A": {
+    "verdict": "correct",
+    "draftHash": "ddfa5369",
+    "at": "2026-12-07T19:06:41.622Z"
+   },
+   "1C": {
+    "verdict": "correct",
+    "draftHash": "f721dfba",
+    "at": "2026-12-07T19:06:41.686Z"
+   }
+  },
+  "CUB-2024-12-31": {
+   "3": {
+    "verdict": "correct",
+    "draftHash": "2b0f2d18",
+    "at": "2026-12-07T19:06:42.017Z"
+   },
+   "7": {
+    "verdict": "correct",
+    "draftHash": "578b6f2d",
+    "at": "2026-12-07T19:06:42.083Z"
+   },
+   "1A": {
+    "verdict": "correct",
+    "draftHash": "5305c575",
+    "at": "2026-12-07T19:06:41.886Z"
+   },
+   "1C": {
+    "verdict": "correct",
+    "draftHash": "a6890f1a",
+    "at": "2026-12-07T19:06:41.950Z"
+   }
+  }
+ }
+}

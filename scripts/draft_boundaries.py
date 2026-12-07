@@ -23,6 +23,7 @@ from __future__ import annotations
 import hashlib
 import json
 import re
+from collections import Counter
 import sys
 from html.parser import HTMLParser
 from pathlib import Path
@@ -174,7 +175,47 @@ def is_toc(lines: list[str], i: int, item: str) -> bool:
     return False
 
 
-def find_section(lines: list[str], heads: list[tuple[int, str]], item: str):
+# Section end rule (PLAN.md "Exact definitions", Section end): a section ends at its last content line,
+# excluding trailing page numbers, "Table of Contents" lines, running headers and separator lines.
+PAGE_MARK = re.compile(
+    r"^(\d{1,3}\.|[a-z]{1,2}-\d{1,3}"  # "44."  "K-29"  "F-3"
+    r"|.{0,60}\bform 10-k\b.{0,20}?\s\d{1,3}"  # "2024 FORM 10-K 33", "Goldman Sachs 2020 Form 10-K 111"
+    r"|\d{1,3}\s.{0,60}\bform 10-k\b.{0,30})$",  # "24 2024 FORM 10-K"
+    re.I,
+)
+SEPARATOR = re.compile(r"^[\s_\-–—=*.·•~]{3,}$")
+
+
+def header_like(line: str) -> bool:
+    """Short, title-like line (no closing punctuation): what a running header usually looks like."""
+    return (len(line) <= 80 and len(re.findall(r"[a-z]", line, re.I)) >= 3
+            and not re.search(r"[.:;,!?)]$", line) and not ANSWER.match(line))
+
+
+def running_header(line: str, repeated: Counter) -> bool:
+    """A short line printed on many pages, such as "Alphabet Inc." or the company name."""
+    return (len(line) <= 80 and len(re.findall(r"[a-z]", line, re.I)) >= 3
+            and not ANSWER.match(line) and repeated[line] >= 10)
+
+
+def is_page_break_line(line: str, repeated: Counter) -> bool:
+    return bool(PAGE_NOISE.match(line) or PAGE_MARK.match(line) or SEPARATOR.match(line) or running_header(line, repeated))
+
+
+def trim_end(lines: list[str], start: int, end: int, repeated: Counter) -> int:
+    """Drop the page-break block at the end of a section: page numbers, footers, "Table of Contents",
+    separators, and running headers (title-like lines that repeat, or that come after a page number)."""
+    run = end
+    while run > start and (is_page_break_line(lines[run], repeated) or header_like(lines[run])):
+        run -= 1
+    # lines run+1..end are all page-break or title-like lines; cut at the first real page-break line among them
+    for i in range(run + 1, end + 1):
+        if is_page_break_line(lines[i], repeated):
+            return i - 1
+    return end
+
+
+def find_section(lines: list[str], heads: list[tuple[int, str]], item: str, repeated: Counter):
     starts = [i for i, it in heads if it == item and not is_toc(lines, i, item)]
     if not starts:
         return None
@@ -182,9 +223,7 @@ def find_section(lines: list[str], heads: list[tuple[int, str]], item: str):
     # The table of contents is always before the real heading, so the next heading of another item ends the section.
     nxt = next((i for i, it in heads if i > start and it != item), len(lines))
     end = nxt - 1
-    while end > start and PAGE_NOISE.match(lines[end]):
-        end -= 1
-    return start, end
+    return start, trim_end(lines, start, end, repeated)
 
 
 LEAD = re.compile(
@@ -232,23 +271,22 @@ MANUAL: dict[str, dict[str, dict]] = {
 }
 
 
-def manual_section(lines: list[str], spec: dict):
+def manual_section(lines: list[str], spec: dict, repeated: Counter):
     hits = [i for i, l in enumerate(lines) if re.search(spec["start"], l)]
     start = hits[spec.get("occurrence", 1) - 1]
     if "lines" in spec:
         return start, start + spec["lines"] - 1
     end = next(i for i in range(start + 1, len(lines)) if re.search(spec["endBefore"], lines[i])) - 1
-    while end > start and PAGE_NOISE.match(lines[end]):
-        end -= 1
-    return start, end
+    return start, trim_end(lines, start, end, repeated)
 
 
 def draft(f: dict, lines: list[str]) -> dict:
     heads = [(i, it) for i, line in enumerate(lines) if (it := heading_item(line))]
+    repeated = Counter(lines)
     sections = {}
     for item in SECTIONS:
         spec = MANUAL.get(f["id"], {}).get(item)
-        found = manual_section(lines, spec) if spec else find_section(lines, heads, item)
+        found = manual_section(lines, spec, repeated) if spec else find_section(lines, heads, item, repeated)
         if found is None:
             note = "No heading found."
             if item == "1C" and f["reportDate"] >= ITEM_1C_REQUIRED_FROM:

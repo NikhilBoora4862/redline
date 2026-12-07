@@ -259,6 +259,8 @@ $('#next').addEventListener('click', () => {
 
 const [d, v] = await Promise.all([fetch('/api/data').then((r) => r.json()), fetch('/api/verdicts').then((r) => r.json())]);
 data = d; verdicts = v.verdicts ?? {};
+const show = new URLSearchParams(location.search).get('show'); // e.g. ?show=todo opens only what still needs review
+if (show && [...$('#filter').options].some((o) => o.value === show)) $('#filter').value = show;
 render(); update();
 </script>
 </body>

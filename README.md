@@ -17,6 +17,7 @@ In development. See PLAN.md for the phases. Phase 1 is done: type a ticker and R
 - **Companies that replaced an earlier company in SEC filings.** When a business moves under a new parent company, the ticker can move to a new SEC record that has no yearly report yet, while all earlier reports stay under the old record. Example: since July 2026, XOM points to ExxonMobil Holdings Corp, whose first 10-K is not filed yet; Exxon Mobil Corp's earlier 10-Ks are under its old record. Redline explains this instead of comparing, and it can't follow a company across that change yet.
 - **Only original 10-Ks are compared.** Amendments (10-K/A) and transition reports (10-KT) are mentioned in a note but not compared.
 - **Foreign companies are not covered yet.** Companies that file 20-F or 40-F yearly reports get a message instead of a comparison.
+- **Sections without an item heading.** Some large companies lay out their 10-K as an annual report with a cross-reference index instead of "Item 7" style headings. Citigroup's MD&A (Management's Discussion and Analysis) is split across several page ranges with no heading of its own, so Redline treats it as pointing elsewhere and gives it no change score.
 - **Back-to-back years only.** If a company changed its fiscal year or skipped a year, Redline says so instead of comparing reports that cover different periods.
 
 ## Development

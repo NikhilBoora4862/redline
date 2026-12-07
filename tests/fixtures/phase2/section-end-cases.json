@@ -1,0 +1,182 @@
+{
+ "about": "Section end rule (PLAN.md, Exact definitions, 'Section end'). Each case is the end of a real section: lines from 4 lines before its last content line up to the next item heading (exclusive). expectedLastLine is the 0-based index of the last content line in 'lines'. documentLineCounts gives how often each repeated line occurs in the whole filing (running headers repeat on many pages).",
+ "cases": [
+  {
+   "filing": "GE-2024-12-31",
+   "item": "3",
+   "why": "page footer '2024 FORM 10-K 33'",
+   "lines": [
+    "Regulatory - We are subject to a wide variety of laws, regulations and government policies that require ongoing compliance efforts and may change in significant ways. Our business is subject to regulation under a wide variety of U.S. federal and state and non-U.S. laws, regulations and policies that require ongoing compliance efforts. There can be no assurance that laws, regulations and policies will not be changed or interpreted or enforced in ways that will require us to modify our business models and objectives or affect our returns on investments by restricting existing activities and products, subjecting them to escalating costs or prohibiting them",
+    "32 2024 FORM 10-K",
+    "outright. In particular, recent trends globally toward increased protectionism, import and export controls, required licenses or authorizations to engage in business with certain countries or entities, the use of tariffs, restrictions on outbound investment and other trade barriers can result in actions by governments around the world that have been and may continue to be disruptive and costly to our business, and can interfere with our global operating model and weaken our competitive position. In addition, changes in environmental and climate change laws, regulations or policies (including emissions pricing and taxes, emissions standards or sustainable finance, among others) affecting the aerospace and defense sector could lead to additional costs or compliance requirements, a need for additional investment in product designs, require carbon offset investments or otherwise negatively impact our business or competitive position. Other legislative and regulatory areas of significance for our business that U.S. and non-U.S. governments have focused and continue to focus on include cybersecurity, data privacy and sovereignty, artificial intelligence, anti-corruption, competition law, public procurement law, compliance with complex trade controls and economic sanctions laws, technical regulations or local content requirements that could result in market access criteria that our products cannot or do not meet, restrictions related to per- and polyfluoroalkyl substances (PFAS), foreign exchange intervention in response to currency volatility and currency controls that could restrict the movement of liquidity from particular jurisdictions. Potential changes to tax laws, including changes to taxation of global income, may have an effect on our subsidiaries’ structure, operations, sales, liquidity, cash flows, capital requirements, effective tax rate and performance. For example, legislative or regulatory measures by U.S. federal, state or non-U.S. governments, or rules, interpretations or audits under new or existing tax laws such as global minimum taxes or other changes to the treatment of global income, could increase our cash tax costs and effective tax rate. Regulation or government scrutiny may impact the requirements for marketing our products and slow our ability to introduce new products, resulting in an adverse impact on our business. Furthermore, we make sales to U.S. and non-U.S. governments and other public sector customers, and we participate in various governmental financing programs, that require us to comply with strict governmental regulations. As a U.S. government contractor, we are also subject to risks relating to U.S. government audits and investigations that in the past have led, and in the future may lead, to cash withholds, fines, damages or other penalties under civil or criminal laws. Inability to comply with applicable regulations could adversely affect our status with government customers or our ability to participate in projects and could have collateral consequences such as suspension or debarment. Suspension or debarment, depending on the entity involved and length of time, can limit our ability to bid for new U.S. government contracts or business with other government-related customers, and this could adversely affect our results of operations, financial position and cash flows.",
+    "Legal proceedings - We are subject to a variety of legal proceedings, disputes, investigations and legal compliance risks, including contingent liabilities from businesses that we have exited or are inactive. We are subject to a variety of legal proceedings, commercial disputes, legal compliance risks and environmental, health and safety compliance risks in virtually every part of the world. We, our representatives and our industry are subject to continuing scrutiny by regulators, other governmental authorities and private sector entities or individuals in the U.S., the European Union and other jurisdictions, which have led or may, in certain circumstances, lead to enforcement actions, adverse changes to our business practices, fines and penalties, required remedial actions such as contaminated site clean-up or other environmental claims, or the assertion of private litigation claims and damages that could be material. For example, we remain subject to shareholder lawsuits related to the Company’s financial performance, accounting and disclosure practices and related legacy matters from several years ago. These types of proceedings involving claims about past financial performance and reporting, as well as any future claims that may arise about past or current misconduct, even if unfounded, may have a significant impact on our reputation and how we are viewed by investors, customers and others. We also from time to time are involved in commercial discussions, disputes or proceedings in which, given the nature of our business that often involves large equipment and service orders and long-term commercial relationships, the claims asserted can be for significant amounts. The estimation of legal reserves or possible losses involves significant judgment and may not reflect the full range of uncertainties and unpredictable outcomes inherent in litigation, disputes and investigations, and the actual losses arising from particular matters may exceed our current estimates and adversely affect our financial results. The risk management and compliance programs we have adopted and related actions that we take may not fully mitigate legal and compliance risks that we face, particularly in light of the global and diverse nature of our operations and the current enforcement environments in many jurisdictions. For example, when we investigate potential noncompliance under U.S. and non-U.S. law involving our employees, partners or third parties we work with, in some circumstances we make self-disclosures about our findings to the relevant authorities who may pursue or decline to pursue enforcement proceedings against us in connection with those matters. We are also subject to material trailing legal liabilities from businesses that we have exited or are inactive. We also expect that additional legal proceedings and other contingencies will arise from time to time. Moreover, we sell products and services in growth markets where claims arising from alleged violations of law, product failures or other incidents involving our products and services are adjudicated within legal systems that are less developed and less reliable than those of the U.S. or other more developed markets, and this can create additional uncertainty about the outcome of proceedings before courts or other governmental bodies in those markets. See Note 24 for further information about legal proceedings and other loss contingencies.",
+    "LEGAL PROCEEDINGS. Refer to Legal Matters and Environmental, Health and Safety Matters in Note 24 to the consolidated financial statements for further information relating to our legal matters.",
+    "2024 FORM 10-K 33"
+   ],
+   "documentLineCounts": {},
+   "expectedLastLine": 4
+  },
+  {
+   "filing": "GE-2024-12-31",
+   "item": "1C",
+   "why": "page footer '2024 FORM 10-K 25'",
+   "lines": [
+    "•Supplier risk assessments: We have implemented a third-party risk management process that includes expectations regarding information and cybersecurity. That process, among other things, provides for GE Aerospace to perform cybersecurity assessments on certain suppliers based on an assessment of their risk profile and a related rating process. GE Aerospace also seeks contractual commitments from key suppliers to appropriately secure and maintain their information technology systems and protect any GE Aerospace information and network access that is provided to them.",
+    "•Third-party assessments of GE Aerospace: We have third-party cybersecurity companies engaged to periodically assess GE Aerospace’s cybersecurity posture, to assist in identifying and remediating risks from cybersecurity threats.",
+    "We also consider cybersecurity, along with other top risks for GE Aerospace, within our enterprise risk management framework. The enterprise risk management framework includes internal reporting at the business and enterprise levels, with consideration of key risk indicators, trends and countermeasures for cybersecurity and other types of significant risks. In the last fiscal year, we have not identified risks from known cybersecurity threats, including as a result of any prior cybersecurity incidents, that have materially affected us, including our operations, business strategy, results of operations, cash flow or financial condition. We face certain ongoing risks from cybersecurity threats—including heightened threats in connection with the separation of GE HealthCare and GE Vernova—that, if realized, are reasonably likely to materially affect us, including our operations, business strategy, results of operations, financial condition or cash flows. Refer to the Risk Factors section (Cybersecurity - Increased cybersecurity requirements, vulnerabilities, threats and more sophisticated and targeted computer crime, as well as cybersecurity failures, pose risk to our systems, networks, products, solutions, services and data.) for additional information about these risks.",
+    "CYBERSECURITY GOVERNANCE. The Audit Committee of the GE Aerospace Board of Directors is responsible for board-level oversight of cybersecurity risk, and the Audit Committee reports back to the full Board about this and other areas within its responsibility. As part of its oversight role, the Audit Committee receives reporting about GE Aerospace’s practices, programs, notable threats or incidents and other developments related to cybersecurity throughout the year, including through periodic updates from GE Aerospace’s Chief Information Officer (CIO) and Chief Information Security Officer (CISO) on cyber threats and our cybersecurity risk management strategy. The Audit Committee also receives information about cybersecurity risks as part of GE Aerospace’s enterprise risk management framework and reporting.",
+    "GE Aerospace’s management team is ultimately responsible for assessing and managing risks from cybersecurity threats, and in this regard, the CIO and CISO lead the Company’s overall cybersecurity function and cybersecurity leadership team. The CIO has over 25 years of experience in the information technology (IT) field and leads the IT strategy and services supporting the Company’s global operation. The CISO has over 25 years of experience focused on global information assurance and cyber security programs. The cybersecurity leadership team meets with senior management to review and discuss GE Aerospace’s cybersecurity program, including emerging cyber risks, threats and industry trends. The cybersecurity leadership team also assists management in supervising efforts to prevent, detect, mitigate, and remediate cybersecurity risks and incidents through various means, including by collaborating with internal security personnel and business stakeholders, and incorporating threat intelligence and other information obtained from governmental, public or private sources to inform our cybersecurity technologies and processes.",
+    "2024 FORM 10-K 25"
+   ],
+   "documentLineCounts": {},
+   "expectedLastLine": 4
+  },
+  {
+   "filing": "GOOGL-2023-12-31",
+   "item": "7",
+   "why": "page number '44.', 'Table of Contents', running header 'Alphabet Inc.'",
+   "lines": [
+    "Loss Contingencies",
+    "We are regularly subject to claims, lawsuits, regulatory and government investigations, other proceedings, and consent orders involving competition, intellectual property, privacy, data security, tax and related compliance, labor and employment, commercial disputes, content generated by our users, goods and services offered by advertisers or publishers using our platforms, personal injury consumer protection, and other matters. Certain of these matters include speculative claims for substantial or indeterminate amounts of damages. We record a liability when we believe that it is probable that a loss has been incurred and the amount can be reasonably estimated. If we determine that a loss is reasonably possible and the loss or range of loss can be estimated, we disclose the possible loss in Note 10 of the Notes to Consolidated Financial Statements included in Item 8 of this Annual Report on Form 10-K.",
+    "We evaluate, on a regular basis, developments in our legal matters that could affect the amount of liability that has been previously accrued, and the matters and related reasonably possible losses disclosed, and make adjustments and changes to our disclosures. Significant judgment is required to determine both the likelihood and the estimated amount of a loss related to such matters. Until the final resolution of such matters, there may be an exposure to loss in excess of the amount recorded, and such amounts could be material.",
+    "Change in Accounting Estimate",
+    "In January 2023, we completed an assessment of the useful lives of our servers and network equipment resulting in a change in the estimated useful life of our servers and certain network equipment to six years. This change in accounting estimate was effective beginning fiscal year 2023. For additional information, see Note 1 of the Notes to Consolidated Financial Statements included in Item 8 of this Annual Report on Form 10-K.",
+    "44.",
+    "Table of Contents",
+    "Alphabet Inc."
+   ],
+   "documentLineCounts": {
+    "Table of Contents": 95,
+    "Loss Contingencies": 2,
+    "Alphabet Inc.": 104
+   },
+   "expectedLastLine": 4
+  },
+  {
+   "filing": "DUK-2024-12-31",
+   "item": "1C",
+   "why": "page number '33' then running header 'PROPERTIES'",
+   "lines": [
+    "•The EVP and Chief Financial Officer of Duke Energy (CFO) previously served as the Company’s Chief Transformation and Administrative Officer and led the Company’s business transformation through digital innovation, new ways of working and process redesign. In this role, the CFO gained an in-depth understanding of the Company's cybersecurity procedures and key threats, and was responsible for the enterprise business services and technology team, including the information and technology organization.",
+    "•The EVP, Chief Generation Officer and Enterprise Operational Excellence of Duke Energy has gained cybersecurity experience through being responsible for the safe, efficient and reliable operation of Duke Energy's fleet of nuclear, natural gas, hydro, solar and coal units.",
+    "•The President of Duke Energy has gained cybersecurity experience through focusing on transmission and the development of long-term grid strategies and solutions and through a prior role as Chief Distribution Officer, overseeing the safe, reliable, and efficient operation of Duke Energy’s electric distribution systems, and through serving on the board of the Association of Edison Illuminating Companies.",
+    "•The CSISO of Duke Energy has over 25 years of experience building and leading security teams within multiple industries. The CSISO holds a Secret Security clearance and is committed to strengthening U.S. critical infrastructure through active collaboration with federal partners at the Federal Bureau of Investigation, Department of Energy, Department of Homeland Security, and state partners including the national guard, law enforcement and universities.",
+    "•The CAO of Duke Energy has over 25 years of experience in delivering secure information technology solutions across multiple industries, leading technology delivery for all core business functions. The CAO holds a Secret Security clearance and has active interactions and partnership with the Federal Bureau of Investigation, Edison Electric Institute and State Fusion Centers in the jurisdictions that Duke Energy serves.",
+    "33",
+    "PROPERTIES"
+   ],
+   "documentLineCounts": {
+    "33": 2,
+    "PROPERTIES": 4
+   },
+   "expectedLastLine": 4
+  },
+  {
+   "filing": "GS-2020-12-31",
+   "item": "7",
+   "why": "footer 'Goldman Sachs 2020 Form 10-K 111', 'Table of Contents', running header",
+   "lines": [
+    "•",
+    "The model’s consistency with models for similar products; and",
+    "•",
+    "The model’s sensitivity to input parameters and assumptions.",
+    "See “Critical Accounting Policies — Fair Value — Review of Valuation Models,” “Liquidity Risk Management,” “Market Risk Management,” “Credit Risk Management” and “Operational Risk Management” for further information about our use of models within these areas.",
+    "Goldman Sachs 2020 Form 10-K 111",
+    "Table of Contents",
+    "THE GOLDMAN SACHS GROUP, INC. AND SUBSIDIARIES"
+   ],
+   "documentLineCounts": {
+    "Table of Contents": 229,
+    "THE GOLDMAN SACHS GROUP, INC. AND SUBSIDIARIES": 224,
+    "•": 607
+   },
+   "expectedLastLine": 4
+  },
+  {
+   "filing": "BRK-B-2021-12-31",
+   "item": "3",
+   "why": "page footer 'K-29'",
+   "lines": [
+    "Retail/Offices",
+    "—",
+    "91",
+    "Item 3. Legal Proceedings",
+    "Berkshire and its subsidiaries are parties in a variety of legal actions that routinely arise out of the normal course of business, including legal actions seeking to establish liability directly through insurance contracts or indirectly through reinsurance contracts issued by Berkshire subsidiaries. Plaintiffs occasionally seek punitive or exemplary damages. We do not believe that such normal and routine litigation will have a material effect on our financial condition or results of operations. Berkshire and certain of its subsidiaries are also involved in other kinds of legal actions, some of which assert or may assert claims or seek to impose fines and penalties. We believe that any liability that may arise as a result of other pending legal actions will not have a material effect on our consolidated financial condition or results of operations.",
+    "K-29"
+   ],
+   "documentLineCounts": {
+    "—": 267,
+    "91": 4,
+    "K-29": 2
+   },
+   "expectedLastLine": 4
+  },
+  {
+   "filing": "VNJA-2023-12-31",
+   "item": "3",
+   "why": "page number '5' then a row of underscores",
+   "lines": [
+    "We are a smaller reporting company as defined by Rule 12b-2 of the Exchange Act and are not required to provide the information required under this item.",
+    "ITEM 2. PROPERTIES",
+    "We owned one developmental lot in Palestine, Texas.",
+    "ITEM 3. LEGAL PROCEEDINGS",
+    "From time to times, we are involved in various legal proceedings and frivolous lawsuits arising in our ordinary course of business. Any such currently pending matters would not, in the opinion of management, have a material adverse effect on our financial conditions or results of operations.",
+    "5",
+    "_______________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________"
+   ],
+   "documentLineCounts": {},
+   "expectedLastLine": 4
+  },
+  {
+   "filing": "MSFT-2025-06-30",
+   "item": "7",
+   "why": "keep: signature block lines repeat 3 times but are content; only the page number '48' goes",
+   "lines": [
+    "Chief Executive Officer",
+    "Amy E. Hood",
+    "Executive Vice President and Chief Financial Officer",
+    "Alice L. Jolla",
+    "Corporate Vice President and Chief Accounting Officer",
+    "48"
+   ],
+   "documentLineCounts": {
+    "48": 2,
+    "Executive Vice President and Chief Financial Officer": 3,
+    "Amy E. Hood": 3,
+    "Alice L. Jolla": 3,
+    "Corporate Vice President and Chief Accounting Officer": 2
+   },
+   "expectedLastLine": 4
+  },
+  {
+   "filing": "GSBC-2025-12-31",
+   "item": "7",
+   "why": "keep: table cells '%' repeat often but are content",
+   "lines": [
+    "%",
+    "9.21",
+    "%",
+    "11.22",
+    "%"
+   ],
+   "documentLineCounts": {
+    "%": 302
+   },
+   "expectedLastLine": 4
+  },
+  {
+   "filing": "AAPL-2024-09-28",
+   "item": "1A",
+   "why": "keep: ends with a normal sentence",
+   "lines": [
+    "Apple Inc. | 2024 Form 10-K | 16",
+    "The Company is also subject to the examination of its tax returns and other tax matters by the U.S. Internal Revenue Service and other tax authorities and governmental bodies. The Company regularly assesses the likelihood of an adverse outcome resulting from these examinations to determine the adequacy of its provision for taxes. There can be no assurance as to the outcome of these examinations. If the Company’s effective tax rates were to increase, or if the ultimate determination of the Company’s taxes owed is for an amount in excess of amounts previously accrued, the Company’s business, results of operations and financial condition could be materially adversely affected.",
+    "General Risks",
+    "The price of the Company’s stock is subject to volatility.",
+    "The Company’s stock has experienced substantial price volatility in the past and may continue to do so in the future. Additionally, the Company, the technology industry and the stock market as a whole have, from time to time, experienced extreme stock price and volume fluctuations that have affected stock prices in ways that may have been unrelated to these companies’ operating performance. Price volatility may cause the average price at which the Company repurchases its stock in a given period to exceed the stock’s price at a given point in time. The Company believes the price of its stock should reflect expectations of future growth and profitability. The Company also believes the price of its stock should reflect expectations that its cash dividend will continue at current levels or grow, and that its current share repurchase program will be fully consummated. Future dividends are subject to declaration by the Company’s Board of Directors (the “Board”), and the Company’s share repurchase program does not obligate it to acquire any specific number of shares. If the Company fails to meet expectations related to future growth, profitability, dividends, share repurchases or other market expectations, the price of the Company’s stock may decline significantly, which could have a material adverse impact on investor confidence and employee retention."
+   ],
+   "documentLineCounts": {},
+   "expectedLastLine": 4
+  }
+ ]
+}
