@@ -53,4 +53,4 @@ export const OLD_REPORT_DAYS = 548;
  * Finished comparisons are cached under both accession numbers and this version (plan D7).
  * Change it whenever the engine's output can change, so old cached results are not shown.
  */
-export const COMPARISON_VERSION = 'phase3-1';
+export const COMPARISON_VERSION = 'phase4-1';

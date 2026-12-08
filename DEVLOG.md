@@ -539,3 +539,72 @@ With `npm test`, `test:phase2` and `test:phase3` passing, **Phase 3 is done.** R
 **Next**
 - Nikhil reads the borderline labels and says whether to edit any.
 - Then Phase 4 code. No Phase 4 code (topics.ts, ai.ts, panel text) has been written.
+
+## 2026-12-08: Phase 4 Stage 1, topic tags (no AI code)
+
+**Decisions (Nikhil)**
+- The 60 labels stand as written.
+- AI explanations cover added paragraphs only, not New-section paragraphs (recorded in PLAN.md).
+- Phase 4 is built in two stages:
+  - Stage 1: topic tags, no AI.
+  - Stage 2: AI, starting only after the Prompt API documentation check below has been reported.
+
+**Built**
+- `engine/topics.ts` implements PLAN.md "Topic tag" with the frozen lists in `topics.json`.
+  - One regular expression per keyword and exclude phrase, built once per list.
+  - Whole words via Unicode letter/digit boundaries.
+  - Keywords written entirely in capitals are case-sensitive.
+  - Any run of spaces, line breaks or hyphens between words matches any other.
+  - Curly apostrophes are read as straight.
+  - Each tag carries the keyword of the earliest match (the longest at the same place).
+- `compare.ts`:
+  - added paragraphs get `topics` and `inNewSection: false`;
+  - a New section's paragraphs get `topics` and `inNewSection: true`;
+  - no other paragraph has either field.
+  - `COMPARISON_VERSION` is now `phase4-1`, so comparisons saved by Phase 3 are worked out again.
+- Side panel: tagged paragraphs show "Topics:" and one chip per tag, as text ("AI · matched "generative AI""), set with textContent only.
+- Build: `topics.ts` imports `topics.json` as a JSON module, so Node tests read the frozen file itself. `scripts/build.mjs` replaces that import in `dist/engine/topics.js` with the file's contents and does not ship the JSON, so the service worker never loads a JSON module. New build test: the built module has no imports and its TOPICS equals topics.json. `tsconfig.json`: `resolveJsonModule`.
+- Test change, not an expectation change: the topic-tag panel-text test is now gated on `topicTagText` itself instead of the AI text, so it runs in Stage 1. A build-test check first matched the word "import" in a comment; it now looks for import statements only.
+
+**Results**
+- **Labels:** 56 of 60 agree. They disagree on exactly the listed cases: R3, R5, R26 and P3. P13 agrees (the audit added "proceeding"). Labels, keywords and the list are unchanged.
+- **AI off:** all 14 same-company pairs give exactly the Phase 3 results once `topics` and `inNewSection` are removed. Only added and New-section paragraphs carry them.
+- `npm test`: 627 tests, 588 pass, 0 fail, 39 TODO (all waiting for `sidepanel/ai.ts` or the AI panel text).
+- `test:phase2` 3/3, `test:phase3` 9/9, `test:phase4` 3 pass and 1 TODO (fake AI).
+- Typecheck clean. Build OK.
+- `test:live` not rerun: no SEC request code changed.
+
+**Not yet verified**
+- The tags have not been seen in Chrome. Manual check:
+  - reload `extension/dist`;
+  - compare TSLA and NVDA;
+  - check that added paragraphs show "Topics:" chips and that unchanged, reworded and removed paragraphs show none;
+  - check that a first Item 1C (for example AAPL FY2024 against FY2023, if it is offered) shows tags;
+  - check there are no console errors in the side panel and the service worker.
+
+**Prompt API documentation check (for Stage 2; developer.chrome.com, pages last updated October 21, 2026)**
+- **Version:** available to extensions from Chrome 138. The old `aiLanguageModelOriginTrial` permission has expired and must not be used. No manifest permission is named.
+- **Where it runs:** top-level windows and same-origin iframes only, not Web Workers. So it runs in the side panel page, not the service worker.
+- **Hardware:**
+  - Windows 10/11, macOS 13+, Linux, or ChromeOS on Chromebook Plus;
+  - not Android or iOS;
+  - 22 GB free on the profile's drive;
+  - a GPU with more than 4 GB of VRAM, or 16 GB of RAM and 4 CPU cores;
+  - an unmetered connection for the download.
+- **Usage:**
+  - `create()` needs a user gesture when the model is downloadable or downloading.
+  - Languages: en, es, ja, de, fr.
+  - Extensions must set both `topK` and `temperature`, or neither.
+  - Input limits are `contextWindow` and `contextUsage`.
+  - Structured output via `responseConstraint`.
+  - "No data is sent to Google or any third party when using the model."
+- **Not confirmed by those pages:**
+  - whether extension pages need a manifest permission (none is named);
+  - whether the user-gesture rule applies in extension pages;
+  - the model's download size;
+  - enterprise policies;
+  - whether Google's Generative AI Prohibited Uses Policy must be acknowledged.
+
+**Next**
+- Nikhil runs the manual Chrome check of the tags.
+- Stage 2 (AI) after Nikhil's go-ahead on the Prompt API findings. Stage 2 must not start before then.

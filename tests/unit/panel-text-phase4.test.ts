@@ -24,13 +24,14 @@ interface Phase4PanelText {
 }
 
 const mod = (await loadSource<Record<string, unknown>>('sidepanel/panel-text')) as Partial<Phase4PanelText>;
-const opts = typeof mod.aiNoticeText === 'function' ? {} : { todo: 'not written yet: Phase 4 text in extension/src/sidepanel/panel-text.ts' };
+const opts = typeof mod.aiNoticeText === 'function' ? {} : { todo: 'not written yet: Phase 4 AI text in extension/src/sidepanel/panel-text.ts' };
+const tagOpts = typeof mod.topicTagText === 'function' ? {} : { todo: 'not written yet: topicTagText in extension/src/sidepanel/panel-text.ts' };
 const t = () => mod as Phase4PanelText;
 /** Curly and straight apostrophes are both fine. */
 const plain = (s: string) => s.replace(/’/g, "'");
 
 describe('side panel text: topic tags', () => {
-  test('a tag names the topic and the word that matched', opts, () => {
+  test('a tag names the topic and the word that matched', tagOpts, () => {
     assert.equal(t().topicTagText({ id: 'ai', label: 'AI', matched: 'generative AI' }), 'AI · matched "generative AI"');
     assert.equal(t().topicTagText({ id: 'supply-chain', label: 'Supply chain', matched: 'suppliers' }), 'Supply chain · matched "suppliers"');
   });

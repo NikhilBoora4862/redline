@@ -72,4 +72,14 @@ describe('built extension', () => {
     p.end();
     assert.equal(events.join(''), '<p>Risk\u00a0Factors & <ix:header>x</ix:header><span>CY</span><span>BER</span></p>');
   });
+
+  test('topic keyword lists are built into engine/topics.js: no JSON module to load in the service worker', async () => {
+    const code = readFileSync(join(dist, 'engine', 'topics.js'), 'utf8');
+    assert.doesNotMatch(code, /\.json['"]/, 'no import of a .json file');
+    assert.doesNotMatch(code, /^\s*import[\s{*'"]|\bimport\s*\(/m, 'topics.js has no import statement or import()');
+    assert.equal(existsSync(join(dist, 'engine', 'topics.json')), false, 'topics.json itself is not shipped');
+    const built = (await import(pathToFileURL(join(dist, 'engine', 'topics.js')).href)) as { TOPICS: unknown };
+    const frozen = JSON.parse(readFileSync(join(ROOT, 'extension', 'src', 'engine', 'topics.json'), 'utf8')) as { topics: unknown };
+    assert.deepEqual(built.TOPICS, frozen.topics);
+  });
 });

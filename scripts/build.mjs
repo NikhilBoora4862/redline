@@ -121,4 +121,18 @@ function rewriteOwn(dir) {
 }
 rewriteOwn(dist);
 
+// ---- Topic keyword lists (Phase 4) ----
+// engine/topics.ts imports topics.json as a JSON module (so Node tests read the frozen file itself). In the build the
+// import is replaced by the file's contents, so the service worker never has to load a JSON module.
+{
+  const topicsJs = join(dist, 'engine', 'topics.js');
+  const JSON_IMPORT = /^import (\w+) from (["'])\.\/topics\.json\2 with \{ type: (["'])json\3 \};$/m;
+  const code = readFileSync(topicsJs, 'utf8');
+  const m = code.match(JSON_IMPORT);
+  if (!m) throw new Error('build: engine/topics.js does not import ./topics.json as expected');
+  const data = JSON.stringify(JSON.parse(readFileSync(join(src, 'engine', 'topics.json'), 'utf8')));
+  writeFileSync(topicsJs, code.replace(JSON_IMPORT, `const ${m[1]} = ${data};`));
+  rmSync(join(dist, 'engine', 'topics.json'), { force: true });
+}
+
 console.log(`Built ${relative(root, dist) || dist} (vendored: ${[...packages.keys()].join(', ')}; ${shipped.size} files)`);

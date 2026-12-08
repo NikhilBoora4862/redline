@@ -16,6 +16,8 @@ import {
   scoreText,
   sectionStateText,
   sectionTitle,
+  TOPICS_LABEL,
+  topicTagText,
 } from './panel-text.ts';
 
 const form = document.getElementById('compare-form') as HTMLFormElement;
@@ -66,6 +68,13 @@ function paragraph(p: DisplayParagraph): HTMLElement {
     const row = el('div', undefined, 'labels');
     for (const l of labels) row.append(el('span', l, 'label'));
     box.append(row);
+  }
+  // Phase 4 topic tags: only added paragraphs and the paragraphs of a New section have them.
+  if (p.topics && p.topics.length) {
+    const tags = el('div', undefined, 'topics');
+    tags.append(el('span', TOPICS_LABEL, 'topics-label'));
+    for (const t of p.topics) tags.append(el('span', topicTagText(t), 'topic'));
+    box.append(tags);
   }
   box.append(paragraphBody(p));
   return box;

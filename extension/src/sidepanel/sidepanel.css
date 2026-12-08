@@ -109,6 +109,27 @@ section.card {
   color: #3c4043;
 }
 
+.topics {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+  margin-bottom: 4px;
+  white-space: normal;
+  font-size: 11px;
+}
+
+.topics-label {
+  color: #5f6368;
+}
+
+.topic {
+  padding: 0 6px;
+  border-radius: 10px;
+  background: #e8f0fe;
+  color: #174ea6;
+}
+
 del {
   color: #b3261e;
   background: #fce8e6;

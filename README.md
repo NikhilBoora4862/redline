@@ -10,7 +10,7 @@ Built with help from Claude Code. The design, testing and research method are do
 
 ## Status
 
-In development. See PLAN.md for the phases. Phase 1 is done: type a ticker and Redline finds the company's two most recent back-to-back yearly reports (10-Ks). Phase 2 is done: the section finder locates Risk Factors, Cybersecurity, Legal Proceedings and MD&A in a 10-K. It is tested against 50 real filings whose section boundaries were checked by hand. Phase 3 is done: the side panel compares the two reports section by section. It lists added, removed, reworded and moved paragraphs with word-level changes and gives each section a change score. Topic tags and optional explanations from Chrome's built-in AI come in Phase 4.
+In development. See PLAN.md for the phases. Phase 1 is done: type a ticker and Redline finds the company's two most recent back-to-back yearly reports (10-Ks). Phase 2 is done: the section finder locates Risk Factors, Cybersecurity, Legal Proceedings and MD&A in a 10-K. It is tested against 50 real filings whose section boundaries were checked by hand. Phase 3 is done: the side panel compares the two reports section by section. It lists added, removed, reworded and moved paragraphs with word-level changes and gives each section a change score. Phase 4 is in progress: added paragraphs, and the paragraphs of a section that is new this year, now carry topic tags (AI, tariffs, cybersecurity, litigation, supply chain, interest rates, climate, pandemics) from fixed keyword lists. Optional plain-English explanations from Chrome's built-in AI come next.
 
 ## Known limitations
 

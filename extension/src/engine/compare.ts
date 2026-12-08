@@ -9,6 +9,7 @@ import { changeScore } from './score.ts';
 import { countLines } from './section-end.ts';
 import { findSections, SECTION_ITEMS, type AbsentSection, type FoundSection } from './sections.ts';
 import { similarity } from './similarity.ts';
+import { tagTopics, type TopicTag } from './topics.ts';
 import { wordDiff, type WordDiffPart } from './word-diff.ts';
 
 export type SectionStatus = 'present' | 'not-required' | 'pointer' | 'absent';
@@ -31,6 +32,13 @@ export interface DisplayParagraph {
   similarity: number | null;
   /** Word diff when both texts exist and differ. */
   diff: WordDiffPart[] | null;
+  /**
+   * Phase 4 topic tags (PLAN.md "Topic tag"): only on added paragraphs and on the paragraphs of a New section;
+   * absent on every other kind.
+   */
+  topics?: TopicTag[];
+  /** Present exactly when topics is: true for a New section's paragraphs (kind 'new'), false for added ones. */
+  inNewSection?: boolean;
 }
 
 export interface ParagraphCounts {
@@ -133,7 +141,10 @@ function compareParagraphs(oldP: Paragraph[], newP: Paragraph[]): { paragraphs: 
         diff: differs ? wordDiff(oldText, p.text) : null,
       });
     } else {
-      out.push({ kind: 'added', oldText: null, newText: p.text, moved: false, minorEdits: false, similarity: null, diff: null });
+      out.push({
+        kind: 'added', oldText: null, newText: p.text, moved: false, minorEdits: false, similarity: null, diff: null,
+        topics: tagTopics(p.text), inNewSection: false,
+      });
     }
     for (const i of deletedAfter.get(j) ?? []) out.push(deleted(i));
   });
@@ -169,6 +180,7 @@ function compareSection(item: SectionItem, cur: Side, pri: Side): SectionCompari
   if (state === 'new-section') {
     base.paragraphs = paragraphsOf(cur).map((p) => ({
       kind: 'new', oldText: null, newText: p.text, moved: false, minorEdits: false, similarity: null, diff: null,
+      topics: tagTopics(p.text), inNewSection: true,
     }));
   } else if (state === 'compared') {
     const oldP = paragraphsOf(pri);

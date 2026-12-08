@@ -4,6 +4,7 @@
  * The successor-company case (XOM) and other lookup outcomes reuse the Phase 1 messages.
  */
 import type { DisplayParagraph, ParagraphCounts, SectionState } from '../engine/compare.ts';
+import type { TopicTag } from '../engine/topics.ts';
 import type { SectionItem } from '../engine/classify.ts';
 import { formatDate } from '../shared/messages.ts';
 
@@ -141,3 +142,11 @@ export function paragraphLabels(p: DisplayParagraph): string[] {
 export function foldedUnderUnchanged(p: DisplayParagraph): boolean {
   return p.kind === 'unchanged' && !p.moved && p.oldText === p.newText;
 }
+
+/** Phase 4: a topic tag names the topic and the word that matched (PLAN.md "Topic tag"). */
+export function topicTagText(tag: TopicTag): string {
+  return `${tag.label} · matched "${tag.matched}"`;
+}
+
+/** Read out before the tags of a paragraph. */
+export const TOPICS_LABEL = 'Topics:';
