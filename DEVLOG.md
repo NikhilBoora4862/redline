@@ -466,3 +466,76 @@ With `npm test`, `test:phase2` and `test:phase3` passing, **Phase 3 is done.** R
 **Next**
 - Nikhil reviews the 60 labels and the keyword lists.
 - Then Phase 4 code, starting with `engine/topics.ts`. No Phase 4 code has been written.
+
+## 2026-12-08: rate limiter fix, keyword lists frozen, New-section tags, listed disagreements (no Phase 4 code yet)
+
+**Decisions (Nikhil)**
+- Keyword lists approved as drafted, plus a mechanical singular/plural audit, then frozen.
+- Coronavirus "variants" means both: the spellings (COVID-19, covid, covid19, coronavirus, SARS-CoV-2, 2019-nCoV) and the Omicron and Delta strains.
+- Paragraphs of a section that is new this year are tagged like added paragraphs, and marked `inNewSection`.
+- Known label/matcher disagreements are listed exceptions. The test passes only when exactly they disagree, and the paper reports the count.
+- The failed rate-limit test must be understood before any Phase 4 code.
+
+**Rate limit: understood and fixed in the client**
+- **Before the fix.** I ran the live test 30 times, with a diagnostic added that reports the smallest gap between SEC requests in each run (25 gaps per run, measured with `performance.now()` when fetch is called). Smallest gap per run, in ms, runs 1 to 30:
+
+  499.808 499.159 499.648 499.389 499.196 499.689 500.009 499.494 499.762 499.156 499.459 496.218 499.151 499.552 499.921 499.640 499.823 499.775 500.464 499.570 500.225 499.745 499.826 499.844 499.359 498.887 499.671 499.978 499.961 500.391
+
+  - 27 of 30 runs had a gap under 500 ms.
+  - Runs 12 (496.218) and 26 (498.887) failed the test's old 499 ms check.
+  - Smallest gap overall: **496.218 ms**.
+- **The clocks were not the same.**
+  - The rate limiter used `Date.now()`: wall-clock time in whole milliseconds, which can jump.
+  - The test used `performance.now()`: monotonic, with fractions of a millisecond.
+- **The client really did send requests early.**
+  - An offline check with no network (the real limiter, a fake fetch) at a 500 ms interval saw 3 of 59 gaps under 500 ms, smallest 499.38 ms. Even `Date.now()` showed 499 ms there.
+  - At a 50 ms interval, 29 of 999 gaps were under 50 ms.
+  - Cause: the limiter slept once and never checked the clock again. A Node timer can fire a few milliseconds early: libuv computes the deadline from a cached loop time, which is stale after a few milliseconds of work such as reading a large JSON answer. Whole-millisecond rounding adds up to 1 ms more.
+  - So the measurement was right and the client was wrong.
+- **Fix (tests first):**
+  - the limiter uses `performance.now()`;
+  - after every sleep it checks the clock again before a request may start;
+  - requests are spaced `SEC_REQUEST_SPACING_MS` = 520 ms: the 500 ms rule plus a 20 ms margin (`SEC_SPACING_MARGIN_MS`) for the small delay between the limiter's slot and the fetch call;
+  - `SEC_MIN_INTERVAL_MS` stays 500;
+  - every SEC rate limiter uses the 520 ms constant: the service worker, the Node test client and the filing downloader;
+  - the live test now asserts gap ≥ 500 ms, with no 1 ms tolerance. The assertion is stricter, not looser.
+  - New unit tests: a sleep that wakes early never lets a request start early; the clock is `performance.now()`; the constants; every limiter uses 520; real-clock spacing ≥ 500 ms. The first two failed on the old limiter.
+- **After the fix**, 30 more live runs. Smallest gap per run, in ms:
+
+  520.091 520.099 519.985 520.048 520.014 520.020 520.290 520.029 520.073 520.092 520.016 520.107 520.036 520.061 520.159 520.048 519.915 520.062 520.073 520.195 520.066 520.139 519.998 520.006 520.002 520.119 520.046 520.144 520.023 520.162
+
+  All 30 runs pass 22/22; smallest gap 519.915 ms.
+- The earlier entry's note ("Not changed; to look at") is resolved by this.
+
+**Keyword audit (prompted by P13: "proceedings" was listed without "proceeding")**
+- **Method.** Every keyword whose head noun had no singular or plural partner on its list was found mechanically: 49 keywords. The head noun is the word before " of "/" on ", otherwise the last word.
+- **Added: the 11 countable ones.** duty on imports, cybercrimes, proceeding, arbitrations, indictments, federal funds rates, GHGs, carbon emission, coronaviruses, novel coronaviruses, Delta variants.
+- **Exempt: the other 38**, each with its reason in `tests/unit/topics.test.ts` (mass nouns, -ing words, adjectives, a verb, names, and "logistics"). Judgment calls: "litigation", "AI" and "climate" are treated as mass nouns.
+- A permanent test repeats the audit.
+- Lists frozen in `tests/fixtures/phase4/topics-approved.json` (renamed from topics-draft.json). `extension/src/engine/topics.json` was created with exactly those topics; the test that it equals them is now active and passes. That file is keyword data only; `topics.ts` does not exist yet.
+
+**Labels**
+- No label changed.
+- Known disagreements listed in `topic-labels.json`: R3, R5, R26, P3.
+- P13 is expected to agree now ("proceeding" was added), so it is not listed. If it doesn't agree, the test fails and the case goes to Nikhil.
+- The test fails if any other case disagrees or a listed case starts agreeing. A summary test reports "N of 60 agree; disagree: ...".
+
+**New-section paragraphs**
+- Tests written first:
+  - paragraphs of a New section (kind "new", for example a first Item 1C) get `topics` and `inNewSection: true`;
+  - added paragraphs get `inNewSection: false`;
+  - no other paragraph has either field.
+- The Phase 4 acceptance test strips both fields before comparing with Phase 3, and checks them on all 14 pairs.
+
+**Results**
+- `npm test`: 626 tests, 508 pass, 0 fail, 118 TODO (Phase 4). Typecheck clean. Build OK.
+- `test:phase2` 3/3, `test:phase3` 9/9, `test:phase4` 2 pass and 2 TODO.
+- `test:live` 30/30 runs pass after the fix.
+
+**Open questions**
+- **Decide before Phase 5 freezes definitions: Item 1C and cybersecurity trends.** Item 1C (Cybersecurity) is required by SEC rule for fiscal years ending on or after December 15, 2023. Every filer's first Item 1C is a New section, and its paragraphs are now tagged, so cybersecurity tags will spike in FY2023 for regulatory reasons, not because companies changed. The study must handle this: either exclude Item 1C from cybersecurity trends, or report them with and without it. The choice must be written into `research/HYPOTHESES.md` before the pre-registration.
+- Explanations from the built-in AI still cover added paragraphs only (decision 1 of the Phase 4 decisions), not New-section paragraphs. Confirm with Nikhil.
+
+**Next**
+- Nikhil reads the borderline labels and says whether to edit any.
+- Then Phase 4 code. No Phase 4 code (topics.ts, ai.ts, panel text) has been written.

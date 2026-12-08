@@ -9,7 +9,7 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { RateLimiter } from '../../extension/src/background/rate-limiter.ts';
 import { assertAllowedUrl } from '../../extension/src/background/sec-client.ts';
-import { SEC_MIN_INTERVAL_MS, SEC_USER_AGENT } from '../../extension/src/shared/config.ts';
+import { SEC_REQUEST_SPACING_MS, SEC_USER_AGENT } from '../../extension/src/shared/config.ts';
 
 export interface Phase2Filing {
   id: string;
@@ -52,7 +52,7 @@ export function isCachedAndValid(f: Phase2Filing): boolean {
 /** Download any missing or damaged filings. Returns how many were downloaded. */
 export async function ensurePhase2Filings(log: (msg: string) => void = () => {}): Promise<number> {
   mkdirSync(FILINGS_CACHE, { recursive: true });
-  const limiter = new RateLimiter(SEC_MIN_INTERVAL_MS);
+  const limiter = new RateLimiter(SEC_REQUEST_SPACING_MS);
   let downloaded = 0;
   for (const f of loadPhase2Filings()) {
     if (isCachedAndValid(f)) continue;

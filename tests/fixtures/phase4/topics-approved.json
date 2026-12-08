@@ -1,0 +1,203 @@
+{
+ "about": [
+  "Phase 4 topic keyword lists. Drafted by Claude on 2026-12-08, written after the 60 labels in topic-labels.json and not tuned to them.",
+  "APPROVED by Nikhil on 2026-12-08 as drafted, plus a mechanical singular/plural audit (prompted by P13: \"proceedings\" was listed without \"proceeding\"). The audit added 11 keywords: duty on imports, cybercrimes, proceeding, arbitrations, indictments, federal funds rates, GHGs, carbon emission, coronaviruses, novel coronaviruses, Delta variants. Every other keyword without a singular or plural partner is exempt, with a reason, in tests/unit/topics.test.ts.",
+  "FROZEN: extension/src/engine/topics.json must contain exactly these topics (tested). Not changed without asking Nikhil.",
+  "Matching rules: PLAN.md \"Topic tag\"."
+ ],
+ "status": "APPROVED by Nikhil, 2026-12-08. Frozen.",
+ "topics": [
+  {
+   "id": "ai",
+   "label": "AI",
+   "keywords": [
+    "AI",
+    "GenAI",
+    "generative AI",
+    "artificial intelligence",
+    "machine learning",
+    "deep learning",
+    "neural network",
+    "neural networks",
+    "large language model",
+    "large language models",
+    "LLM",
+    "LLMs"
+   ]
+  },
+  {
+   "id": "tariffs",
+   "label": "Tariffs",
+   "keywords": [
+    "tariff",
+    "tariffs",
+    "import duty",
+    "import duties",
+    "customs duty",
+    "customs duties",
+    "duty on imports",
+    "duties on imports",
+    "anti-dumping",
+    "countervailing duty",
+    "countervailing duties",
+    "trade war",
+    "trade wars"
+   ]
+  },
+  {
+   "id": "cybersecurity",
+   "label": "Cybersecurity",
+   "keywords": [
+    "cybersecurity",
+    "cyber security",
+    "cyber",
+    "cyberattack",
+    "cyberattacks",
+    "cybercrime",
+    "cybercrimes",
+    "cyber threat",
+    "cyber threats",
+    "hacker",
+    "hackers",
+    "hacking",
+    "data breach",
+    "data breaches",
+    "security breach",
+    "security breaches",
+    "ransomware",
+    "malware",
+    "phishing",
+    "computer virus",
+    "computer viruses",
+    "unauthorized access",
+    "information security",
+    "denial of service"
+   ],
+   "exclude": [
+    "Cyber Monday"
+   ]
+  },
+  {
+   "id": "litigation",
+   "label": "Litigation",
+   "keywords": [
+    "litigation",
+    "lawsuit",
+    "lawsuits",
+    "class action",
+    "class actions",
+    "legal proceeding",
+    "legal proceedings",
+    "proceeding",
+    "proceedings",
+    "arbitration",
+    "arbitrations",
+    "court",
+    "courts",
+    "plaintiff",
+    "plaintiffs",
+    "indictment",
+    "indictments",
+    "indicted",
+    "subpoena",
+    "subpoenas",
+    "enforcement action",
+    "enforcement actions"
+   ]
+  },
+  {
+   "id": "supply-chain",
+   "label": "Supply chain",
+   "keywords": [
+    "supply chain",
+    "supply chains",
+    "supplier",
+    "suppliers",
+    "sourcing",
+    "supply shortage",
+    "supply shortages",
+    "component shortage",
+    "component shortages",
+    "chip shortage",
+    "chip shortages",
+    "contract manufacturer",
+    "contract manufacturers",
+    "logistics"
+   ]
+  },
+  {
+   "id": "interest-rates",
+   "label": "Interest rates",
+   "keywords": [
+    "interest rate",
+    "interest rates",
+    "rate cut",
+    "rate cuts",
+    "rate hike",
+    "rate hikes",
+    "federal funds rate",
+    "federal funds rates",
+    "benchmark rate",
+    "benchmark rates",
+    "LIBOR",
+    "SOFR"
+   ]
+  },
+  {
+   "id": "climate",
+   "label": "Climate",
+   "keywords": [
+    "climate",
+    "climate change",
+    "climate-related",
+    "greenhouse gas",
+    "greenhouse gases",
+    "GHG",
+    "GHGs",
+    "carbon emission",
+    "carbon emissions",
+    "global warming",
+    "net zero",
+    "carbon neutral",
+    "carbon neutrality",
+    "decarbonization",
+    "Paris Agreement"
+   ],
+   "exclude": [
+    "business climate",
+    "economic climate",
+    "political climate",
+    "regulatory climate",
+    "investment climate"
+   ]
+  },
+  {
+   "id": "pandemics",
+   "label": "Pandemics",
+   "keywords": [
+    "pandemic",
+    "pandemics",
+    "epidemic",
+    "epidemics",
+    "COVID-19",
+    "covid",
+    "covid19",
+    "coronavirus",
+    "coronaviruses",
+    "novel coronavirus",
+    "novel coronaviruses",
+    "SARS-CoV-2",
+    "2019-nCoV",
+    "Omicron",
+    "Delta variant",
+    "Delta variants",
+    "infectious disease",
+    "infectious diseases",
+    "public health crisis",
+    "public health crises",
+    "public health emergency",
+    "public health emergencies"
+   ]
+  }
+ ]
+}

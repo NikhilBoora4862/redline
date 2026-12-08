@@ -191,8 +191,13 @@ export interface DisplayParagraph {
   similarity: number | null;
   /** Word diff when both texts exist and differ, otherwise null. */
   diff: WordDiffPart[] | null;
-  /** Phase 4: topic tags. Present on added paragraphs only (decision 3, 2026-12-08); absent on every other kind. */
+  /**
+   * Phase 4: topic tags. Present on added paragraphs (decision 3) and on paragraphs of a New section (Nikhil,
+   * 2026-12-08); absent on every other kind.
+   */
   topics?: TopicTag[];
+  /** Present exactly when topics is: true for a paragraph of a New section (kind 'new'), false for an added one. */
+  inNewSection?: boolean;
 }
 export interface ParagraphCounts {
   unchanged: number;

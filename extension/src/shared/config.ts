@@ -11,6 +11,13 @@ export const ALLOWED_HOSTS: readonly string[] = ['www.sec.gov', 'data.sec.gov'];
 
 /** 2 requests per second: requests start at least 500 ms apart. SEC's cap is 10/s. */
 export const SEC_MIN_INTERVAL_MS = 500;
+/**
+ * Safety margin on top of the 2-per-second rule. A live test on 2026-12-08 saw two requests 496 ms apart: Node timers
+ * can wake a few milliseconds early, and the limiter then used the wall clock. Requests are now spaced 520 ms apart on a
+ * monotonic clock, so the rule (500 ms) holds with room to spare. The rule itself is unchanged.
+ */
+export const SEC_SPACING_MARGIN_MS = 20;
+export const SEC_REQUEST_SPACING_MS = SEC_MIN_INTERVAL_MS + SEC_SPACING_MARGIN_MS;
 
 /** Retries for "busy" answers (429, 5xx). */
 export const SEC_MAX_RETRIES = 2;

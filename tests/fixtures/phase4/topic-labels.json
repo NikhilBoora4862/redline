@@ -32,6 +32,27 @@
   "climate",
   "pandemics"
  ],
+ "knownDisagreements": {
+  "about": "Cases where the keyword matcher is expected to disagree with the label (Nikhil, 2026-12-08). The Phase 4 test passes only when exactly these cases disagree: it fails if any other case disagrees or if a listed case starts agreeing. The paper reports how many of the 60 agreed and which did not. P13 was expected to disagree with the draft lists, but the singular/plural audit added \"proceeding\", so it is expected to agree and is not listed.",
+  "cases": [
+   {
+    "id": "R3",
+    "why": "Supply without the words \"supply chain\" (\"uncertain supply and component availability\"); no keyword."
+   },
+   {
+    "id": "R5",
+    "why": "Litigation through \"product liability claims\" and \"legal defense costs\"; no litigation keyword."
+   },
+   {
+    "id": "R26",
+    "why": "Cybersecurity through laws on the \"security of certain specific types of information\"; no cybersecurity keyword."
+   },
+   {
+    "id": "P3",
+    "why": "Pandemics through \"public health issues\"; no pandemics keyword."
+   }
+  ]
+ },
  "cases": [
   {
    "id": "R1",

@@ -4,7 +4,7 @@
  *   - The side panel sends { type: 'compare', ticker } and gets a CompareResponse.
  */
 import { decodeFiling } from '../engine/decode.ts';
-import { CACHE_TTL_MS, SEC_MIN_INTERVAL_MS } from '../shared/config.ts';
+import { CACHE_TTL_MS, SEC_REQUEST_SPACING_MS } from '../shared/config.ts';
 import type { CompareRequest, CompareResponse, LookupRequest, LookupResponse } from '../shared/types.ts';
 import { IndexedDbCache } from './cache.ts';
 import { createCompare } from './compare-service.ts';
@@ -14,7 +14,7 @@ import { SecClient } from './sec-client.ts';
 
 // One cache, client and rate limiter for the whole extension, so the 2-per-second limit is global.
 const cache = new IndexedDbCache();
-const client = new SecClient({ cache, limiter: new RateLimiter(SEC_MIN_INTERVAL_MS) });
+const client = new SecClient({ cache, limiter: new RateLimiter(SEC_REQUEST_SPACING_MS) });
 const lookup = createLookup(client);
 /** Filing documents are decoded from their raw bytes exactly as in the tests (decode.ts). */
 const readFiling = async (res: Response) => decodeFiling(new Uint8Array(await res.arrayBuffer()), res.headers.get('content-type'));

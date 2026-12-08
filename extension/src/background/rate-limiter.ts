@@ -1,7 +1,11 @@
 /**
  * First-in, first-out rate limiter: each task starts at least `intervalMs` after the previous one.
- * With 500 ms that is at most 2 starts in any one-second window.
+ * With 500 ms that is at most 2 starts in any one-second window; the SEC client uses SEC_REQUEST_SPACING_MS (520 ms).
  * Tasks may overlap once started; only their start times are spaced.
+ *
+ * Time comes from a monotonic clock (performance.now), never the wall clock, which can jump and only counts whole
+ * milliseconds. A sleep can wake early (Node computes timer deadlines from a cached loop time), so after every sleep the
+ * clock is checked again before a task may start.
  */
 export interface Clock {
   now(): number;
@@ -9,7 +13,7 @@ export interface Clock {
 }
 
 export const realClock: Clock = {
-  now: () => Date.now(),
+  now: () => performance.now(),
   sleep: (ms) => new Promise((resolve) => setTimeout(resolve, ms)),
 };
 
@@ -32,8 +36,9 @@ export class RateLimiter {
   }
 
   async #waitForSlot(): Promise<void> {
-    const wait = this.#nextStart - this.#clock.now();
-    if (wait > 0) await this.#clock.sleep(wait);
+    for (let wait = this.#nextStart - this.#clock.now(); wait > 0; wait = this.#nextStart - this.#clock.now()) {
+      await this.#clock.sleep(wait);
+    }
     this.#nextStart = this.#clock.now() + this.#intervalMs;
   }
 }

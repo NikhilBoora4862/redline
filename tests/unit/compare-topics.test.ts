@@ -1,6 +1,6 @@
 /**
- * Phase 4: compareFilings puts topic tags on added paragraphs only (decision 3, approved 2026-12-08), and the
- * comparison cache version changes so comparisons saved by Phase 3 are worked out again (plan D7).
+ * Phase 4: compareFilings puts topic tags on added paragraphs (decision 3, approved 2026-12-08) and on paragraphs of a
+ * New section, marked inNewSection (Nikhil, 2026-12-08), and on no other paragraph. The comparison cache version changes so comparisons saved by Phase 3 are worked out again (plan D7).
  * Written before extension/src/engine/topics.ts: TODO until it exists.
  */
 import { describe, test } from 'node:test';
@@ -52,9 +52,28 @@ describe('compareFilings: topic tags', () => {
       { id: 'interest-rates', label: 'Interest rates', matched: 'interest rates' },
     ]);
     assert.deepEqual(plain.topics, []);
+    assert.equal(tagged.inNewSection, false);
+    assert.equal(plain.inNewSection, false);
   });
 
-  test('unchanged, reworded and deleted paragraphs have no topics field, even when they mention a topic', opts, async () => {
+  test('paragraphs of a New section (a first Item 1C) are tagged like added paragraphs and marked inNewSection', opts, async () => {
+    const CYBER = 'Our cybersecurity program assesses risks from ransomware and other threats to our information systems.';
+    const BOARD = 'The audit committee of the board oversees this program and hears from our security officer every quarter.';
+    const c = await compare(filing({ '1A': [KEPT], '1C': [CYBER, BOARD] }), filing({ '1A': [KEPT] }));
+    const s = section(c, '1C');
+    assert.equal(s.state, 'new-section');
+    assert.equal(s.paragraphs.length, 2);
+    for (const p of s.paragraphs) {
+      assert.equal(p.kind, 'new');
+      assert.equal(p.inNewSection, true);
+      assert.ok(Array.isArray(p.topics));
+    }
+    assert.deepEqual(s.paragraphs[0]!.topics, [{ id: 'cybersecurity', label: 'Cybersecurity', matched: 'cybersecurity' }]);
+    assert.deepEqual(s.paragraphs[1]!.topics, []);
+    for (const p of section(c, '1A').paragraphs) assert.equal('inNewSection' in p, false, 'the unchanged 1A paragraph is not marked');
+  });
+
+  test('unchanged, reworded and deleted paragraphs have no topics or inNewSection field, even when they mention a topic', opts, async () => {
     const c = await compare(filing({ '1A': [KEPT, REWORDED_NEW, ADDED_TAGGED] }), filing({ '1A': [KEPT, REWORDED_OLD, DELETED] }));
     const ps = section(c, '1A').paragraphs;
     const kinds = new Set(ps.map((p) => p.kind));
@@ -62,6 +81,7 @@ describe('compareFilings: topic tags', () => {
     for (const p of ps) {
       if (p.kind === 'added') continue;
       assert.equal('topics' in p, false, `${p.kind}: ${p.newText ?? p.oldText}`);
+      assert.equal('inNewSection' in p, false, `${p.kind}: ${p.newText ?? p.oldText}`);
     }
   });
 

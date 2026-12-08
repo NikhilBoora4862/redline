@@ -32,9 +32,12 @@ test('Phase 1 acceptance: prior-year match for 20 tickers against live SEC data'
   }
 
   await t.test('never more than 2 SEC requests per second', () => {
+    const gaps = requestTimes.slice(1).map((r, k) => r - requestTimes[k]!);
+    t.diagnostic(`smallest gap between SEC requests: ${Math.min(...gaps).toFixed(3)} ms over ${gaps.length} gaps`);
     for (let k = 1; k < requestTimes.length; k++) {
       const gap = requestTimes[k]! - requestTimes[k - 1]!;
-      assert.ok(gap >= SEC_MIN_INTERVAL_MS - 1, `requests ${k - 1} and ${k} were ${gap.toFixed(0)} ms apart`);
+      // Measured with performance.now(), the same monotonic clock as the rate limiter; no tolerance below 500 ms.
+      assert.ok(gap >= SEC_MIN_INTERVAL_MS, `requests ${k - 1} and ${k} were ${gap.toFixed(3)} ms apart`);
     }
     t.diagnostic(`${requestTimes.length} SEC requests in total`);
   });

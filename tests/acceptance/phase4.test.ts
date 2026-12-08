@@ -5,8 +5,8 @@
  * 1. The 60 labelled paragraphs are real added paragraphs: each one's text is what the engine shows at that place.
  *    (Runs now: it checks the fixture against the Phase 3 engine.)
  * 2. With AI off, the engine's results for all 14 same-company pairs are exactly Phase 3's
- *    (tests/fixtures/phase4/phase3-baseline.json) once the topics field is removed, and every added paragraph,
- *    and no other, has a topics list.
+ *    (tests/fixtures/phase4/phase3-baseline.json) once the topics and inNewSection fields are removed. Every added
+ *    paragraph and every paragraph of a New section, and no other, has a topics list and the inNewSection mark.
  * 3. With a fake built-in AI, explaining every added paragraph of Apple's FY2024 Risk Factors gives sentences that
  *    each link to a paragraph that exists in that section, and each paragraph's explanation links to that paragraph.
  */
@@ -67,19 +67,24 @@ describe('Phase 4 acceptance', { timeout: 30 * 60_000 }, () => {
     }
   });
 
-  test('AI off: all 14 pairs give exactly the Phase 3 results once topics are removed', until('topics', 'decode', 'text-lines', 'sections', 'compare'), async () => {
+  test('AI off: all 14 pairs give exactly the Phase 3 results once topics and inNewSection are removed', until('topics', 'decode', 'text-lines', 'sections', 'compare'), async () => {
     assert.equal(baseline.pairs.length, 14);
     for (const b of baseline.pairs) {
       const cmp = await comparisonOf(b.current, b.prior);
       if (cmp.kind === 'compared') {
         for (const s of Object.values(cmp.sections)) {
           for (const p of s.paragraphs) {
-            if (p.kind === 'added') assert.ok(Array.isArray(p.topics), `${b.current} ${s.item}: an added paragraph has no topics list`);
-            else assert.equal('topics' in p, false, `${b.current} ${s.item}: a ${p.kind} paragraph has topics`);
+            if (p.kind === 'added' || p.kind === 'new') {
+              assert.ok(Array.isArray(p.topics), `${b.current} ${s.item}: a ${p.kind} paragraph has no topics list`);
+              assert.equal(p.inNewSection, p.kind === 'new', `${b.current} ${s.item}: inNewSection on a ${p.kind} paragraph`);
+            } else {
+              assert.equal('topics' in p, false, `${b.current} ${s.item}: a ${p.kind} paragraph has topics`);
+              assert.equal('inNewSection' in p, false, `${b.current} ${s.item}: a ${p.kind} paragraph has inNewSection`);
+            }
           }
         }
       }
-      const stripped = JSON.stringify(cmp, (k, v) => (k === 'topics' ? undefined : v));
+      const stripped = JSON.stringify(cmp, (k, v) => (k === 'topics' || k === 'inNewSection' ? undefined : v));
       assert.equal(createHash('sha256').update(stripped).digest('hex'), b.sha256, `${b.current} vs ${b.prior}: results differ from Phase 3`);
     }
   });

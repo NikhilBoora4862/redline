@@ -1,7 +1,7 @@
 import { MemoryCache } from '../../extension/src/background/cache.ts';
 import { RateLimiter } from '../../extension/src/background/rate-limiter.ts';
 import { SecClient } from '../../extension/src/background/sec-client.ts';
-import { SEC_MIN_INTERVAL_MS, SEC_USER_AGENT } from '../../extension/src/shared/config.ts';
+import { SEC_REQUEST_SPACING_MS, SEC_USER_AGENT } from '../../extension/src/shared/config.ts';
 
 /**
  * A SecClient for Node (live tests and scripts). Same rate limiter and retry rules
@@ -17,7 +17,7 @@ export function createNodeSecClient(): { client: SecClient; requestTimes: number
   const client = new SecClient({
     fetch: timedFetch,
     cache: new MemoryCache(),
-    limiter: new RateLimiter(SEC_MIN_INTERVAL_MS),
+    limiter: new RateLimiter(SEC_REQUEST_SPACING_MS),
     headers: { 'User-Agent': SEC_USER_AGENT },
   });
   return { client, requestTimes };
