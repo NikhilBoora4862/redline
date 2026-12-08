@@ -388,3 +388,34 @@ One entry per work session: date, what was built, what broke, what's next.
 
 **Next**
 - Nikhil runs the manual Chrome check. Phase 3 closes after that.
+
+## 2026-12-08: manual Chrome check passed, Phase 3 closed, network host test
+
+**Manual Chrome check (Nikhil): passed, all 21 steps.** It covered:
+- the User-Agent header rule matching SEC requests;
+- an AAPL comparison;
+- a second AAPL run showing "(saved comparison)";
+- TSLA, with the amendments note and Legal Proceedings shown as pointer-only;
+- XOM, with the message about the company that replaced it in SEC filings;
+- BRK-B;
+- switching from the popup to the panel for MSFT and NVDA, which confirms that `sidePanel.setOptions` accepts the `?ticker=` path;
+- no console errors.
+
+With `npm test`, `test:phase2` and `test:phase3` passing, **Phase 3 is done.** README status updated.
+
+**Built**
+- `tests/unit/network-hosts.test.ts` (6 tests) for the CLAUDE.md network rule. The earlier tests checked the SEC client's host guard and the URLs written in the source. Nothing failed if code sent a request outside the SEC client, if the allowed host list grew, or if a real run requested another host. The new tests check that:
+  - `ALLOWED_HOSTS` is exactly www.sec.gov and data.sec.gov;
+  - no file in `extension/src` or `extension/dist` other than the SEC client calls fetch, XMLHttpRequest, WebSocket, EventSource, sendBeacon or importScripts (vendored code was already checked in build.test.ts);
+  - end to end, the real service worker module, with a recording fetch and fake IndexedDB, runs a comparison, a lookup and an unknown ticker, plus SEC data with hostile file names ("https://evil.example/a.htm", "//evil.example/...", an older page named "//evil.example/page.json"). Every request is https on one of the two hosts.
+- The tests were checked against three deliberate breaks, each reverted. The test failed every time:
+  - adding example.com to the allowed hosts and pointing filing downloads there;
+  - a direct fetch() in compare-service;
+  - removing the SEC client's guard.
+- PLAN.md: new "Phase 6 polish list" with its first item, shorter score text. Not built.
+
+**Results**
+- `npm test`: 490/490. `test:phase2`: 3/3. `test:phase3`: 9/9. Typecheck clean. Build OK.
+
+**Next**
+- Phase 4 plan (topic tags, optional Chrome built-in AI explanations), waiting for Nikhil's approval before any code.

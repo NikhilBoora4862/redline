@@ -214,6 +214,12 @@ redline/
 | 5 | Python pipeline, nightly job, Redline Index site | The nightly job writes `percentiles.json`; the site and the extension both read it |
 | 6 | Store listing, privacy policy, demo video | Submitted to the Chrome Web Store by February 1 |
 
+### Phase 6 polish list
+
+Small changes noted during earlier phases, to be done in Phase 6. Not built yet.
+
+- *(Added 2026-12-08.)* **Shorter score text.** In the side panel only "Change score: N out of 100" is bold; today the whole score paragraph is bold. The explanation after it appears once and is shorter; today it explains what the score measures twice ("This measures how much the wording changed since last year..." and "The score measures how much the wording changed, not how important the change is..."). The "under 1" rule and the point that the score measures wording, not importance, stay. The "Change score display" definition above and its tests change first.
+
 ### Ground rules for Claude Code
 
 - Plan before coding each phase, and write engine tests before engine code.
