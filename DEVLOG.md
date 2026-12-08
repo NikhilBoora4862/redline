@@ -534,7 +534,7 @@ With `npm test`, `test:phase2` and `test:phase3` passing, **Phase 3 is done.** R
 
 **Open questions**
 - **Decide before Phase 5 freezes definitions: Item 1C and cybersecurity trends.** Item 1C (Cybersecurity) is required by SEC rule for fiscal years ending on or after December 15, 2023. Every filer's first Item 1C is a New section, and its paragraphs are now tagged, so cybersecurity tags will spike in FY2023 for regulatory reasons, not because companies changed. The study must handle this: either exclude Item 1C from cybersecurity trends, or report them with and without it. The choice must be written into `research/HYPOTHESES.md` before the pre-registration.
-- Explanations from the built-in AI still cover added paragraphs only (decision 1 of the Phase 4 decisions), not New-section paragraphs. Confirm with Nikhil.
+- ~~Explanations from the built-in AI still cover added paragraphs only, not New-section paragraphs. Confirm with Nikhil.~~ **Decided (Nikhil, 2026-12-08):** explanations cover added paragraphs only, not New-section paragraphs. New-section paragraphs get topic tags but no Explain button.
 
 **Next**
 - Nikhil reads the borderline labels and says whether to edit any.

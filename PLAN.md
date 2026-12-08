@@ -216,7 +216,7 @@ redline/
 
 ### Phase 4 decisions (approved 2026-12-08)
 
-- **Explanations** use Chrome's Prompt API, run only when the user clicks "Explain the N added paragraphs" in a section, and explain **added paragraphs only**, one paragraph per conversation, so every sentence comes from one known paragraph and links to it ("source paragraph").
+- **Explanations** use Chrome's Prompt API, run only when the user clicks "Explain the N added paragraphs" in a section, and explain **added paragraphs only** (not the paragraphs of a New section, which get topic tags but no explanations; Nikhil, 2026-12-08), one paragraph per conversation, so every sentence comes from one known paragraph and links to it ("source paragraph").
 - **Answer checks.** An answer is shown only if it is 1 or 2 sentences, at most 40 words, in English, has no phrase from the advice list (buy or sell the stock, good investment, you should, recommend, price target, bullish, bearish, undervalued, overvalued, outperform, underperform and others), and has no number that isn't in the paragraph. A rejected answer is never shown or saved. Paragraphs longer than a fixed limit are not sent.
 - **Label** under every explanation: "Written by Chrome's built-in AI on this computer. It can be wrong. Read the paragraph."
 - **Switch:** "Explanations from Chrome's built-in AI: On/Off" in the panel footer, saved in IndexedDB (no new permission), on by default (nothing runs without a click).
