@@ -2,12 +2,25 @@
  * Side panel: compare a company's latest 10-K with last year's, section by section.
  * Filing text is untrusted and is only ever set as plain text (textContent, text nodes), never as HTML.
  */
+import { IndexedDbCache } from '../background/cache.ts';
+import type { SectionItem } from '../engine/classify.ts';
 import type { DisplayParagraph, SectionComparison } from '../engine/compare.ts';
 import { displayName, messages } from '../shared/messages.ts';
 import type { CompareRequest, CompareResponse, Filing, PanelShowRequest } from '../shared/types.ts';
 import { filingDocumentUrl } from '../shared/urls.ts';
 import {
+  aiDownloadingText,
+  aiDownloadText,
+  aiNoticeText,
+  aiSwitchText,
+  AI_DOWNLOAD_BUTTON,
+  AI_LABEL,
+  EXPLAINING_TEXT,
+  explainButtonText,
+  explainFailedText,
+  explainTooLongText,
   NOT_ADVICE,
+  SOURCE_LINK_TEXT,
   countsText,
   flaggedText,
   foldedUnderUnchanged,
@@ -19,6 +32,19 @@ import {
   TOPICS_LABEL,
   topicTagText,
 } from './panel-text.ts';
+import {
+  aiState,
+  aiView,
+  explainParagraphs,
+  getAiEnabled,
+  paragraphId,
+  setAiEnabled,
+  startDownload,
+  type AiModel,
+  type AiState,
+  type AiView,
+  type Explanation,
+} from './ai.ts';
 
 const form = document.getElementById('compare-form') as HTMLFormElement;
 const input = document.getElementById('ticker') as HTMLInputElement;
@@ -61,8 +87,10 @@ function paragraphBody(p: DisplayParagraph): HTMLElement {
   return body;
 }
 
-function paragraph(p: DisplayParagraph): HTMLElement {
+function paragraph(p: DisplayParagraph, id: string): HTMLElement {
   const box = el('div', undefined, `para ${p.kind}`);
+  box.id = id; // the target of an explanation's "source paragraph" link
+  box.tabIndex = -1;
   const labels = paragraphLabels(p);
   if (labels.length) {
     const row = el('div', undefined, 'labels');
@@ -77,6 +105,9 @@ function paragraph(p: DisplayParagraph): HTMLElement {
     box.append(tags);
   }
   box.append(paragraphBody(p));
+  // An explanation already shown stays with its paragraph when the list is redrawn.
+  const shown = shownExplanations.get(id);
+  if (shown) box.append(shown);
   return box;
 }
 
@@ -85,18 +116,30 @@ function sectionCard(s: SectionComparison, company: string, currentReportDate: s
   card.append(el('h2', sectionTitle(s.item)));
   if (s.state !== 'compared') {
     card.append(el('p', sectionStateText(s.state, { company, item: s.item, currentReportDate, pointerText: s.pointerText })));
-    for (const p of s.paragraphs) card.append(paragraph(p));
+    s.paragraphs.forEach((p, i) => card.append(paragraph(p, paragraphId(s.item, i))));
     return card;
   }
   card.append(el('p', scoreText(s.score!, s.similarity!), 'score'));
   card.append(el('p', countsText(s.counts!), 'counts'));
+
+  // Explanations cover added paragraphs only (not the paragraphs of a New section).
+  const added = s.paragraphs.flatMap((p, i) => (p.kind === 'added' && p.newText ? [{ id: paragraphId(s.item, i), text: p.newText }] : []));
+  if (added.length > 0) {
+    const slot = el('div', undefined, 'ai-slot');
+    card.append(slot);
+    const entry = { slot, item: s.item, added };
+    slots.push(entry);
+    drawSlot(entry);
+  }
 
   const list = el('div');
   const folded = s.paragraphs.filter(foldedUnderUnchanged).length;
   let showAll = false;
   const draw = () => {
     // Folded paragraphs are only drawn when asked for, which keeps long sections fast.
-    list.replaceChildren(...s.paragraphs.filter((p) => showAll || !foldedUnderUnchanged(p)).map(paragraph));
+    list.replaceChildren(
+      ...s.paragraphs.flatMap((p, i) => (showAll || !foldedUnderUnchanged(p) ? [paragraph(p, paragraphId(s.item, i))] : [])),
+    );
   };
   draw();
   card.append(list);
@@ -121,6 +164,8 @@ function reportLinks(cik: number, current: Filing, prior: Filing): HTMLElement {
 
 function render(r: CompareResponse): void {
   result.replaceChildren();
+  slots = [];
+  shownExplanations.clear();
   if (!r.ok) {
     result.append(el('p', r.message, 'message'));
     return;
@@ -141,7 +186,175 @@ function render(r: CompareResponse): void {
     }
   }
   if (r.stale) result.append(el('p', messages.staleNote(), 'note'));
+  // Status re-check 1 of 3: every time a comparison is shown, ask Chrome again.
+  if (r.ok && r.kind === 'comparison') void refreshAi();
 }
+
+// ---- Chrome's built-in AI: optional plain-English explanations of added paragraphs (PLAN.md Phase 4) ----
+// Nothing runs without a click. The status is asked of Chrome again (never remembered) each time a comparison is
+// shown, when the panel becomes visible again, and when an Explain click finds the model gone; the panel also asks
+// once when it opens and whenever the switch is turned on.
+
+const aiStatus = document.getElementById('ai-status') as HTMLElement;
+const aiSwitch = document.getElementById('ai-switch') as HTMLButtonElement;
+const languageModel = (globalThis as { LanguageModel?: AiModel }).LanguageModel;
+const store = new IndexedDbCache();
+
+interface ExplainSlot {
+  slot: HTMLElement;
+  item: SectionItem;
+  added: { id: string; text: string }[];
+}
+/** Sections on screen with added paragraphs: where the Explain buttons go. */
+let slots: ExplainSlot[] = [];
+/** Explanations on screen, by paragraph id. */
+const shownExplanations = new Map<string, HTMLElement>();
+let aiEnabled = true;
+let currentView: AiView = 'switch-only';
+let ownDownload = false;
+let refreshSeq = 0;
+
+function progressRow(fraction: number | null): { row: HTMLElement; set(f: number): void } {
+  const row = el('div', undefined, 'ai-progress');
+  const bar = el('progress');
+  bar.max = 1;
+  if (fraction !== null) bar.value = fraction;
+  const text = el('p', aiDownloadingText(fraction), 'small');
+  row.append(text, bar);
+  return {
+    row,
+    set(f: number) {
+      bar.value = f;
+      text.textContent = aiDownloadingText(f);
+    },
+  };
+}
+
+function downloadOffer(): HTMLElement {
+  const box = el('div', undefined, 'ai-offer');
+  const button = el('button', AI_DOWNLOAD_BUTTON);
+  button.type = 'button';
+  button.addEventListener('click', () => void download());
+  box.append(el('p', aiDownloadText()), button);
+  return box;
+}
+
+/** Started only by a click on the download button; Chrome downloads the model, not Redline. */
+async function download(): Promise<void> {
+  if (!languageModel || ownDownload) return;
+  ownDownload = true;
+  const progress = progressRow(0);
+  aiStatus.replaceChildren(progress.row);
+  try {
+    await startDownload(languageModel, (f) => progress.set(f));
+  } catch {
+    // What Chrome reports next decides what the panel shows.
+  } finally {
+    ownDownload = false;
+  }
+  await refreshAi();
+}
+
+function drawSlot(s: ExplainSlot): void {
+  if (currentView !== 'explain-buttons') {
+    s.slot.replaceChildren();
+    return;
+  }
+  if (s.slot.firstChild) return;
+  const button = el('button', explainButtonText(s.added.length), 'explain');
+  button.type = 'button';
+  button.addEventListener('click', () => void explain(s, button));
+  s.slot.append(button);
+}
+
+function sourceLink(id: string): HTMLAnchorElement {
+  const a = el('a', SOURCE_LINK_TEXT);
+  a.href = `#${id}`;
+  a.addEventListener('click', (ev) => {
+    ev.preventDefault();
+    const target = document.getElementById(id);
+    if (!target) return;
+    target.scrollIntoView({ block: 'center', behavior: 'smooth' });
+    target.focus({ preventScroll: true });
+    target.classList.add('flash');
+    setTimeout(() => target.classList.remove('flash'), 1500);
+  });
+  return a;
+}
+
+function showExplanation(e: Explanation): void {
+  const box = el('div', undefined, 'explanation');
+  if (e.ok) {
+    const text = el('p');
+    e.sentences.forEach((s, i) => {
+      if (i > 0) text.append(document.createTextNode(' '));
+      text.append(document.createTextNode(`${s.text} (`), sourceLink(s.paragraphId), document.createTextNode(')'));
+    });
+    box.append(text, el('p', AI_LABEL, 'ai-label'));
+  } else {
+    box.append(el('p', e.reason === 'too-long' ? explainTooLongText() : explainFailedText(e.reason), 'ai-failed'));
+  }
+  shownExplanations.get(e.paragraphId)?.remove();
+  shownExplanations.set(e.paragraphId, box);
+  document.getElementById(e.paragraphId)?.append(box);
+}
+
+async function explain(s: ExplainSlot, button: HTMLButtonElement): Promise<void> {
+  if (!languageModel) return;
+  const label = button.textContent;
+  button.disabled = true;
+  button.textContent = EXPLAINING_TEXT;
+  try {
+    const r = await explainParagraphs(languageModel, s.added, { cache: store });
+    if (r === null) {
+      // Status re-check 3 of 3: the model is gone (or not ready), so ask Chrome again.
+      await refreshAi();
+      return;
+    }
+    for (const e of r) showExplanation(e);
+  } catch {
+    for (const p of s.added) showExplanation({ paragraphId: p.id, ok: false, reason: 'failed' });
+  } finally {
+    button.disabled = false;
+    button.textContent = label;
+  }
+}
+
+function drawAi(state: AiState): void {
+  currentView = aiView(state);
+  aiSwitch.textContent = aiSwitchText(aiEnabled);
+  aiSwitch.setAttribute('aria-pressed', String(aiEnabled));
+  if (!ownDownload) {
+    aiStatus.replaceChildren();
+    if (currentView === 'notice') aiStatus.append(el('p', aiNoticeText(state === 'no-api' ? 'no-api' : 'unavailable'), 'note'));
+    else if (currentView === 'download-button') aiStatus.append(downloadOffer());
+    else if (currentView === 'downloading') aiStatus.append(progressRow(null).row);
+  }
+  if (currentView === 'switch-only') {
+    for (const e of shownExplanations.values()) e.remove();
+    shownExplanations.clear();
+  }
+  for (const s of slots) drawSlot(s);
+}
+
+/** Asks Chrome for the status now and redraws the AI parts of the panel. */
+async function refreshAi(): Promise<void> {
+  const seq = ++refreshSeq;
+  aiEnabled = await getAiEnabled(store).catch(() => true);
+  const state = await aiState(languageModel, aiEnabled);
+  if (seq === refreshSeq) drawAi(state);
+}
+
+aiSwitch.addEventListener('click', async () => {
+  aiEnabled = !aiEnabled;
+  await setAiEnabled(store, aiEnabled).catch(() => {});
+  await refreshAi();
+});
+
+// Status re-check 2 of 3: the panel becomes visible again.
+document.addEventListener('visibilitychange', () => {
+  if (document.visibilityState === 'visible') void refreshAi();
+});
 
 let busyWith: string | null = null;
 
@@ -180,6 +393,8 @@ chrome.runtime.onMessage.addListener((msg: unknown, sender) => {
   if (sender.id === chrome.runtime.id && m?.type === 'panel-show' && typeof m.ticker === 'string') void show(m.ticker);
   return false;
 });
+
+void refreshAi();
 
 const initial = new URLSearchParams(location.search).get('ticker');
 if (initial) void show(initial);

@@ -150,3 +150,52 @@ export function topicTagText(tag: TopicTag): string {
 
 /** Read out before the tags of a paragraph. */
 export const TOPICS_LABEL = 'Topics:';
+
+// ---- Phase 4: Chrome's built-in AI (PLAN.md "Phase 4 decisions" and "Phase 4 Stage 2 decisions") ----
+
+/**
+ * The one notice when the built-in AI can't be used (Nikhil's wording, 2026-12-08). The same text whether Chrome
+ * reports it unavailable or the browser has none; it names no Chrome version or operating system, because the cause
+ * can be disk space, hardware or policy.
+ */
+export function aiNoticeText(_state: 'no-api' | 'unavailable'): string {
+  return 'The built-in AI isn’t available on this computer. It needs a recent Chrome and enough free space and memory. Redline works fully without it.';
+}
+
+/** Offered when Chrome reports the model as downloadable. Redline never starts the download on its own. */
+export function aiDownloadText(): string {
+  return 'Plain-English explanations use the AI model built into Chrome. Chrome downloads it from Google one time (several GB), only if you click the button.';
+}
+
+export const AI_DOWNLOAD_BUTTON = 'Download Chrome’s built-in AI';
+
+/** Download progress in whole percent; null when Chrome reports a download Redline didn't start (no progress known). */
+export function aiDownloadingText(fraction: number | null): string {
+  if (fraction === null) return 'Chrome is downloading its built-in AI model…';
+  const pct = Math.round(Math.min(Math.max(Number.isFinite(fraction) ? fraction : 0, 0), 1) * 100);
+  return `Chrome is downloading its built-in AI model: ${pct}%`;
+}
+
+export function explainButtonText(addedCount: number): string {
+  return addedCount === 1 ? 'Explain the added paragraph' : `Explain the ${addedCount} added paragraphs`;
+}
+
+/** Under every explanation (Nikhil, 2026-12-08). */
+export const AI_LABEL = 'AI-written. It can be wrong. Not investment advice.';
+
+/** Each sentence links to the paragraph it explains. */
+export const SOURCE_LINK_TEXT = 'source paragraph';
+
+export const EXPLAINING_TEXT = 'Explaining…';
+
+export function explainFailedText(_reason: 'failed' | 'rejected'): string {
+  return 'Redline couldn’t explain this paragraph. The paragraph itself is shown above.';
+}
+
+export function explainTooLongText(): string {
+  return 'This paragraph is too long for Chrome’s built-in AI to explain. The paragraph itself is shown above.';
+}
+
+export function aiSwitchText(enabled: boolean): string {
+  return `Explanations from Chrome’s built-in AI: ${enabled ? 'On' : 'Off'}`;
+}

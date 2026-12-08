@@ -30,6 +30,17 @@ const t = () => mod as Phase4PanelText;
 /** Curly and straight apostrophes are both fine. */
 const plain = (s: string) => s.replace(/’/g, "'");
 
+/**
+ * The label under every explanation (Nikhil, 2026-12-08) must say "Not investment advice", which the plain-English
+ * advice-word rule forbids. It alone is exempt, by its exact text (Nikhil, 2026-12-08); every other message,
+ * including any variation of the label, stays under the rule.
+ */
+const AI_LABEL_TEXT = 'AI-written. It can be wrong. Not investment advice.';
+function assertPlainUnlessLabel(s: string): void {
+  if (s === AI_LABEL_TEXT) return;
+  assertPlainMessage(s, s.slice(0, 30));
+}
+
 describe('side panel text: topic tags', () => {
   test('a tag names the topic and the word that matched', tagOpts, () => {
     assert.equal(t().topicTagText({ id: 'ai', label: 'AI', matched: 'generative AI' }), 'AI · matched "generative AI"');
@@ -77,8 +88,8 @@ describe('side panel text: built-in AI', () => {
     assert.equal(t().explainButtonText(3), 'Explain the 3 added paragraphs');
   });
 
-  test('the label under every explanation', opts, () => {
-    assert.equal(plain(t().AI_LABEL), "Written by Chrome's built-in AI on this computer. It can be wrong. Read the paragraph.");
+  test('the label under every explanation: exactly this text (changed by Nikhil, 2026-12-08)', opts, () => {
+    assert.equal(t().AI_LABEL, 'AI-written. It can be wrong. Not investment advice.');
   });
 
   test('each sentence links to its paragraph with a short link text', opts, () => {
@@ -102,6 +113,25 @@ describe('side panel text: built-in AI', () => {
       t().aiNoticeText('unavailable'), t().aiNoticeText('no-api'), t().aiDownloadText(), t().aiDownloadingText(0.5),
       t().explainButtonText(2), t().AI_LABEL, t().explainFailedText('failed'), t().explainTooLongText(), t().aiSwitchText(true),
     ];
-    for (const s of all) assertPlainMessage(s, s.slice(0, 30));
+    for (const s of all) assertPlainUnlessLabel(s);
+  });
+
+  test('the advice-word exemption is narrow: only the exact label text', opts, async () => {
+    // Any other message containing "investment" still fails, including near copies of the label.
+    for (const s of [
+      'This message mentions an investment in passing.',
+      'Not investment advice. AI-written. It can be wrong.',
+      `${AI_LABEL_TEXT} `,
+      `${AI_LABEL_TEXT} Read the paragraph.`,
+      AI_LABEL_TEXT.replace('AI-written', 'Written by AI'),
+    ]) {
+      assert.throws(() => assertPlainUnlessLabel(s), /sounds like advice/, s);
+    }
+    // A model answer containing advice words is still rejected by the answer checks.
+    const ai = await loadSource<{ checkExplanation(output: string, paragraph: string): { ok: boolean; why?: string } }>('sidepanel/ai');
+    const paragraph = 'New tariffs on imported steel could raise the cost of the parts we buy.';
+    for (const sentence of ['This is not investment advice.', 'You should sell the stock.', 'The stock looks undervalued.']) {
+      assert.deepEqual(ai.checkExplanation(JSON.stringify({ sentences: [sentence] }), paragraph), { ok: false, why: 'advice' }, sentence);
+    }
   });
 });

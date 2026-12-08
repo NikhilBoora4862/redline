@@ -691,3 +691,79 @@ With `npm test`, `test:phase2` and `test:phase3` passing, **Phase 3 is done.** R
 - when the panel asks Chrome for the status again (each comparison shown, panel visible again, Explain finding the model gone). The re-asking itself is wiring in `sidepanel.ts`, covered by the manual Chrome check, not by a unit test.
 
 **Next:** Nikhil reviews the tests. Then write `sidepanel/ai.ts`.
+
+## 2026-12-08: Phase 4 Stage 2 code started; stopped at a failing test
+
+**Decisions (Nikhil).** Pushed 946f6a6. Approved:
+- if Chrome can't report the ranges, set neither `topK` nor `temperature`;
+- the five panel views;
+- ask Chrome for the status again in the three cases.
+
+The AI label is now "AI-written. It can be wrong. Not investment advice." The exact-text test is updated, and PLAN.md and PRIVACY.md now use it.
+
+**Phase 6 item (added to PLAN.md's Phase 6 list):** re-read Google's Generative AI Prohibited Use Policy before submitting to the Chrome Web Store, because a new version takes effect January 5, 2027.
+
+**Built (not committed):**
+- `sidepanel/ai.ts`:
+  - the switch;
+  - status and view;
+  - clamped sampling;
+  - the download with progress;
+  - answer checks;
+  - one conversation per paragraph (a clone of a session holding only the instructions, or a new session when Chrome can't clone);
+  - saved explanations.
+- The AI wording in `panel-text.ts`.
+- **Fixed:** my code bug, not a test change. The instructions said "one or two short sentences", but the test expects the phrase "one or two sentences".
+- `npm test`: 638 tests, 637 pass, **1 fail**. `test:phase4`: 4 of 4 pass, including the fake-AI acceptance test.
+
+**What failed:** "all of it is plain English with no advice" (`tests/unit/panel-text-phase4.test.ts`).
+- It runs `AI_LABEL` through `assertPlainMessage`, whose advice-word rule bans "invest(ment)".
+- Nikhil's new label contains "Not investment advice", so this test can't pass with the required text.
+- Not changed: it is waiting for Nikhil's decision.
+- The side panel wiring isn't written yet. That comes after the decision.
+
+**Not done yet:** the "in English" check on answers. English is requested (`expectedInputs`/`expectedOutputs` 'en', and English instructions), but answers are not checked for language; no test covers it.
+
+## 2026-12-08: Phase 4 Stage 2, the built-in AI wired into the side panel
+
+**Decisions (Nikhil):**
+1. `AI_LABEL` is exempt from the plain-English advice-word rule by its exact text only. The other eight AI messages stay under the rule. A new test checks the exemption is narrow:
+   - other messages with "investment" still fail, including near copies of the label;
+   - model answers with advice words ("not investment advice", "you should sell the stock", "undervalued") are still rejected.
+2. **No "in English" check on answers.** PLAN.md now says English is requested from Chrome but not verified: `expectedInputs` and `expectedOutputs` "en", and English instructions. PRIVACY.md and the README make no such claim. The Phase 6 list notes that the store listing must not claim it either.
+
+**Built:**
+- **Side panel:**
+  - the switch in the footer;
+  - one status area at the top: the notice, the download offer and button, or the progress bar (no percent when Chrome reports a download Redline didn't start);
+  - an Explain button in each compared section that has added paragraphs. Its explanations appear under each paragraph, each sentence followed by a "source paragraph" link that scrolls to and highlights the paragraph, then the label.
+  - "Redline couldn't explain this paragraph…" for failed or rejected answers; the too-long text for paragraphs over the limit.
+  - Explanations stay with their paragraph when "Show unchanged" redraws the list.
+  - Every paragraph element has the id `p-<item>-<index>`.
+- **When the panel asks Chrome for the status again:**
+  1. each comparison shown;
+  2. the panel visible again;
+  3. an Explain click that finds the model gone.
+
+  It also asks when the panel opens, to draw the switch, and when the switch changes.
+- **Switching off** removes explanations on screen and asks Chrome nothing.
+- **Settings and saved explanations** use the same IndexedDB as filings (`IndexedDbCache`), opened from the panel page. No new permission; the manifest is unchanged.
+- **Panel text added:** `aiDownloadingText(null)`, `AI_DOWNLOAD_BUTTON`, `EXPLAINING_TEXT`.
+
+**Results:**
+- `npm test`: 639 tests, 639 pass, 0 fail, 0 TODO.
+- `test:phase2` 3/3, `test:phase3` 9/9, `test:phase4` 4/4.
+- Typecheck clean. Build OK (`dist/sidepanel/ai.js`).
+- `test:live` not rerun: no SEC code changed.
+
+**Not yet verified:** the whole AI flow in Chrome. Nikhil's manual check needs to cover:
+- the switch;
+- the download and progress;
+- explanations, source links and the label;
+- the fallback for a rejected answer;
+- that answers read as English;
+- that the Network tab shows only SEC hosts.
+
+Also to record from Chrome: the sampling ranges `params()` reports, and the values used.
+
+**Next:** Nikhil's manual Chrome check of Stage 2.

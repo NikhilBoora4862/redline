@@ -18,12 +18,15 @@
       </form>
     </header>
 
+    <section id="ai-status" aria-live="polite"></section>
+
     <main id="result" aria-live="polite">
       <p class="intro">Type a stock ticker to see what changed in the company’s yearly report (10-K) since last year: Risk Factors, Cybersecurity, Legal Proceedings, and Management’s Discussion and Analysis.</p>
     </main>
 
     <footer>
       <p id="timing" class="small"></p>
+      <p class="small"><button id="ai-switch" type="button" class="switch" aria-pressed="true"></button></p>
       <p id="not-advice" class="small"></p>
       <p class="small">Version <span id="version"></span></p>
     </footer>

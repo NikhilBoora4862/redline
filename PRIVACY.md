@@ -16,7 +16,7 @@ A coming version can explain an added paragraph in plain English, only when you 
 - The paragraph text is processed on your computer and sent nowhere. Chrome's documentation says: "No data is sent to Google or any third party when using the model."
 - Chrome, not Redline, downloads the model from Google, once, and only after you click a download button. Redline's own requests still go only to the SEC and the Redline Index.
 - Explanations are saved only in your browser (IndexedDB), like filings. You can switch explanations off in the side panel.
-- Every explanation is labelled "Written by Chrome's built-in AI on this computer. It can be wrong. Read the paragraph." It is a description of the filing, never investment advice.
+- Every explanation is labelled "AI-written. It can be wrong. Not investment advice." and links to the paragraph it explains. It describes the filing; it is never investment advice.
 - Google's Generative AI Prohibited Use Policy (https://policies.google.com/terms/generative-ai/use-policy) lists uses Google does not allow with its generative AI. Chrome's built-in AI documentation does not mention or require it, but Redline is built to stay within it: it makes no decisions about people, does not present AI text as expert financial or legal advice, and always says which text was written by AI.
 
 Questions: redlineproject68@gmail.com

@@ -146,3 +146,64 @@ ins {
   margin-top: 8px;
   padding: 4px 8px;
 }
+
+/* ---- Chrome's built-in AI (Phase 4) ---- */
+
+#ai-status:empty {
+  display: none;
+}
+
+#ai-status {
+  margin: 8px 0;
+}
+
+.ai-offer p,
+.ai-progress p {
+  margin: 0 0 6px;
+}
+
+.ai-progress progress {
+  width: 100%;
+}
+
+.ai-slot {
+  margin: 8px 0;
+}
+
+.explanation {
+  margin-top: 8px;
+  padding: 6px 8px;
+  border-radius: 4px;
+  background: #f1f3f4;
+  white-space: normal;
+}
+
+.explanation p {
+  margin: 0;
+}
+
+.ai-label {
+  margin-top: 4px !important;
+  font-size: 11px;
+  color: #5f6368;
+}
+
+.ai-failed {
+  font-size: 12px;
+  color: #5f6368;
+}
+
+.para.flash {
+  outline: 2px solid #1a73e8;
+  outline-offset: 2px;
+}
+
+.switch {
+  padding: 0;
+  border: none;
+  background: none;
+  color: #1a73e8;
+  font: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+}
