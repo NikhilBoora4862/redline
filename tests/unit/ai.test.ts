@@ -8,6 +8,10 @@
  *   - Answers are checked before they are shown: 1-2 sentences, at most 40 words, no advice phrases, no number that
  *     isn't in the paragraph. A rejected answer is never shown or saved.
  *   - Off, unavailable or missing AI: the model is never called.
+ *   - Stage 2 decisions (Nikhil, 2026-12-08, PLAN.md "Phase 4 Stage 2 decisions"): every session sets both topK and
+ *     temperature, read from LanguageModel.params() and clamped to the allowed ranges, with a low temperature; the
+ *     status is asked of Chrome every time, so if Chrome deletes the model (low disk space) and reports "downloadable"
+ *     again, the download button comes back.
  */
 import { describe, test } from 'node:test';
 import assert from 'node:assert/strict';
@@ -16,6 +20,10 @@ import { loadSource, untilSource, type ItemId } from '../support/engine.ts';
 
 type Availability = 'unavailable' | 'downloadable' | 'downloading' | 'available';
 type AiState = 'off' | 'no-api' | Availability;
+/** What the panel shows for the built-in AI: only the switch, the one notice, the download button, a progress bar, or Explain buttons. */
+type AiView = 'switch-only' | 'notice' | 'download-button' | 'downloading' | 'explain-buttons';
+/** LanguageModel.params(), which Chrome offers to extensions only. */
+interface ParamsLike { defaultTopK: number; maxTopK: number; defaultTemperature: number; maxTemperature: number }
 interface SessionLike {
   prompt(input: string, options?: { responseConstraint?: unknown; signal?: AbortSignal }): Promise<string>;
   clone?(): Promise<SessionLike>;
@@ -24,6 +32,7 @@ interface SessionLike {
 interface LanguageModelLike {
   availability(options?: unknown): Promise<Availability>;
   create(options?: { monitor?: (m: EventTarget) => void; [k: string]: unknown }): Promise<SessionLike>;
+  params?(): Promise<ParamsLike>;
 }
 type Explanation =
   | { paragraphId: string; ok: true; sentences: { text: string; paragraphId: string }[]; fromCache: boolean }
@@ -38,6 +47,12 @@ interface AiModule {
   AI_MAX_WORDS: number;
   AI_MAX_SENTENCES: number;
   ADVICE_PHRASES: readonly string[];
+  /** The planned sampling values, before clamping. */
+  AI_TEMPERATURE: number;
+  AI_TOP_K: number;
+  /** Both topK and temperature, clamped to Chrome's ranges; neither when the ranges can't be read. */
+  samplingOptions(params: ParamsLike | null): { topK: number; temperature: number } | Record<string, never>;
+  aiView(state: AiState): AiView;
   paragraphId(item: ItemId, index: number): string;
   aiState(lm: LanguageModelLike | undefined, enabled: boolean): Promise<AiState>;
   getAiEnabled(cache: Cache): Promise<boolean>;
@@ -53,8 +68,20 @@ const load = () => loadSource<AiModule>('sidepanel/ai');
 
 const answer = (...sentences: string[]) => JSON.stringify({ sentences });
 
-/** A fake LanguageModel. reply(input) gives the model's raw answer, or throws. Records every call. */
-function fakeModel(availability: Availability, reply: (input: string) => string | Promise<string> = () => answer('The company added a new risk.')) {
+const PARAMS: ParamsLike = { defaultTopK: 3, maxTopK: 8, defaultTemperature: 1, maxTemperature: 2 };
+
+/**
+ * A fake LanguageModel. reply(input) gives the model's raw answer, or throws. Records every call.
+ * availability is the status Chrome reports until the test changes it with setAvailability (as when Chrome deletes the model).
+ * params: the ranges params() reports; null leaves params() out; 'throws' makes it throw.
+ */
+function fakeModel(
+  availability: Availability,
+  reply: (input: string) => string | Promise<string> = () => answer('The company added a new risk.'),
+  params: ParamsLike | null | 'throws' = PARAMS,
+) {
+  let status = availability;
+  const setAvailability = (a: Availability) => { status = a; };
   const log = { availability: 0, create: 0, createOptions: [] as unknown[], availabilityOptions: [] as unknown[], sessions: [] as { prompts: string[]; promptOptions: unknown[]; destroyed: boolean }[] };
   const makeSession = (): SessionLike => {
     const rec = { prompts: [] as string[], promptOptions: [] as unknown[], destroyed: false };
@@ -66,7 +93,7 @@ function fakeModel(availability: Availability, reply: (input: string) => string 
     };
   };
   const lm: LanguageModelLike = {
-    async availability(o) { log.availability += 1; log.availabilityOptions.push(o); return availability; },
+    async availability(o) { log.availability += 1; log.availabilityOptions.push(o); return status; },
     async create(o) {
       log.create += 1;
       log.createOptions.push(o);
@@ -78,8 +105,15 @@ function fakeModel(availability: Availability, reply: (input: string) => string 
       return makeSession();
     },
   };
-  return { lm, log };
+  if (params === 'throws') lm.params = async () => { throw new Error('no params'); };
+  else if (params) lm.params = async () => params;
+  return { lm, log, setAvailability };
 }
+
+const hasBothOrNeither = (o: unknown) => {
+  const r = (o ?? {}) as Record<string, unknown>;
+  return ('topK' in r) === ('temperature' in r);
+};
 
 const P1 = { id: 'p-1A-3', text: 'New tariffs on imported steel could raise the cost of the parts we buy, which was $3.7 billion in 2025.' };
 const P2 = { id: 'p-1A-7', text: 'Hackers frequently attempt to breach our networks and steal customer records.' };
@@ -288,4 +322,86 @@ describe('AI: explaining added paragraphs', () => {
       assert.equal(log.create, 0);
     });
   }
+});
+
+describe('AI: sampling settings (topK and temperature)', () => {
+  test('the planned values are a low temperature (0.2) and a small topK (3)', opts, async () => {
+    const { AI_TEMPERATURE, AI_TOP_K } = await load();
+    assert.equal(AI_TEMPERATURE, 0.2);
+    assert.equal(AI_TOP_K, 3);
+  });
+
+  test('within Chrome\'s ranges: both values are used as planned', opts, async () => {
+    assert.deepEqual((await load()).samplingOptions(PARAMS), { topK: 3, temperature: 0.2 });
+  });
+
+  test('clamped to the ranges Chrome reports', opts, async () => {
+    const { samplingOptions } = await load();
+    assert.deepEqual(samplingOptions({ ...PARAMS, maxTopK: 2, maxTemperature: 0.1 }), { topK: 2, temperature: 0.1 });
+    assert.deepEqual(samplingOptions({ ...PARAMS, maxTopK: 1, maxTemperature: 0 }), { topK: 1, temperature: 0 });
+  });
+
+  test('ranges unknown: neither value is set (extensions must set both or neither)', opts, async () => {
+    assert.deepEqual((await load()).samplingOptions(null), {});
+  });
+
+  test('every explanation session sets both values, read from params() and clamped', opts, async () => {
+    const { explainParagraphs } = await load();
+    const { lm, log } = fakeModel('available', undefined, { ...PARAMS, maxTopK: 2 });
+    await explainParagraphs(lm, [P1, P2], { cache: new MemoryCache() });
+    assert.ok(log.createOptions.length > 0);
+    for (const o of log.createOptions) {
+      const r = o as { topK?: unknown; temperature?: unknown };
+      assert.equal(r.topK, 2);
+      assert.equal(r.temperature, 0.2);
+    }
+  });
+
+  for (const p of [null, 'throws'] as const) {
+    test(`params() ${p === null ? 'missing' : 'failing'}: explanations still work, with neither value set`, opts, async () => {
+      const { explainParagraphs } = await load();
+      const { lm, log } = fakeModel('available', undefined, p);
+      const r = (await explainParagraphs(lm, [P1], { cache: new MemoryCache() }))!;
+      assert.equal(r[0]!.ok, true);
+      for (const o of log.createOptions) {
+        assert.equal('topK' in (o as object), false);
+        assert.equal('temperature' in (o as object), false);
+      }
+    });
+  }
+
+  test('the download session also sets both or neither', opts, async () => {
+    const { startDownload } = await load();
+    const { lm, log } = fakeModel('downloadable');
+    await startDownload(lm, () => {});
+    for (const o of log.createOptions) assert.ok(hasBothOrNeither(o), JSON.stringify(o));
+  });
+});
+
+describe('AI: what the panel offers in each state', () => {
+  test('off: only the switch; unavailable or no built-in AI: the notice; downloadable: the download button; downloading: progress; available: Explain buttons', opts, async () => {
+    const { aiView } = await load();
+    assert.equal(aiView('off'), 'switch-only');
+    assert.equal(aiView('no-api'), 'notice');
+    assert.equal(aiView('unavailable'), 'notice');
+    assert.equal(aiView('downloadable'), 'download-button');
+    assert.equal(aiView('downloading'), 'downloading');
+    assert.equal(aiView('available'), 'explain-buttons');
+  });
+
+  test('model deleted by Chrome (low disk space): the status goes back to "downloadable" and the download button comes back', opts, async () => {
+    const { aiState, aiView, startDownload, explainParagraphs } = await load();
+    const { lm, log, setAvailability } = fakeModel('downloadable');
+    assert.equal(aiView(await aiState(lm, true)), 'download-button');
+    await startDownload(lm, () => {});
+    setAvailability('available'); // the download finished
+    assert.equal(aiView(await aiState(lm, true)), 'explain-buttons');
+    setAvailability('downloadable'); // Chrome deleted the model because free space was low
+    const sessionsBefore = log.create;
+    assert.equal(aiView(await aiState(lm, true)), 'download-button', 'Chrome is asked again; an earlier "available" is not remembered');
+    assert.equal(await explainParagraphs(lm, [P1], { cache: new MemoryCache() }), null, 'no Explain while the model is gone');
+    assert.equal(log.create, sessionsBefore, 'no session is opened for an explanation while the model is gone');
+    await startDownload(lm, () => {});
+    assert.equal(log.create, sessionsBefore + 1, 'the download can be started again');
+  });
 });

@@ -629,3 +629,65 @@ With `npm test`, `test:phase2` and `test:phase3` passing, **Phase 3 is done.** R
   1. look up the Prohibited Uses Policy;
   2. update the Stage 2 tests (unavailable wording, model deleted → download button back, clamped sampling);
   3. write `sidepanel/ai.ts` and the AI panel text.
+
+## 2026-12-08: Phase 4 Stage 2 started; Prohibited Use Policy looked up (no AI code yet)
+
+**Gate passed.** Nikhil's manual Chrome check of Stage 1 passed: TSLA and NVDA show "Topics:" chips only on added paragraphs, and there are no console errors.
+
+**Google's Generative AI Prohibited Use Policy.** Read on 2026-12-08: the current version and the preview of the update.
+- **Current version** (https://policies.google.com/terms/generative-ai/use-policy), "Last Modified: December 17, 2024". Four headings:
+  1. "Do not engage in dangerous or illegal activities, or otherwise violate applicable law or regulations". Includes 1.8: "Makes automated decisions that have a material detrimental impact on individual rights without human supervision in high-risk domains", for example "employment, healthcare, finance, legal, housing, insurance, or social welfare".
+  2. "Do not compromise the security of others' or Google's services". Covers spam, phishing or malware; abuse of infrastructure; and "Circumvention of abuse protections or safety filters".
+  3. "Do not engage in sexually explicit, violent, hateful, or harmful activities".
+  4. "Do not engage in misinformation, misrepresentation, or misleading activities". Includes:
+     - 4.3: "Facilitating misleading claims of expertise or capability in sensitive areas -- for example in health, finance, government services, or the law, in order to deceive";
+     - 4.5: "Misrepresenting the provenance of generated content by claiming it was created solely by a human, in order to deceive".
+  - Exceptions: "educational, documentary, scientific, or artistic considerations, or where harms are outweighed by substantial benefits to the public".
+- **Update, in force from January 5, 2027** (before the planned February launch; https://policies.google.com/terms/generative-ai/use-policy/update):
+  - Item 1 names "such as the EU AI Act".
+  - New 2.4: "Reverse engineering, extracting, or replicating any component of the services, including the underlying data or models (for example, weights)."
+  - 4.5 becomes simply "Misrepresenting the provenance of generated content.", dropping "in order to deceive".
+  - New closing sentence: Google "may block or modify inputs and outputs that violate this policy".
+  - 1.8 and 4.3 are unchanged.
+- **What the policy does not say.** Nothing on investment, financial or legal advice as such, and no general accuracy requirement.
+- **Scope.** "Google products and services that refer to this policy." It names no product.
+  - Chrome's built-in AI pages (built-in, built-in-apis, get-started, prompt-api) do not mention this policy or any terms of service, and ask for no acknowledgement. They only recommend reviewing the People + AI Guidebook (https://pair.withgoogle.com/guidebook/).
+  - So it is **not confirmed that the policy formally applies** to the Prompt API. Redline follows it anyway.
+- **How Redline stays within it.**
+  - 1.8: Redline makes no decisions about people; it describes filings.
+  - 4.3: AI text is never presented as expert financial or legal advice. Advice phrases are rejected, every explanation carries the "can be wrong" label, and the not-advice footer stays.
+  - 4.5, including the stricter 2027 wording: every explanation is labelled as written by Chrome's built-in AI, and links to the source paragraph.
+  - 2.4: Redline does not extract or copy the model.
+  - Recorded in PRIVACY.md, in a new section on the optional explanations, marked as in development.
+- No change to the approved Stage 2 design follows from the policy.
+
+**Next**
+- Update the Stage 2 tests:
+  - the unavailable wording;
+  - the download button comes back when the model is downloadable again;
+  - clamped `topK` and `temperature`.
+- Commit, and stop for Nikhil's review before writing `sidepanel/ai.ts`.
+
+## 2026-12-08: Phase 4 Stage 2 tests updated (no AI code yet)
+
+**Test changes** (`tests/unit/ai.test.ts`, `tests/unit/panel-text-phase4.test.ts`):
+- **Unavailable wording:** both the "unavailable" and the "no built-in AI" notice must equal Nikhil's exact text. A new test checks that the notice contains no digits and names no operating system. This replaces the draft test, which expected the old wording plus a mention of Chrome and the computer.
+- **Sampling:**
+  - the planned values are temperature 0.2 and topK 3;
+  - they are clamped to `maxTemperature` and `maxTopK` from `params()`;
+  - if `params()` is missing or fails, neither value is set and explanations still work;
+  - every explanation session sets both values, clamped;
+  - the download session sets both or neither.
+- **Model deleted by Chrome:** a fake model goes from downloadable, to available after a download, then back to downloadable. The panel view goes from download button, to Explain buttons, back to download button.
+  - Chrome is asked again each time, never remembered.
+  - No explanation session opens while the model is gone.
+  - The download can be started again.
+- **What the panel shows:** a new `aiView(state)` maps each state to one of five views: switch only, notice, download button, progress bar, Explain buttons.
+- **Test helper:** the fake model now takes a status that tests can change (`setAvailability`), and an optional `params()`.
+
+**Proposed in PLAN.md for Nikhil's review** (decided while writing the tests, not by Nikhil):
+- with no usable `params()`, set neither value;
+- the five views;
+- when the panel asks Chrome for the status again (each comparison shown, panel visible again, Explain finding the model gone). The re-asking itself is wiring in `sidepanel.ts`, covered by the manual Chrome check, not by a unit test.
+
+**Next:** Nikhil reviews the tests. Then write `sidepanel/ai.ts`.

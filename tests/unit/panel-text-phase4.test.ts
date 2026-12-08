@@ -38,18 +38,25 @@ describe('side panel text: topic tags', () => {
 });
 
 describe('side panel text: built-in AI', () => {
-  const UNAVAILABLE = "Plain-English explanations need Chrome's built-in AI, which isn't available on this computer. Everything else in Redline works without it.";
+  // Wording set by Nikhil, 2026-12-08 (PLAN.md "Phase 4 Stage 2 decisions"): the same notice whether Chrome reports the
+  // model unavailable or the browser has no built-in AI, never naming a Chrome version or operating system, because
+  // the cause can be disk space, hardware or policy.
+  const UNAVAILABLE = "The built-in AI isn't available on this computer. It needs a recent Chrome and enough free space and memory. Redline works fully without it.";
 
-  test('unavailable: one notice, saying everything else works', opts, () => {
+  test('unavailable: one notice, saying Redline works fully without it', opts, () => {
     assert.equal(plain(t().aiNoticeText('unavailable')), UNAVAILABLE);
   });
 
-  test('no built-in AI in this browser: the same notice, plus what Chrome and computer it needs', opts, () => {
-    const s = plain(t().aiNoticeText('no-api'));
-    assert.ok(s.startsWith(UNAVAILABLE), s);
-    const extra = s.slice(UNAVAILABLE.length);
-    assert.match(extra, /Chrome/);
-    assert.match(extra, /computer/);
+  test('no built-in AI in this browser: exactly the same notice', opts, () => {
+    assert.equal(plain(t().aiNoticeText('no-api')), UNAVAILABLE);
+  });
+
+  test('the notice names no Chrome version and no operating system', opts, () => {
+    for (const state of ['unavailable', 'no-api'] as const) {
+      const s = t().aiNoticeText(state);
+      assert.doesNotMatch(s, /\d/, s);
+      assert.doesNotMatch(s, /Windows|mac ?OS|Linux|Chrome ?OS|Chromebook|Android|iOS/i, s);
+    }
   });
 
   test('download offer says Chrome downloads it from Google, one time, several GB, and never starts on its own', opts, () => {
