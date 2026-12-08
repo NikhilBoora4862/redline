@@ -608,3 +608,24 @@ With `npm test`, `test:phase2` and `test:phase3` passing, **Phase 3 is done.** R
 **Next**
 - Nikhil runs the manual Chrome check of the tags.
 - Stage 2 (AI) after Nikhil's go-ahead on the Prompt API findings. Stage 2 must not start before then.
+
+## 2026-12-08: Stage 1 pushed; Stage 2 decisions recorded (no Stage 2 work yet)
+
+- Pushed 275202e (Phase 4 Stage 1).
+- **Stage 2 decisions (Nikhil).** All are recorded in PLAN.md, "Phase 4 Stage 2 decisions":
+  1. **Sampling.** Set both `topK` and `temperature`, read the allowed ranges from `LanguageModel.params()` and clamp to them, with a low temperature.
+     - Planned: temperature 0.2 (clamped to 0 through `maxTemperature`) and topK 3 (clamped to 1 through `maxTopK`).
+     - The ranges Chrome reports and the values actually used go here in DEVLOG when Stage 2 runs in Chrome.
+  2. **Wording when the built-in AI is unavailable,** whether Chrome reports it unavailable or the browser has none: "The built-in AI isn't available on this computer. It needs a recent Chrome and enough free space and memory. Redline works fully without it."
+     - It never names a Chrome version or operating system, because the cause can be disk space, hardware or policy.
+     - The draft Stage 2 panel-text tests are updated to this text when Stage 2 starts.
+  3. **Google's Generative AI Prohibited Uses Policy.** Look it up at the start of Stage 2 and record the findings here and in PRIVACY.md.
+     - **Required test:** if the model's status goes back to "downloadable" (Chrome deletes the model when free space is low), the download button comes back.
+- **Gate.** Stage 2 does not start, and `extension/dist` is not rebuilt, until Nikhil reports the result of his manual Chrome check of Stage 1. `extension/dist` is still the Stage 1 build from 275202e.
+
+**Next**
+- Nikhil's manual Chrome check of Stage 1 (steps in the previous entry).
+- Then Stage 2, in this order:
+  1. look up the Prohibited Uses Policy;
+  2. update the Stage 2 tests (unavailable wording, model deleted → download button back, clamped sampling);
+  3. write `sidepanel/ai.ts` and the AI panel text.
