@@ -7,7 +7,7 @@ const URL_A = 'https://data.sec.gov/submissions/CIK0000320193.json';
 
 interface Setup {
   client: SecClient;
-  calls: { url: string; headers: Record<string, string> }[];
+  calls: { url: string; headers: Record<string, string>; redirect: RequestRedirect | undefined }[];
   sleeps: number[];
   limiterRuns: () => number;
   clock: { t: number };
@@ -22,7 +22,7 @@ function setup(responses: (() => Response | Promise<Response>)[], headers: Recor
   const limiter: Limiter = { run: (task) => { runs += 1; return task(); } };
   const cache = new MemoryCache();
   const fetchFn = async (input: string | URL | Request, init?: RequestInit): Promise<Response> => {
-    calls.push({ url: String(input), headers: { ...(init?.headers as Record<string, string>) } });
+    calls.push({ url: String(input), headers: { ...(init?.headers as Record<string, string>) }, redirect: init?.redirect });
     const next = responses.shift();
     if (!next) throw new Error('no more fake responses');
     return next();
@@ -49,6 +49,52 @@ describe('SecClient', () => {
       await assert.rejects(s.client.getText(bad, 1000), /not allowed/);
     }
     assert.equal(s.calls.length, 0);
+  });
+
+  describe('redirects are refused (a redirect could lead to a host other than the two SEC hosts)', () => {
+    const REDIRECT_MESSAGE = /^The SEC website sent Redline to a different address/;
+    const opaqueRedirect = () => () => ({ type: 'opaqueredirect', status: 0, ok: false, redirected: false, headers: new Headers() }) as unknown as Response;
+    const redirectedAnyway = () => () => {
+      const res = new Response('{}', { status: 200 });
+      Object.defineProperty(res, 'redirected', { value: true });
+      Object.defineProperty(res, 'url', { value: 'https://example.com/elsewhere' });
+      return res;
+    };
+
+    test("every request asks fetch not to follow redirects (redirect: 'manual')", async () => {
+      const s = setup([ok('{}')]);
+      await s.client.getText(URL_A, 1000);
+      assert.equal(s.calls[0]!.redirect, 'manual');
+    });
+
+    for (const [name, response] of [
+      ['a 301 answer pointing to another host', status(301, { Location: 'https://example.com/x' })],
+      ['a 302 answer pointing to an SEC host', status(302, { Location: 'https://www.sec.gov/other' })],
+      ["Chrome's opaque redirect answer (status 0)", opaqueRedirect()],
+      ['an answer that was redirected anyway', redirectedAnyway()],
+    ] as const) {
+      test(`${name}: plain-English error, no retry, nothing cached`, async () => {
+        const s = setup([response, ok('{}')]);
+        await assert.rejects(s.client.getText(URL_A, 1000), (err: unknown) => {
+          assert.ok(err instanceof SecError);
+          assert.equal(err.kind, 'redirect');
+          assert.match(err.message, REDIRECT_MESSAGE);
+          assert.doesNotMatch(err.message, /https?:|example\.com/);
+          return true;
+        });
+        assert.equal(s.calls.length, 1);
+        assert.equal(await s.cache.get(URL_A), undefined);
+      });
+    }
+
+    test('with an old cached copy, a redirect falls back to it (marked stale), like other errors', async () => {
+      const s = setup([ok('one'), status(301, { Location: 'https://example.com/x' })]);
+      await s.client.getText(URL_A, 60_000);
+      s.clock.t += 61_000;
+      const r = await s.client.getText(URL_A, 60_000);
+      assert.equal(r.body, 'one');
+      assert.equal(r.stale, true);
+    });
   });
 
   test('sends the configured headers and goes through the rate limiter', async () => {

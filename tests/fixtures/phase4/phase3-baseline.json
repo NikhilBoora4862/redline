@@ -1,0 +1,89 @@
+{
+ "about": "SHA-256 of JSON.stringify(compareFilings(current, prior)) from the Phase 3 engine (commit b45ff91), for the 14 same-company pairs of Phase 2 test filings. Phase 4 must give the same result once the topics field is removed from every paragraph.",
+ "pairs": [
+  {
+   "current": "AAPL-2024-09-28",
+   "prior": "AAPL-2023-09-30",
+   "sha256": "206812fe431977474a39f7ca768d25b5e49b7b34d3ed9ec9c6eb82d1ac2e976d",
+   "bytes": 277531
+  },
+  {
+   "current": "MSFT-2023-06-30",
+   "prior": "MSFT-2021-06-30",
+   "sha256": "fd2a14f5f6951c49159bc47a04632e75dfbd4f7b9db3445cbab4ac5d28b6e03c",
+   "bytes": 427096
+  },
+  {
+   "current": "MSFT-2025-06-30",
+   "prior": "MSFT-2023-06-30",
+   "sha256": "fa67cd44b48a0f21211e97706a689833cef0340a6efabaa1f7271a0bedd6502b",
+   "bytes": 453619
+  },
+  {
+   "current": "TSLA-2024-12-31",
+   "prior": "TSLA-2021-12-31",
+   "sha256": "c021ae81c0c3cad432b836e09ad1b7c797d177b17961c8a17275c312f157d441",
+   "bytes": 497008
+  },
+  {
+   "current": "TSLA-2025-12-31",
+   "prior": "TSLA-2024-12-31",
+   "sha256": "0ef61463046745e0bbbb1ca0a06b284b4ad476a501a7e9660e2893871c0b3e0e",
+   "bytes": 471337
+  },
+  {
+   "current": "BRK-B-2025-12-31",
+   "prior": "BRK-B-2021-12-31",
+   "sha256": "6eefd738a522ed6aa16569dcf8fb9079fa86da9f16137f08915b780f6c6ff4b8",
+   "bytes": 674180
+  },
+  {
+   "current": "NVDA-2022-01-30",
+   "prior": "NVDA-2019-01-27",
+   "sha256": "cb80411a603c38789663320f1c24a61b6e87b243eaff0b880d8c9f9e307208f1",
+   "bytes": 379856
+  },
+  {
+   "current": "NVDA-2025-01-26",
+   "prior": "NVDA-2022-01-30",
+   "sha256": "f02d16be62b03796b80547ebe13c7dce638d816b7a54c7a03adc3e5c8d55e3ef",
+   "bytes": 497139
+  },
+  {
+   "current": "GSBC-2025-12-31",
+   "prior": "GSBC-2019-12-31",
+   "sha256": "04deed9b3c5225e3f841b5745b442b628b83fe72fdc893daf92322b4efd8f18f",
+   "bytes": 878630
+  },
+  {
+   "current": "AMPY-2022-12-31",
+   "prior": "AMPY-2019-12-31",
+   "sha256": "70ec4c1a44d17af5919e2f77289b519142d92421251d3409213b9f017c260aa8",
+   "bytes": 500452
+  },
+  {
+   "current": "AMPY-2025-12-31",
+   "prior": "AMPY-2022-12-31",
+   "sha256": "d741d11eede172ca91543ee8bcfd6f49120819a437a58185c1df7846bb3cc3ba",
+   "bytes": 516349
+  },
+  {
+   "current": "LFWD-2025-12-31",
+   "prior": "LFWD-2019-12-31",
+   "sha256": "0909f6ed7ba8dddb439e90918c802f9c8e1488a84c3e57fefae2c45752f95646",
+   "bytes": 866239
+  },
+  {
+   "current": "WMT-2022-01-31",
+   "prior": "WMT-2019-01-31",
+   "sha256": "14a5d6ada45c0d7c98665432b0f27ca27a2de8e92777a6389101e4592f7a4dae",
+   "bytes": 529106
+  },
+  {
+   "current": "AMZN-2022-12-31",
+   "prior": "AMZN-2020-12-31",
+   "sha256": "35fe7d3161e68309cef5450e6bc0ff0d9203137a5b031c4da2682d27707d6248",
+   "bytes": 354521
+  }
+ ]
+}

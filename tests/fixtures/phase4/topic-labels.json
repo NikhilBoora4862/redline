@@ -1,0 +1,754 @@
+{
+ "about": [
+  "Phase 4 topic tags: 60 added paragraphs with their expected tags, written on 2026-12-08 before any topic-matching code or keyword list existed.",
+  "If the matcher disagrees with a label: stop and show Nikhil the case. Never change a label or a keyword to make them agree."
+ ],
+ "status": "DRAFT labels by Claude, 2026-12-08. Not yet reviewed by Nikhil.",
+ "selection": [
+  "Pool: every added paragraph (984) in the Phase 3 engine's comparisons of the 14 same-company pairs of Phase 2 test filings (each company's filings in date order, each with the one before it), Items 1A, 1C, 3 and 7.",
+  "R1-R40: random. Paragraphs sorted by sha256(\"redline-topic-labels-v1|<current>|<prior>|<item>|<index>\"), first 40 taken.",
+  "P1-P20: picked by searching the pool for topic words and known traps, so every topic has positive cases and the traps are covered. \"why\" says what each one tests."
+ ],
+ "guide": {
+  "rule": "A paragraph gets a topic when it mentions the topic, in any wording, as a reader would recognize it. A passing mention, for example in a list of risks, counts. A word that only looks like the topic (a product name, another meaning) does not.",
+  "topics": {
+   "ai": "Artificial intelligence or machine learning, named as such (AI, generative AI, AI models, machine learning, large language models). Autonomous driving or \"accelerated computing\" alone does not count.",
+   "tariffs": "Tariffs, customs or import duties, trade wars. Export controls, licensing and sanctions alone do not count.",
+   "cybersecurity": "Security of computer systems, networks or data: cyberattacks, hacking, data breaches, ransomware, malware, unauthorized access, and laws on the security of data.",
+   "litigation": "Lawsuits, litigation, class actions, legal, arbitration or administrative proceedings, criminal charges, legal claims and settlements, enforcement actions. Insurance or billing claims do not count.",
+   "supply-chain": "Suppliers, sourcing, component or material supply and shortages, manufacturing partners, logistics disruptions. \"Supply\" of a market (real estate space, money) does not count.",
+   "interest-rates": "Market interest rates or changes in them, including central bank rate decisions, and exposure to them. One loan's stated rate, interest expense on new debt, and tax rates do not count.",
+   "climate": "Climate change, greenhouse gas emissions, climate-related weather events, climate treaties and regulation. Other environmental matters (oil spills, water pollution) do not count.",
+   "pandemics": "Pandemics, epidemics, COVID-19 and coronavirus, outbreaks of disease, public health crises. Computer viruses do not count."
+  }
+ },
+ "topics": [
+  "ai",
+  "tariffs",
+  "cybersecurity",
+  "litigation",
+  "supply-chain",
+  "interest-rates",
+  "climate",
+  "pandemics"
+ ],
+ "cases": [
+  {
+   "id": "R1",
+   "how": "random",
+   "current": "AMPY-2022-12-31",
+   "prior": "AMPY-2019-12-31",
+   "item": "7",
+   "index": 191,
+   "expected": [],
+   "text": "● reduce the borrowing base under the Revolving Credit Facility to $215.0 million; provided that, beginning on December 31, 2022, the borrowing base will be reduced by $5.0 million per month on the last calendar day of each month. The borrowing base, as reduced on each date pursuant to the foregoing sentence, shall remain in effect until otherwise redetermined or adjusted in accordance with the provisions of the Credit Agreement;"
+  },
+  {
+   "id": "R2",
+   "how": "random",
+   "current": "AMPY-2025-12-31",
+   "prior": "AMPY-2022-12-31",
+   "item": "7",
+   "index": 93,
+   "expected": [],
+   "text": "● Other sales of interest in certain units with rights in the Cotton Valley and Haynesville basins during 2025 for $13.6 million."
+  },
+  {
+   "id": "R3",
+   "how": "random",
+   "current": "NVDA-2025-01-26",
+   "prior": "NVDA-2022-01-30",
+   "item": "1A",
+   "index": 57,
+   "expected": [
+    "supply-chain"
+   ],
+   "note": "Component supply and availability, without the words \"supply chain\".",
+   "text": "Long manufacturing lead times and uncertain supply and component availability, combined with a failure to estimate customer demand accurately, has led and could lead to mismatches between supply and demand."
+  },
+  {
+   "id": "R4",
+   "how": "random",
+   "current": "NVDA-2022-01-30",
+   "prior": "NVDA-2019-01-27",
+   "item": "1A",
+   "index": 6,
+   "expected": [],
+   "text": "•expand the ecosystem for our products and technologies;"
+  },
+  {
+   "id": "R5",
+   "how": "random",
+   "current": "LFWD-2025-12-31",
+   "prior": "LFWD-2019-12-31",
+   "item": "1A",
+   "index": 179,
+   "expected": [
+    "ai",
+    "litigation"
+   ],
+   "note": "Litigation: product liability claims and legal defense costs.",
+   "text": "AI technologies are inherently subject to limitations and may produce inaccurate, incomplete, or unreliable outputs and may fail to adapt to highly individual biomechanics of each user. Given the critical nature of our products, this potentially exposes us to significant product liability risks, including but not limited to claims alleging design defects, manufacturing defects, and negligence. Furthermore, the application of traditional product liability principles to AI-enabled medical devices remains unsettled, and this legal uncertainty makes it difficult to predict and manage our product liability risk. While we maintain product liability insurance, there can be no assurance that our insurance coverage will be adequate to cover all claims. Any product liability claim, regardless of its merit or outcome, could result in significant legal defense costs and diversion of management resources."
+  },
+  {
+   "id": "R6",
+   "how": "random",
+   "current": "GSBC-2025-12-31",
+   "prior": "GSBC-2019-12-31",
+   "item": "7",
+   "index": 251,
+   "expected": [],
+   "text": "(1,980)\n(1,602)\n(3,582)\n10,948\n10,722\nSubordinated debentures issued to capital trust"
+  },
+  {
+   "id": "R7",
+   "how": "random",
+   "current": "AMPY-2022-12-31",
+   "prior": "AMPY-2019-12-31",
+   "item": "7",
+   "index": 96,
+   "expected": [],
+   "text": "An insurance receivable is recognized when collection of the receivable is deemed probable. Any recognition of an insurance receivable is recorded by crediting and offsetting the original charge. Any differential arising between the insurance recoveries and insurance receivables is recorded as a capitalized cost or as an expense, consistent with its original treatment."
+  },
+  {
+   "id": "R8",
+   "how": "random",
+   "current": "AMPY-2022-12-31",
+   "prior": "AMPY-2019-12-31",
+   "item": "7",
+   "index": 91,
+   "expected": [],
+   "text": "Revenue Recognition. Our revenue is primarily derived from the sale of oil and natural gas production, as well as the sale of NGLs that are extracted from natural gas during processing. Revenue is recognized when the following five steps are completed: (1) identify the contract with the customer, (2) identify the performance obligation (promise) in the contract, (3) determine the transaction price, (4) allocate the transaction price to the performance obligations in the contract, (5) recognize revenue when the reporting organization satisfies a performance obligation."
+  },
+  {
+   "id": "R9",
+   "how": "random",
+   "current": "BRK-B-2025-12-31",
+   "prior": "BRK-B-2021-12-31",
+   "item": "1A",
+   "index": 27,
+   "expected": [
+    "climate"
+   ],
+   "text": "Climate and weather-related events and the regulation of GHG emissions could impact our businesses to varying degrees. Climate-related events, including hurricanes, floods, wildfires, and other extreme weather events may increase the physical risks and impacts to our operations. An increase in the frequency or intensity of extreme weather events and storms could negatively impact the physical assets of our non-insurance operations and could produce losses affecting our businesses. Similarly, extreme weather events may produce losses affecting our insurance operations, as their primary business is to monitor, assess and price risk, including climate-related risk, at an expected economic profit to address the risk-transfer needs of their insurance customers."
+  },
+  {
+   "id": "R10",
+   "how": "random",
+   "current": "MSFT-2023-06-30",
+   "prior": "MSFT-2021-06-30",
+   "item": "7",
+   "index": 94,
+   "expected": [],
+   "note": "Channel inventory is not supply chain.",
+   "text": "Devices revenue decreased $1.8 billion or 24% as elevated channel inventory levels continued to drive additional weakness beyond declining PC demand.\n•"
+  },
+  {
+   "id": "R11",
+   "how": "random",
+   "current": "LFWD-2025-12-31",
+   "prior": "LFWD-2019-12-31",
+   "item": "7",
+   "index": 11,
+   "expected": [],
+   "note": "Trap: Medicare billing \"claims\" are not litigation.",
+   "text": "On November 1, 2023, CMS released the Calendar Year 2024 Home Health Prospective Payment System Final Rule, CMS-1780-F (“Final Rule”), which was adopted through the notice and comment rulemaking process. The Final Rule includes a policy confirming that personal exoskeletons are included in the Medicare brace benefit category, as of January 1, 2024. Medicare personal exoskeleton claims with dates of service on or after January 1, 2024 that are billed using HCPCS code K1007 are assigned to the brace benefit category. CMS reimburses items classified under the brace benefit category using a lump-sum payment methodology."
+  },
+  {
+   "id": "R12",
+   "how": "random",
+   "current": "AMPY-2022-12-31",
+   "prior": "AMPY-2019-12-31",
+   "item": "1A",
+   "index": 15,
+   "expected": [
+    "litigation"
+   ],
+   "note": "\"legal, arbitration or administrative proceedings\".",
+   "text": "In addition, we may be unable to access liquidity under our Revolving Credit Facility in the event there are pending or threatened legal, arbitration or administrative proceedings which, if determined adversely, might reasonably be expected to have a material adverse effect on our ability to meet the payment obligations under our Revolving Credit Facility. Extended constraints on our ability to obtain financing and to engage in trading activities on acceptable terms (or at all) may put pressure on our liquidity. In addition, this could occur at a time when cash flows from our business operations may be constrained. In order to address severe liquidity constraints, we could be required to further reduce capital expenditures, sell strategic assets or obtain financing on terms that could have a significant adverse effect on stockholder returns and the implementation of our strategic plans."
+  },
+  {
+   "id": "R13",
+   "how": "random",
+   "current": "NVDA-2025-01-26",
+   "prior": "NVDA-2022-01-30",
+   "item": "1A",
+   "index": 52,
+   "expected": [
+    "ai"
+   ],
+   "text": "We offer enterprise customers NVIDIA DGX Cloud services, which include cloud-based infrastructure, software and services for training and deploying AI models. We have partnered with CSPs to host such software and services in their data centers, and we entered and may continue to enter into multi-year cloud service agreements to support these offerings and our research and development activities. The timing and availability of these cloud services have changed and may continue to shift, impacting our revenue, expenses, and development timelines. NVIDIA DGX Cloud services may not be successful and will take time, resources, and investment. We also offer or plan to offer standalone software solutions, including NVIDIA AI Enterprise, NVIDIA Omniverse, NVIDIA DRIVE, and other software products. These new business models or strategies may not be successful, and we may fail to sell any meaningful standalone software or services. We may incur significant costs and may not achieve any significant revenue from these offerings."
+  },
+  {
+   "id": "R14",
+   "how": "random",
+   "current": "GSBC-2025-12-31",
+   "prior": "GSBC-2019-12-31",
+   "item": "1A",
+   "index": 75,
+   "expected": [],
+   "text": "We currently exceed thresholds defined in interagency guidance on commercial real estate concentrations, and as such, we may incur additional expense or slow the growth of certain categories of commercial real estate lending."
+  },
+  {
+   "id": "R15",
+   "how": "random",
+   "current": "GSBC-2025-12-31",
+   "prior": "GSBC-2019-12-31",
+   "item": "7",
+   "index": 86,
+   "expected": [],
+   "note": "Trap: \"minimal new supply\" of retail space is not supply chain; \"bankruptcy filings\" is not litigation.",
+   "text": "The U.S. retail market experienced a challenging first half of 2025 with store closures and increased bankruptcy filings since 2020. The sector had a positive turn starting in the third quarter of 2025 that continued into the fourth quarter of 2025 with clear signs of stabilization and renewed momentum. The combination of low space availability, steady demand from a diverse array of areas, and minimal new supply should limit the magnitude of any vacancy expansion. The updated forecast calls for move-ins to rise further in the fourth quarter, supporting a stable to improving outlook for absorption and rents. While the balance of risks remains tilted to the downside, the sector's supply-constrained nature and the ongoing shift toward service and experience-based retail continue to reinforce expectations for steady long-term performance."
+  },
+  {
+   "id": "R16",
+   "how": "random",
+   "current": "WMT-2022-01-31",
+   "prior": "WMT-2019-01-31",
+   "item": "7",
+   "index": 106,
+   "expected": [],
+   "text": "Retail square feet at period end 277 337 345"
+  },
+  {
+   "id": "R17",
+   "how": "random",
+   "current": "LFWD-2025-12-31",
+   "prior": "LFWD-2019-12-31",
+   "item": "7",
+   "index": 21,
+   "expected": [],
+   "text": "On March 11, 2026, we and Oramed agreed to increase the principal amount available under the Subsequent Secured Promissory Note by an additional $500,000, resulting in an aggregate principal amount of $1,025,000 available under such note."
+  },
+  {
+   "id": "R18",
+   "how": "random",
+   "current": "GSBC-2025-12-31",
+   "prior": "GSBC-2019-12-31",
+   "item": "7",
+   "index": 79,
+   "expected": [
+    "interest-rates"
+   ],
+   "note": "\"Federal Reserve rate cuts\". Trap: \"supply constrained submarkets\" is not supply chain.",
+   "text": "Sale transaction activity, which contracted sharply beginning in 2022, has not only stabilized but accelerated, closing 2025 at approximately $135 billion. The rebound reflects a convergence of easing credit conditions, improved liquidity, and investor expectations after three Federal Reserve rate cuts in 2025. Private investors accounted for more than half of acquisitions in 2025, while institutional managers represented roughly one-quarter. This mixture of buyers illustrates a market where private capital is ample and the most likely to execute value-add and opportunistic strategies, while institutional funding remains selective, favoring cash-flowing strategies in supply constrained submarkets."
+  },
+  {
+   "id": "R19",
+   "how": "random",
+   "current": "NVDA-2025-01-26",
+   "prior": "NVDA-2022-01-30",
+   "item": "1A",
+   "index": 53,
+   "expected": [],
+   "text": "Competition could adversely impact our market share and financial results."
+  },
+  {
+   "id": "R20",
+   "how": "random",
+   "current": "BRK-B-2025-12-31",
+   "prior": "BRK-B-2021-12-31",
+   "item": "1A",
+   "index": 3,
+   "expected": [
+    "cybersecurity"
+   ],
+   "text": "Cybersecurity risks could result in economic losses to our businesses and reputational damage."
+  },
+  {
+   "id": "R21",
+   "how": "random",
+   "current": "AMPY-2022-12-31",
+   "prior": "AMPY-2019-12-31",
+   "item": "1A",
+   "index": 4,
+   "expected": [
+    "litigation"
+   ],
+   "note": "\"claims and lawsuits\", \"legal fees\".",
+   "text": "On February 2, 2022, the Unified Command announced that response and monitoring efforts have officially concluded for the Incident, and Unified Command would stand down as of such date. We currently estimate that the total costs we have incurred or will incur with respect to the Incident related to (i) actual and projected response and remediation expenses incurred under the direction of the Unified Command and (ii) estimates for certain legal fees to be approximately $160.0 million to $170.0 million. These estimates consider currently available facts and presently enacted laws and regulations. We have made assumptions regarding (i) the probable and estimable amounts expected to be settled with certain vendors for response and remediation expenses and (ii) the resolution of certain third-party claims, excluding claims with respect to losses, which are not probable and reasonably estimable, and (iii) future claims and lawsuits. Our estimates do not include (i) the nature, extent and cost of future legal services that will be required in connection with all lawsuits, claims and other matters requiring legal or expert advice associated with the Incident, (ii) any lost revenue associated with the suspension of operations at Beta, (iii) any liabilities or costs that are not reasonably estimable at this time or that relate to contingencies where we currently regard the likelihood of loss as being only reasonably possible or remote and (iv) the costs associated with the permanent repair of the pipeline and the restart of operations at Beta. We believe we have accrued adequate amounts for all probable and reasonably estimable costs; however, this estimate is subject to uncertainties associated with the assumptions that we have made. Accordingly, our assumptions and estimates may change in future periods based on future events and total costs may materially increase; therefore, we can provide no assurance that we will not have to accrue significant additional costs in future periods with respect to the Incident."
+  },
+  {
+   "id": "R22",
+   "how": "random",
+   "current": "AMPY-2025-12-31",
+   "prior": "AMPY-2022-12-31",
+   "item": "1A",
+   "index": 182,
+   "expected": [
+    "climate"
+   ],
+   "text": "At the international level, in 2015, at COP21 the international community adopted the Paris Agreement, an international treaty aimed at addressing climate change whereby parties agreed to determine national contributions and set GHG emission reduction goals every five years beginning in 2020. However, in January 2025, President Trump issued an executive order directing the immediate notice to the United Nations of the United States’ withdrawal from the Paris Agreement. The withdrawal became effective in January 2026. In January 2026, President Trump announced the United States will also withdraw from the UN Framework Convention on Climate Change. Despite this, various states and local governments have vowed to continue to enact regulations to achieve the goals of the Paris Agreement, and related initiatives are expected to continue."
+  },
+  {
+   "id": "R23",
+   "how": "random",
+   "current": "AMPY-2025-12-31",
+   "prior": "AMPY-2022-12-31",
+   "item": "7",
+   "index": 25,
+   "expected": [],
+   "text": "On January 14, 2025, the Company entered into an Agreement and Plan of Merger, as subsequently amended (the “Merger Agreement”) with Amplify DJ Operating LLC, a Delaware limited liability company and indirect wholly owned subsidiary of the Company (“First Merger Sub”), Amplify PRB Operating LLC, a Delaware limited liability company and indirect wholly owned subsidiary of Amplify Energy (“Second Merger Sub”), North Peak Oil & Gas, LLC, a Delaware limited liability company (“NPOG”), Century Oil and Gas Sub-Holdings, LLC, a Delaware limited liability company (“COG” and, together with NPOG, the “Acquired Companies”), and, solely for the limited purposes set forth in the Merger Agreement, Juniper Capital Advisors, L.P. (“Juniper Capital”) and the Specified Company Entities set forth on Annex A thereto, pursuant to which, at the effective time of the Contemplated Mergers (as defined below), it was contemplated that (i) NPOG would merge with and into First Merger Sub, with NPOG surviving the merger as an indirect, wholly owned subsidiary of the Company and (ii) COG would merge with and into Second Merger Sub, with COG surviving the merger as an indirect, wholly owned subsidiary of the Company, in each case, subject to the terms and conditions of the Merger Agreement (clauses (i) and (ii), together, the “Contemplated Mergers”)."
+  },
+  {
+   "id": "R24",
+   "how": "random",
+   "current": "MSFT-2023-06-30",
+   "prior": "MSFT-2021-06-30",
+   "item": "7",
+   "index": 149,
+   "expected": [],
+   "text": "Material Cash Requirements and Other Obligations"
+  },
+  {
+   "id": "R25",
+   "how": "random",
+   "current": "NVDA-2025-01-26",
+   "prior": "NVDA-2022-01-30",
+   "item": "1A",
+   "index": 215,
+   "expected": [
+    "ai"
+   ],
+   "note": "The \"AI Diffusion\" rule on exports of AI chips. Export licensing is not tariffs; \"supply customers\" is not supply chain.",
+   "text": "The AI Diffusion IFR’s licensing requirement could impact our ability to complete development of products in a timely manner, support existing customers using covered products, or supply customers with covered products outside the impacted regions, and may require us to transition certain operations out of one or more of the identified countries."
+  },
+  {
+   "id": "R26",
+   "how": "random",
+   "current": "LFWD-2025-12-31",
+   "prior": "LFWD-2019-12-31",
+   "item": "1A",
+   "index": 168,
+   "expected": [
+    "cybersecurity",
+    "litigation"
+   ],
+   "note": "Borderline both ways: privacy and data-security laws (\"security of certain specific types of information\"); \"enforcement actions\" and a \"private right of action\".",
+   "text": "Similar laws have been passed in numerous other states. Other states have proposed new privacy laws which, if enacted, may add additional complexity, variation in requirements, restrictions and potential legal risk, require additional investment of resources in compliance programs, impact strategies and the availability of previously useful data and could result in increased compliance costs and/or changes in business practices and policies. The existence of comprehensive privacy laws in different states in the country would make our compliance obligations more complex and costly and may increase the likelihood that we may be subject to enforcement actions or otherwise incur liability for noncompliance. There are also states that are specifically regulating health information. For example, Washington’s My Health My Data Act, which became effective on March 31, 2024, regulates the collection and sharing of health information and has a private right of action, which further increases the relevant compliance risk. Connecticut and Nevada have also passed similar laws regulating consumer health data. In addition, other states have proposed and/or passed legislation that regulates the privacy and/or security of certain specific types of information. For example, a small number of states have passed laws that regulate biometric data specifically."
+  },
+  {
+   "id": "R27",
+   "how": "random",
+   "current": "LFWD-2025-12-31",
+   "prior": "LFWD-2019-12-31",
+   "item": "7",
+   "index": 148,
+   "expected": [],
+   "note": "Borderline: one loan's stated rate (\"interest at a rate of 15% per annum\") is not market interest rates.",
+   "text": "In connection with the anticipated transaction, we received bridge financing from Oramed. On November 14, 2025, we entered into a Secured Promissory Note (the “Initial Secured Promissory Note”) with Oramed Ltd., pursuant to which we issued to Oramed Ltd. a secured promissory note in the principal amount of $3.0 million. The loan bears interest at a rate of 15% per annum, is secured by a lien on our cash and matures on May 14, 2026."
+  },
+  {
+   "id": "R28",
+   "how": "random",
+   "current": "WMT-2022-01-31",
+   "prior": "WMT-2019-01-31",
+   "item": "7",
+   "index": 16,
+   "expected": [
+    "tariffs",
+    "cybersecurity",
+    "interest-rates"
+   ],
+   "note": "A list: \"interest rates\", \"the imposition of tariffs\", \"cybersecurity attacks\". Trap: \"tax rates\".",
+   "text": "general economic conditions, insurance costs, interest rates, labor availability and costs, tax rates, the imposition of tariffs, cybersecurity attacks and unemployment. Further information on the factors that can affect our operating results and on certain risks to our Company and an investment in its securities can be found herein under \"Item 1A. Risk Factors.\""
+  },
+  {
+   "id": "R29",
+   "how": "random",
+   "current": "TSLA-2024-12-31",
+   "prior": "TSLA-2021-12-31",
+   "item": "7",
+   "index": 56,
+   "expected": [],
+   "text": "Total revenues $ 97,690 $ 96,773 $ 81,462 $ 917 1 % $ 15,311 19 %"
+  },
+  {
+   "id": "R30",
+   "how": "random",
+   "current": "GSBC-2025-12-31",
+   "prior": "GSBC-2019-12-31",
+   "item": "7",
+   "index": 32,
+   "expected": [],
+   "note": "Borderline: a table note defining net interest spread, not market interest rates.",
+   "text": "(3) Yield on average interest-earning assets less rate on average interest-bearing liabilities."
+  },
+  {
+   "id": "R31",
+   "how": "random",
+   "current": "GSBC-2025-12-31",
+   "prior": "GSBC-2019-12-31",
+   "item": "7",
+   "index": 13,
+   "expected": [],
+   "text": "13,202\n13,586\n14,346\n15,705\n15,029\nNet gain on loan sales\n3,272\n3,779\n2,354\n2,584\n9,463\nNet realized loss on sales of available-for-sale securities"
+  },
+  {
+   "id": "R32",
+   "how": "random",
+   "current": "NVDA-2025-01-26",
+   "prior": "NVDA-2022-01-30",
+   "item": "1A",
+   "index": 21,
+   "expected": [],
+   "text": "•We may not be able to realize the potential benefits of business investments or acquisitions, nor successfully integrate acquisition targets."
+  },
+  {
+   "id": "R33",
+   "how": "random",
+   "current": "NVDA-2022-01-30",
+   "prior": "NVDA-2019-01-27",
+   "item": "1A",
+   "index": 96,
+   "expected": [],
+   "note": "\"increased interest expense\" on new debt is not market interest rates.",
+   "text": "•potential issuances of debt to finance our acquisitions, resulting in increased debt, increased interest expense, and compliance with debt covenants or other restrictions;"
+  },
+  {
+   "id": "R34",
+   "how": "random",
+   "current": "AMPY-2025-12-31",
+   "prior": "AMPY-2022-12-31",
+   "item": "7",
+   "index": 94,
+   "expected": [],
+   "text": "As a result of the factors listed above, the historical results of operations and period-to-period comparisons of these results and certain financial data may not be comparable or indicative of future results."
+  },
+  {
+   "id": "R35",
+   "how": "random",
+   "current": "LFWD-2025-12-31",
+   "prior": "LFWD-2019-12-31",
+   "item": "1A",
+   "index": 303,
+   "expected": [],
+   "text": "If management is not able to effectively manage the integration process, or if any significant business activities are interrupted as a result thereof, our business, financial condition and results of operations could suffer. We also cannot guarantee that the benefits that we currently expect to realize as a result of the Oramed Transaction will be achieved within our anticipated time frames or at all. Additionally, we may incur substantial expenses in connection with the acquisition and integration of Oratech, which may exceed expectations and offset certain anticipated benefits."
+  },
+  {
+   "id": "R36",
+   "how": "random",
+   "current": "LFWD-2025-12-31",
+   "prior": "LFWD-2019-12-31",
+   "item": "1A",
+   "index": 321,
+   "expected": [],
+   "text": "There can be no assurances that Oratech’s proprietary POD™ technology will receive the necessary regulatory approvals."
+  },
+  {
+   "id": "R37",
+   "how": "random",
+   "current": "AMPY-2022-12-31",
+   "prior": "AMPY-2019-12-31",
+   "item": "1A",
+   "index": 8,
+   "expected": [
+    "litigation"
+   ],
+   "note": "Criminal indictment, plea and court-approved agreements. The Clean Water Act oil discharge is environmental, not climate.",
+   "text": "On December 15, 2021, a federal grand jury in the Central District of California returned a federal criminal indictment against Amplify Energy, Beta Operating Company, LLC, and San Pedro Bay Pipeline Company in connection with the Incident. The indictment alleges that we committed a misdemeanor violation of the federal Clean Water Act for negligently discharging oil into the contiguous zone of the United States. The state authorities were conducting parallel criminal investigations. The Company has reached court-approved agreements to resolve all criminal matters stemming from the Incident. Specifically, on August 26, 2022, as part of the resolution with the United States, we agreed to plead guilty to one count of misdemeanor negligent discharge of oil in violation of the Clean Water Act. We will pay a fine of approximately $7.1 million in installments over a period of three years, serve a term of four years’ probation and reimburse governmental agencies approximately $5.8 million for their response to this event. Further, on September 8, 2022, as part of the resolution with the state of California, we agreed to enter a plea of No Contest to six misdemeanor charges. We will pay a fine in the amount of $4.9 million to be distributed among the state of California, including the State’s Fish and Game Preservation Fund and Orange County. We will serve a one-year term of probation and have agreed to certain compliance enhancements to our operations."
+  },
+  {
+   "id": "R38",
+   "how": "random",
+   "current": "LFWD-2025-12-31",
+   "prior": "LFWD-2019-12-31",
+   "item": "7",
+   "index": 161,
+   "expected": [],
+   "text": "Net cash provided by financing activities was $12.2 million in 2025, primarily reflecting proceeds from registered direct offerings, issuances of ordinary shares under the Company’s at-the-market program and public offering, as well as proceeds from the bridge loan from Oramed."
+  },
+  {
+   "id": "R39",
+   "how": "random",
+   "current": "AMPY-2025-12-31",
+   "prior": "AMPY-2022-12-31",
+   "item": "1A",
+   "index": 71,
+   "expected": [],
+   "note": "Borderline: carbon dioxide purchase agreements and federal tax credits; the paragraph does not mention climate or emissions.",
+   "text": "Certain carbon dioxide purchase agreements are priced based on our counterparty’s ability to claim federal income tax credits which depend, in part, on our compliance with the requirements of such tax credits. If we are unable to comply with those requirements, or if Congress enacts new legislation, we will face increased payment obligations for carbon dioxide, which will negatively impact our economics."
+  },
+  {
+   "id": "R40",
+   "how": "random",
+   "current": "NVDA-2025-01-26",
+   "prior": "NVDA-2022-01-30",
+   "item": "7",
+   "index": 128,
+   "expected": [],
+   "text": "From January 27, 2025 through February 21, 2025, we repurchased 29 million shares for $3.7 billion pursuant to a pre-established trading plan. Our share repurchase program aims to offset dilution from shares issued to employees while maintaining adequate liquidity to meet our operating requirements. We may pursue additional share repurchases as we weigh market factors and other investment opportunities."
+  },
+  {
+   "id": "P1",
+   "how": "picked",
+   "why": "pandemics: COVID-19",
+   "current": "NVDA-2022-01-30",
+   "prior": "NVDA-2019-01-27",
+   "item": "1A",
+   "index": 120,
+   "expected": [
+    "pandemics"
+   ],
+   "text": "The COVID-19 pandemic continues to impact our business and could materially adversely affect our financial condition and results of operations."
+  },
+  {
+   "id": "P2",
+   "how": "picked",
+   "why": "pandemics: the CARES Act named \"Coronavirus\"",
+   "current": "GSBC-2025-12-31",
+   "prior": "GSBC-2019-12-31",
+   "item": "7",
+   "index": 61,
+   "expected": [
+    "pandemics"
+   ],
+   "note": "The COVID-19 job losses of March–April 2020 and the \"Coronavirus Aid, Relief, and Economic Security Act\".",
+   "text": "More than 22 million jobs were lost in March and April 2020 as businesses closed their doors or reduced their operations, sending employees home on furlough or layoffs. With uncertain incomes and limited buying opportunities, consumer spending plummeted. As a result, gross domestic product (GDP), the broadest measure of the nation’s economic output, plunged. The Coronavirus Aid, Relief, and Economic Security Act (“CARES Act”), a fiscal relief bill passed by Congress and signed by the President in March 2020, injected approximately $3 trillion into the economy through direct payments to individuals and loans to small businesses intended to help keep employees on their payroll, fueling a historic bounce-back in economic activity."
+  },
+  {
+   "id": "P3",
+   "how": "picked",
+   "why": "pandemics: \"public health issues\" in a list",
+   "current": "NVDA-2022-01-30",
+   "prior": "NVDA-2019-01-27",
+   "item": "1A",
+   "index": 63,
+   "expected": [
+    "pandemics"
+   ],
+   "note": "Borderline: \"public health issues\" in a list of catastrophic events.",
+   "text": "•natural disasters, acts of war or other military actions, terrorism, public health issues, and other catastrophic events."
+  },
+  {
+   "id": "P4",
+   "how": "picked",
+   "why": "tariffs: \"tariff regime\", plus supply chain",
+   "current": "TSLA-2025-12-31",
+   "prior": "TSLA-2024-12-31",
+   "item": "7",
+   "index": 2,
+   "expected": [
+    "tariffs",
+    "supply-chain"
+   ],
+   "text": "As a result of rapidly evolving trade and fiscal policy, uncertainty in the automotive and energy markets continues, posing risks to our global supply chain and cost structure which could have a meaningfully adverse impact on demand for our products and our profitability. The current tariff regime will have a relatively larger impact on our energy generation and storage business compared to our automotive business. While we prepare for near-term challenges to our business under current policies, we are focused on long-term growth opportunities as we continue to make prudent investments."
+  },
+  {
+   "id": "P5",
+   "how": "picked",
+   "why": "tariffs in a list of trade restrictions",
+   "current": "MSFT-2025-06-30",
+   "prior": "MSFT-2023-06-30",
+   "item": "1A",
+   "index": 94,
+   "expected": [
+    "tariffs"
+   ],
+   "note": "Borderline: \"monetary policy\" is not labelled interest rates. \"monetary fines\" and \"criminal sanctions\" are penalties, not litigation.",
+   "text": "Our global business exposes us to operational and economic risks. Our customers, employees, and infrastructure are located throughout the world and a significant part of our revenue comes from international sales. The global nature of our business creates operational, economic, and geopolitical risks. Global, regional, and local economic developments, monetary policy, geopolitical tension, particularly between the U.S. and Europe, restrictions on international trade, such as tariffs and other controls on imports or exports, inflation, and recession, as well as political and military disputes, could adversely affect our results of operations. Non-compliance with sanctions as well as general ecosystem disruptions could result in reputational harm, operational delays, monetary fines, loss of revenue, increased costs, loss of export privileges, or criminal sanctions, which could adversely affect our business, financial condition, and results of operations."
+  },
+  {
+   "id": "P6",
+   "how": "picked",
+   "why": "cybersecurity: malware through the supply chain",
+   "current": "MSFT-2025-06-30",
+   "prior": "MSFT-2023-06-30",
+   "item": "1A",
+   "index": 32,
+   "expected": [
+    "cybersecurity",
+    "supply-chain"
+   ],
+   "note": "\"unauthorized access to our systems and data\", \"malware\" through the supply chain.",
+   "text": "Inadequate account security or organizational security practices, including those of companies we have acquired or those of the third parties we utilize, have resulted and may result in unauthorized access to our systems and data, including customer systems and data. For example, passwords may not be rotated and employee access may not be updated or removed on a timely basis. Employees or third parties may intentionally compromise our or our users’ security or systems or reveal confidential information, and laws in foreign jurisdictions may compel actions by such parties against our interests and could limit our recourse. Malicious actors may employ the supply chain to introduce malware through software updates or compromised supplier accounts or hardware."
+  },
+  {
+   "id": "P7",
+   "how": "picked",
+   "why": "cybersecurity: \"computer viruses\" (trap for pandemics)",
+   "current": "WMT-2022-01-31",
+   "prior": "WMT-2019-01-31",
+   "item": "1A",
+   "index": 50,
+   "expected": [
+    "cybersecurity",
+    "pandemics"
+   ],
+   "note": "Trap: \"computer viruses\" is cybersecurity, not pandemics; but \"the COVID-19 pandemic\" is also mentioned.",
+   "text": "Cyber threats are rapidly evolving and those threats and the means for obtaining access to information in digital and other storage media are becoming increasingly sophisticated and frequent. Attacks against information systems and devices, whether our own or those of our third-party service providers, create risk of cybersecurity incidents, including ransomware, malware, phishing incidents. We expect to continue to experience such attempted attacks in the future. Cyberattacks and threat actors can be sponsored by particular countries or sophisticated criminal organizations or be the work of hackers with a wide range of motives and expertise. We and the businesses with which we interact have experienced and continue to experience threats to data and systems, including by perpetrators of random or targeted malicious cyberattacks, computer viruses, phishing incidents, worms, bot attacks, ransomware or other destructive or disruptive software and attempts to misappropriate customer information, including credit card and payment information, and cause system failures and disruptions. Mitigation and remediation recommendations continue to evolve, and addressing vulnerabilities is a priority for us. The increased use of remote work infrastructure due to the COVID-19 pandemic has also increased the possible attack surfaces. Some of our systems and third-party service providers' systems have experienced security incidents or breaches and although they did not have a material adverse effect on our operating results, there can be no assurance of a similar result in the future."
+  },
+  {
+   "id": "P8",
+   "how": "picked",
+   "why": "trap: \"Cybercab\" is a product name, not cybersecurity",
+   "current": "TSLA-2025-12-31",
+   "prior": "TSLA-2024-12-31",
+   "item": "1A",
+   "index": 32,
+   "expected": [],
+   "note": "Trap: \"Cybercab\" is a product. Borderline: autonomous driving is not labelled AI when AI is not named.",
+   "text": "Upon launching our Robotaxi service in June 2025, we also entered into the autonomous ride-hailing service market, and have plans to mass produce Cybercab, a purpose-built Robotaxi product. As we seek to expand the scope and geographical footprint of this business, our success will be dependent upon various factors, including the acceptance and adoption by consumers of autonomous driving solutions, and Robotaxi as a preferable option, amid growing competition. If the uptake rate for autonomous driving solutions does not develop as we expect, our business, prospects, financial condition and operating results may be harmed."
+  },
+  {
+   "id": "P9",
+   "how": "picked",
+   "why": "trap: \"Cybertruck\" is a product name, not cybersecurity",
+   "current": "TSLA-2024-12-31",
+   "prior": "TSLA-2021-12-31",
+   "item": "7",
+   "index": 90,
+   "expected": [],
+   "note": "Trap: \"Cybertruck\" is a product.",
+   "text": "Gross margin for total automotive decreased from 19.4% to 18.4% in the year ended December 31, 2024 as compared to the year ended December 31, 2023 due to lower average selling price on our vehicles and Cybertruck ramp, partially offset by lower average combined cost per unit of our vehicles and increases in regulatory credit and FSD (Supervised) revenue, as discussed above."
+  },
+  {
+   "id": "P10",
+   "how": "picked",
+   "why": "AI: \"artificial intelligence (AI)\" and \"generative AI\"",
+   "current": "MSFT-2023-06-30",
+   "prior": "MSFT-2021-06-30",
+   "item": "1A",
+   "index": 10,
+   "expected": [
+    "ai"
+   ],
+   "text": "We are investing in artificial intelligence (“AI”) across the entire company and infusing generative AI capabilities into our consumer and commercial offerings. We expect AI technology and services to be a highly competitive and rapidly evolving market. We will bear significant development and operational costs to build and support the AI capabilities, products, and services necessary to meet the needs of our customers. To compete effectively we must also be responsive to technological change, potential regulatory developments, and public scrutiny.\n•"
+  },
+  {
+   "id": "P11",
+   "how": "picked",
+   "why": "AI in a short heading",
+   "current": "TSLA-2025-12-31",
+   "prior": "TSLA-2024-12-31",
+   "item": "7",
+   "index": 10,
+   "expected": [
+    "ai"
+   ],
+   "text": "Automotive and AI Enabled Products—Production"
+  },
+  {
+   "id": "P12",
+   "how": "picked",
+   "why": "litigation: DOJ lawsuit",
+   "current": "AAPL-2024-09-28",
+   "prior": "AAPL-2023-09-30",
+   "item": "3",
+   "index": 1,
+   "expected": [
+    "litigation"
+   ],
+   "text": "Department of Justice Lawsuit\nOn March 21, 2024, the U.S. Department of Justice (the “DOJ”) and a number of state and district attorneys general filed a civil antitrust lawsuit in the U.S. District Court for the District of New Jersey against the Company alleging monopolization or attempted monopolization in the markets for “performance smartphones” and “smartphones” in violation of U.S. antitrust laws. The DOJ is seeking equitable relief to redress the alleged anticompetitive behavior. In addition, various civil litigation matters have been filed in state and federal courts in the U.S. alleging similar violations of U.S. antitrust laws and seeking monetary damages and other nonmonetary relief. The Company believes it has substantial defenses and intends to vigorously defend itself."
+  },
+  {
+   "id": "P13",
+   "how": "picked",
+   "why": "litigation, with \"fiduciary duty\" (trap for tariffs: duty)",
+   "current": "GSBC-2025-12-31",
+   "prior": "GSBC-2019-12-31",
+   "item": "3",
+   "index": 2,
+   "expected": [
+    "litigation"
+   ],
+   "note": "Trap for tariffs: \"fiduciary duty\".",
+   "text": "fiduciary duty in this matter. At this stage of the proceeding, it is not possible to predict the outcome. However, the Bank believes it will prevail in this matter, and further believes that any loss should be indemnified, in whole or in part, or shared by others."
+  },
+  {
+   "id": "P14",
+   "how": "picked",
+   "why": "cybersecurity without the word \"cyber\": breach of IT systems",
+   "current": "NVDA-2022-01-30",
+   "prior": "NVDA-2019-01-27",
+   "item": "1A",
+   "index": 106,
+   "expected": [
+    "cybersecurity",
+    "supply-chain"
+   ],
+   "text": "Threat actors, sophisticated nation-states, and nation-state-supported actors now engage and are expected to continue to engage in cyber-attacks. Due to increasing geopolitical conflicts, we and the third parties upon which we rely may be vulnerable to a heightened risk of cyber-attacks. Furthermore, we rely on products and services provided by third party suppliers to operate certain critical business systems, including without limitation, cloud-based infrastructure, encryption and authentication technology, employee email, and other functions, which exposes us to supply-chain attacks or other business disruptions. We cannot guarantee that third parties and infrastructure in our supply chain or our partners’ supply chains have not been compromised or that they do not contain exploitable defects or bugs that could result in a breach of or disruption to our information technology systems, including our products and services, or the third-party information technology systems that support our services. Our ability to monitor these third parties’ information security practices is limited, and these may not have adequate information security measures in place. In addition, if one of our third-party suppliers suffers a security breach, our response may be limited or more difficult because we may not have direct access to their systems, logs and other information related to the security breach."
+  },
+  {
+   "id": "P15",
+   "how": "picked",
+   "why": "interest rates: \"higher weighted average interest rate\" on investments",
+   "current": "TSLA-2024-12-31",
+   "prior": "TSLA-2021-12-31",
+   "item": "7",
+   "index": 115,
+   "expected": [
+    "interest-rates"
+   ],
+   "note": "Borderline: interest income up on \"a higher weighted average interest rate\" (market rates on investments).",
+   "text": "Interest income increased $503 million, or 47%, in the year ended December 31, 2024 as compared to the year ended December 31, 2023, primarily due to higher interest earned on our cash and cash equivalents and short-term investments compared to the prior year due to an increase in our portfolio balance and a higher weighted average interest rate."
+  },
+  {
+   "id": "P16",
+   "how": "picked",
+   "why": "interest rates: \"interest rate risks\"",
+   "current": "NVDA-2025-01-26",
+   "prior": "NVDA-2022-01-30",
+   "item": "1A",
+   "index": 125,
+   "expected": [
+    "interest-rates"
+   ],
+   "text": "Additionally, we maintain an investment portfolio of various holdings, types, and maturities. These investments are subject to general credit, liquidity, market and interest rate risks, which may be exacerbated by market downturns or events that affect global financial markets, as described above. A majority of our investment portfolio comprises USG securities. A decline in global financial markets for long periods or a downgrade of the USG credit rating due to an actual or threatened default on government debt could result in higher interest rates, a decline in the value of the U.S. dollar, reduced market liquidity or other adverse conditions. These factors could cause an unrealized or realized loss position in our investments or require us to record impairment charges."
+  },
+  {
+   "id": "P17",
+   "how": "picked",
+   "why": "trap: \"tax rate\" is not interest rates",
+   "current": "MSFT-2025-06-30",
+   "prior": "MSFT-2023-06-30",
+   "item": "7",
+   "index": 129,
+   "expected": [],
+   "note": "Trap: \"tax rate\".",
+   "text": "The Organisation for Economic Co-operation and Development (“OECD”) published its model rules “Tax Challenges Arising From the Digitalisation of the Economy - Global Anti-Base Erosion Model Rules (Pillar Two)” which established a global minimum corporate tax rate of 15% for certain multinational enterprises. Many countries have implemented or are in the process of implementing the Pillar Two legislation, which applies to Microsoft beginning in fiscal year 2025. While we do not currently estimate a material impact to our consolidated financial statements, we continue to monitor the impact as countries implement legislation and the OECD provides additional guidance."
+  },
+  {
+   "id": "P18",
+   "how": "picked",
+   "why": "climate: climate change",
+   "current": "NVDA-2022-01-30",
+   "prior": "NVDA-2019-01-27",
+   "item": "1A",
+   "index": 76,
+   "expected": [
+    "supply-chain",
+    "climate"
+   ],
+   "note": "\"its impact on our supply chain\". An insurance \"claim\" is not litigation.",
+   "text": "Climate change may have an increasingly adverse impact on our business and those of our customers, partners and vendors. Water and energy availability and reliability in the communities where we conduct business is critical. We have facilities in regions that may be vulnerable to the impacts of extreme weather events. Extreme heat and wind coupled with dry conditions in Northern California may lead to power safety shut offs due to wildfire risk. These measures can have adverse implications for our Santa Clara, California headquarter offices and data centers, including impairing the ability of our employees to work effectively. Climate change, its impact on our supply chain and critical infrastructure worldwide, and its potential to increase political instability in regions where we, our customers, partners and our vendors do business, may disrupt our business and may cause us to experience higher attrition, losses and costs to maintain or resume operations. Although we maintain a program of insurance coverage for a variety of property, casualty, and other risks, the types and amounts of insurance we obtain vary depending on availability and cost. Some of our policies have large deductibles and broad exclusions, and our insurance providers may be unable or unwilling to pay a claim. Losses not covered by insurance may be large, which could harm our results of operations and financial condition."
+  },
+  {
+   "id": "P19",
+   "how": "picked",
+   "why": "climate: \"climate-related events\" in a list",
+   "current": "TSLA-2025-12-31",
+   "prior": "TSLA-2024-12-31",
+   "item": "1A",
+   "index": 102,
+   "expected": [
+    "supply-chain",
+    "climate"
+   ],
+   "note": "\"climate-related events\", \"access certain facilities or supply chain\". An information system breaking down is not cybersecurity.",
+   "text": "major disasters such as earthquakes, floods or other climate-related events occur, geopolitical conflicts impact our ability to access certain facilities or supply chain, or our information system or communication breaks down or operates improperly, our headquarters and production facilities may be seriously damaged, or we may have to stop or delay production and shipment of our products. We may incur expenses or delays relating to such events outside of our control, which could have a material adverse impact on our business, operating results and financial condition."
+  },
+  {
+   "id": "P20",
+   "how": "picked",
+   "why": "trap: \"insurance claims\" disputes",
+   "current": "AMPY-2022-12-31",
+   "prior": "AMPY-2019-12-31",
+   "item": "1A",
+   "index": 17,
+   "expected": [],
+   "note": "Trap: disputes over insurance claims with carriers are not litigation.",
+   "text": "We cannot guarantee that our insurance policies will cover all losses that we incur in connection with the Incident or that disputes over insurance claims will not arise with our insurance carriers. Additionally, the insurers may not pay particular claims or may take an extended period of time to do so. We currently maintain insurance that covers against certain losses and expenses associated with the Incident. For example, our insurance coverage includes loss of production income (“LOPI”) insurance for our offshore properties. Proceeds from LOPI insurance claims are intended to partially offset the loss of revenue resulting from certain events that cause suspension of operations. When such event occurs, we file claims under our LOPI policy and recognize LOPI in the period that insurers accept the claim and all uncertainty with respect to the receipt or amount of claim is resolved. For the year ended December 31, 2022, we recognized LOPI insurance payments of $50.2 million from our Beta properties due to the Incident; however, the LOPI insurance policy in effect at the time of the Incident provides eighteen months of LOPI coverage and thus no additional LOPI insurance can be recognized after March 31, 2023. If we are unable to restart the operations at Beta prior to March 31, 2023, we will not continue to receive proceeds from LOPI insurance claims, which may have a material adverse effect on our business, results of operations and financial condition."
+  }
+ ]
+}

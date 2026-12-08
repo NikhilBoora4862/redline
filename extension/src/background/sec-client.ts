@@ -4,6 +4,7 @@
  *   2. is served from the cache when a fresh copy exists,
  *   3. otherwise waits its turn in the 2-per-second rate limiter,
  *   4. is retried a couple of times if the SEC says it is busy,
+ *   4b. never follows a redirect, which could lead to another host (refused with a plain-English error),
  *   5. falls back to an old cached copy (marked stale) if the SEC can't be reached.
  *
  * In Chrome the User-Agent header is added by the declarativeNetRequest rule,
@@ -16,7 +17,7 @@ export interface Limiter {
   run<T>(task: () => Promise<T>): Promise<T>;
 }
 
-export type SecErrorKind = 'network' | 'blocked' | 'busy' | 'not-found' | 'http' | 'bad-data';
+export type SecErrorKind = 'network' | 'blocked' | 'busy' | 'not-found' | 'http' | 'bad-data' | 'redirect';
 
 export class SecError extends Error {
   readonly kind: SecErrorKind;
@@ -36,6 +37,7 @@ const TEXT = {
   notFound: "The SEC website doesn't have this record.",
   http: (status: number) => `The SEC website returned an error (code ${status}). Try again in a few minutes.`,
   badData: 'The SEC website sent data Redline couldn\'t read. Try again in a few minutes.',
+  redirect: 'The SEC website sent Redline to a different address, so Redline stopped to keep its requests on SEC.gov. Try again later.',
 };
 
 export interface SecClientOptions {
@@ -128,11 +130,15 @@ export class SecClient {
       const res = await this.#limiter.run(async () => {
         this.requestCount += 1;
         try {
-          return await this.#fetch(url, { headers: this.#headers });
+          return await this.#fetch(url, { headers: this.#headers, redirect: 'manual' });
         } catch {
           throw new SecError('network', TEXT.network);
         }
       });
+      // redirect: 'manual' gives Chrome's opaque redirect (status 0) or, in Node, the 3xx answer itself.
+      if (res.type === 'opaqueredirect' || (res.status >= 300 && res.status < 400) || res.redirected) {
+        throw new SecError('redirect', TEXT.redirect, res.status);
+      }
       if (res.ok) {
         try {
           return await read(res);

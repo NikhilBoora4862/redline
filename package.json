@@ -15,6 +15,7 @@
     "test:live": "node --test \"tests/live/**/*.test.ts\"",
     "test:phase2": "node --test tests/acceptance/phase2.test.ts",
     "test:phase3": "node --test tests/acceptance/phase3.test.ts",
+    "test:phase4": "node --test tests/acceptance/phase4.test.ts",
     "capture-fixtures": "node scripts/capture-fixtures.ts",
     "fetch-filings": "node scripts/fetch-filings.ts",
     "draft-boundaries": "python3.13 -I scripts/draft_boundaries.py",

@@ -419,3 +419,50 @@ With `npm test`, `test:phase2` and `test:phase3` passing, **Phase 3 is done.** R
 
 **Next**
 - Phase 4 plan (topic tags, optional Chrome built-in AI explanations), waiting for Nikhil's approval before any code.
+
+## 2026-12-08: redirect fix, Phase 4 tests written first (no Phase 4 code yet)
+
+**Decisions (Nikhil)**
+- Redirect fix approved.
+- Phase 4 decisions 1 to 10 approved as recommended, with three changes:
+  - pandemics includes COVID-19 and coronavirus variants;
+  - the 60 labels are written before any topic-matching code, and a disagreement stops the work (labels and keywords are never adjusted to agree);
+  - the open question below is recorded.
+- Recorded in PLAN.md: "Topic tag" (matching rules) and "Phase 4 decisions".
+
+**Built**
+- **Redirects refused.** The SEC client asks fetch not to follow redirects (`redirect: 'manual'`) and refuses any redirect answer. That covers a 3xx answer in Node, Chrome's opaque redirect, and an answer marked as redirected. The user sees: "The SEC website sent Redline to a different address, so Redline stopped to keep its requests on SEC.gov. Try again later." There is no retry and nothing is cached; an old cached copy is still used, marked stale, as for other errors. Tests were written first: 5 failed, then passed.
+- **Phase 4 tests, written before any Phase 4 code.** They are TODO until the code exists.
+  - `tests/unit/topics.test.ts`:
+    - matching rules on made-up lists;
+    - `topics.json` must equal the approved lists;
+    - the 60 labelled paragraphs. On a mismatch the failure message says to stop and show Nikhil.
+  - `tests/unit/compare-topics.test.ts`: tags on added paragraphs only, and `COMPARISON_VERSION` becomes `phase4-1`.
+  - `tests/unit/ai.test.ts`, using a fake model:
+    - on/off switch and availability states;
+    - the download starts only on request;
+    - answer checks;
+    - one paragraph per conversation;
+    - every sentence carries its paragraph id;
+    - saved explanations;
+    - the model is never called when off or unavailable.
+  - `tests/unit/panel-text-phase4.test.ts`: tag text, AI notices, Explain button, label, switch.
+  - `tests/acceptance/phase4.test.ts` (`npm run test:phase4`): the AI-off check against Phase 3, the fake-AI linking check, and the labels-fixture check.
+- **Fixtures** in `tests/fixtures/phase4/`:
+  - `topic-labels.json`: 60 added paragraphs with expected tags, a labelling guide and notes on borderline cases. Drawn from all 984 added paragraphs of the 14 same-company pairs: 40 at random with a fixed seed, 20 picked by searching, for topic coverage and traps. **Status: DRAFT labels by Claude, not yet reviewed by Nikhil.**
+  - `topics-draft.json`: the keyword lists. **DRAFT, awaiting Nikhil's review.** Written after the labels and not tuned to them.
+  - `phase3-baseline.json`: SHA-256 of the Phase 3 engine's results for the 14 pairs. Checked to be the same on a second run.
+
+**Results**
+- `npm test`: 616 tests, 499 pass, 0 fail, 117 TODO (Phase 4). Typecheck clean.
+- `test:phase4`: 2 pass (filings cached; all 60 labelled paragraphs are real added paragraphs with the text the engine shows), 2 TODO.
+- `test:live` with the redirect fix: 22/22 on two runs.
+- The first run had one failure: "never more than 2 SEC requests per second", where one gap between requests came out under the allowed 499 ms. The gap value was not captured. The redirect fix doesn't touch timing. A likely cause is that the rate limiter uses `Date.now()` (whole milliseconds) while the test measures with `performance.now()`. Not changed; to look at.
+
+**Open questions**
+- **Decide before Phase 5 freezes definitions: topic mentions inside reworded paragraphs.** Decision 3 tags only added paragraphs. A new topic mention inside a reworded paragraph is not tagged, for example one added sentence about tariffs, so the side panel and the study undercount new mentions. Option: tag the added sentences found by the Sentence rule (a sentence of 8+ tokens with no counterpart in last year's paragraph). Not implemented.
+- **Paragraphs of a New section** (for example a first Item 1C) are kind "new", not "added". Under decision 3 as written they get no tags. Should they be tagged like added paragraphs?
+
+**Next**
+- Nikhil reviews the 60 labels and the keyword lists.
+- Then Phase 4 code, starting with `engine/topics.ts`. No Phase 4 code has been written.

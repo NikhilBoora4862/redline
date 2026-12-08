@@ -28,7 +28,9 @@ export type EngineName =
   | 'paragraph-match'
   | 'word-diff'
   | 'score'
-  | 'compare';
+  | 'compare'
+  // Phase 4
+  | 'topics';
 
 export function engineExists(name: EngineName): boolean {
   return existsSync(join(ENGINE_DIR, `${name}.ts`));
@@ -189,6 +191,8 @@ export interface DisplayParagraph {
   similarity: number | null;
   /** Word diff when both texts exist and differ, otherwise null. */
   diff: WordDiffPart[] | null;
+  /** Phase 4: topic tags. Present on added paragraphs only (decision 3, 2026-12-08); absent on every other kind. */
+  topics?: TopicTag[];
 }
 export interface ParagraphCounts {
   unchanged: number;
@@ -260,4 +264,30 @@ export interface PanelTextModule {
   paragraphLabels(p: DisplayParagraph): string[];
   /** Only an unchanged, unmoved paragraph whose text is exactly the same in both years is folded under "Unchanged". */
   foldedUnderUnchanged(p: DisplayParagraph): boolean;
+}
+
+// ---------------------------------------------------------------- Phase 4: topic tags (plan approved 2026-12-08)
+
+export type TopicId = 'ai' | 'tariffs' | 'cybersecurity' | 'litigation' | 'supply-chain' | 'interest-rates' | 'climate' | 'pandemics';
+export const TOPIC_IDS: readonly TopicId[] = ['ai', 'tariffs', 'cybersecurity', 'litigation', 'supply-chain', 'interest-rates', 'climate', 'pandemics'];
+
+export interface TopicDef {
+  id: string;
+  label: string;
+  /** PLAN.md "Topic tag": whole words; all-capital keywords ("AI") match only in capitals; no stemming. */
+  keywords: string[];
+  /** A keyword match inside one of these phrases does not count ("business climate"). */
+  exclude?: string[];
+}
+export interface TopicTag {
+  id: string;
+  label: string;
+  /** The keyword, as written in the list, of the earliest match in the text (the longest one at the same place). */
+  matched: string;
+}
+export interface TopicsModule {
+  /** The topics from extension/src/engine/topics.json, in file order. */
+  TOPICS: readonly TopicDef[];
+  /** Tags for one paragraph's text, in topic list order. Defaults to TOPICS. */
+  tagTopics(text: string, topics?: readonly TopicDef[]): TopicTag[];
 }
