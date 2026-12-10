@@ -18,6 +18,7 @@ interface Phase4PanelText {
   explainButtonText(addedCount: number): string;
   AI_LABEL: string;
   SOURCE_LINK_TEXT: string;
+  TRY_AGAIN_TEXT: string;
   explainFailedText(reason: 'failed' | 'rejected'): string;
   explainTooLongText(): string;
   aiSwitchText(enabled: boolean): string;
@@ -94,6 +95,10 @@ describe('side panel text: built-in AI', () => {
 
   test('each sentence links to its paragraph with a short link text', opts, () => {
     assert.equal(t().SOURCE_LINK_TEXT, 'source paragraph');
+  });
+
+  test('the small button under a failed or rejected explanation, for that paragraph only (Nikhil, 2026-12-10)', opts, () => {
+    assert.equal(t().TRY_AGAIN_TEXT, 'Try again');
   });
 
   test('a failed or rejected explanation', opts, () => {

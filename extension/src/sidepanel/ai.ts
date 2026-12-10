@@ -56,9 +56,10 @@ export type RejectReason = 'not-json' | 'empty' | 'not-one-sentence' | 'too-many
 
 /**
  * Part of every saved explanation's key: change it whenever the instructions or checks change, so explanations saved
- * under earlier ones are written again. phase4-2 (2026-12-10): third person only.
+ * under earlier ones are written again. phase4-2 (2026-12-10): third person only. phase4-3 (2026-12-10): the
+ * refined voice rule (US and i.e. accepted; ours and me added).
  */
-export const AI_PROMPT_VERSION = 'phase4-2';
+export const AI_PROMPT_VERSION = 'phase4-3';
 export const AI_MAX_PARAGRAPH_CHARS = 4000;
 export const AI_MAX_WORDS = 40;
 export const AI_MAX_SENTENCES = 2;
@@ -69,7 +70,7 @@ export const AI_TOP_K = 3;
 export const AI_SYSTEM_PROMPT = [
   'You explain one paragraph from a company\'s annual report (Form 10-K) to a reader who is not a finance expert.',
   'Write in plain English, in one or two sentences, at most 40 words in all. Keep the sentences short.',
-  'Write in the third person and refer to "the company"; never use "we", "our", "us", "ourselves", "I" or "my", even though the paragraph does.',
+  'Write in the third person and refer to "the company"; never use "we", "our", "ours", "us", "ourselves", "I", "me" or "my", even though the paragraph does.',
   'Say only what the paragraph says. Do not add facts, numbers, dates or names that are not in the paragraph.',
   'Do not give investment advice or opinions: never say whether to buy, sell or hold anything, and never judge the stock or the company.',
   'Answer with JSON: {"sentences": ["...", "..."]}.',
@@ -191,12 +192,22 @@ const wordRe = (phrase: string) =>
   new RegExp(`(?<![\\p{L}\\p{N}])${phrase.replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/\s+/g, '\\s+')}(?![\\p{L}\\p{N}])`, 'iu');
 const ADVICE_RES = ADVICE_PHRASES.map(wordRe);
 
-/** Explanations are in the third person (Nikhil, 2026-12-10): these whole words, in any case, reject an answer. */
-export const FIRST_PERSON_WORDS: readonly string[] = ['we', 'our', 'us', 'ourselves', 'I', 'my'];
-const FIRST_PERSON_RES = FIRST_PERSON_WORDS.map(wordRe);
+/**
+ * Explanations are in the third person (Nikhil, 2026-12-10). Rejected:
+ *   - the whole words we, our, ours, ourselves, my, me, in any case;
+ *   - "us" only in lower case, so "US" (the United States) is accepted;
+ *   - "I" only as a capital standing alone, not followed by a period, so "i.e.", "I.e." and initials ("J. I. Smith")
+ *     are accepted.
+ */
+export const FIRST_PERSON_WORDS: readonly string[] = ['we', 'our', 'ours', 'ourselves', 'my', 'me'];
+const FIRST_PERSON_RES = [
+  ...FIRST_PERSON_WORDS.map(wordRe),
+  /(?<![\p{L}\p{N}])us(?![\p{L}\p{N}])/u,
+  /(?<![\p{L}\p{N}.])I(?![\p{L}\p{N}.])/u,
+];
 
-/** Abbreviations whose period does not end a sentence. */
-const ABBREVIATIONS = /\b(?:U\.S|U\.K|Inc|Co|Corp|Ltd|No|e\.g|i\.e|vs|Mr|Ms|Dr|St)\.$/;
+/** Abbreviations and initials ("J. I. Smith") whose period does not end a sentence. */
+const ABBREVIATIONS = /(?:\b(?:U\.S|U\.K|Inc|Co|Corp|Ltd|No|e\.g|i\.e|vs|Mr|Ms|Dr|St)|(?<![\p{L}\p{N}])\p{Lu})\.$/u;
 
 /** True when one item holds more than one sentence: an end mark followed by more text. */
 function holdsTwoSentences(item: string): boolean {
@@ -336,4 +347,89 @@ export async function explainParagraphs(
     (base as AiSession | null)?.destroy();
   }
   return out;
+}
+
+// ---- Explain clicks and Try again (Nikhil, 2026-12-10) ----
+// An Explain click shows saved explanations and earlier failures at once, without the model, and sends only paragraphs
+// never tried before. Each answer is shown as soon as it passes the checks. A failed or rejected paragraph is
+// remembered (in the same IndexedDB, so also after the panel is reopened) and only its own "Try again" button sends it
+// again. explainParagraphs itself still sends whatever it is given.
+
+export interface SectionDeps {
+  cache: Cache;
+  /** Called once per paragraph, as soon as its outcome is known. */
+  show: (e: Explanation, info: ExplainInfo) => void;
+  now?: () => number;
+}
+
+type FailedReason = 'failed' | 'rejected';
+
+async function failureKey(paragraphText: string): Promise<string> {
+  return (await explanationKey(paragraphText)).replace(/^explanation:/, 'explanation-failed:');
+}
+
+async function savedFailure(cache: Cache, text: string): Promise<{ reason: FailedReason; why?: RejectReason } | null> {
+  try {
+    const e = await cache.get(await failureKey(text));
+    if (!e) return null;
+    const f = JSON.parse(e.body) as { reason?: unknown; why?: unknown };
+    if (f.reason !== 'failed' && f.reason !== 'rejected') return null;
+    return { reason: f.reason, ...(typeof f.why === 'string' ? { why: f.why as RejectReason } : {}) };
+  } catch {
+    return null;
+  }
+}
+
+/** Sends paragraphs, shows each outcome as it arrives, and remembers failures. */
+async function sendAndShow(lm: AiModel, paragraphs: { id: string; text: string }[], deps: SectionDeps): Promise<'done' | 'unavailable'> {
+  const now = deps.now ?? Date.now;
+  const textOf = new Map(paragraphs.map((p) => [p.id, p.text]));
+  const remembering: Promise<unknown>[] = [];
+  const r = await explainParagraphs(lm, paragraphs, {
+    cache: deps.cache,
+    now,
+    onEach: (e, info) => {
+      const text = textOf.get(e.paragraphId);
+      if (!e.ok && (e.reason === 'failed' || e.reason === 'rejected') && text !== undefined) {
+        remembering.push(
+          failureKey(text)
+            .then((key) => deps.cache.put({ key, body: JSON.stringify({ reason: e.reason, ...(info.why ? { why: info.why } : {}) }), fetchedAt: now() }))
+            .catch(() => {}),
+        );
+      }
+      deps.show(e, info);
+    },
+  });
+  await Promise.all(remembering);
+  return r === null ? 'unavailable' : 'done';
+}
+
+export async function explainSection(lm: AiModel, paragraphs: { id: string; text: string }[], deps: SectionDeps): Promise<'done' | 'unavailable'> {
+  const now = deps.now ?? Date.now;
+  const toSend: { id: string; text: string }[] = [];
+  for (const p of paragraphs) {
+    const started = now();
+    const info = (why?: RejectReason): ExplainInfo => ({ askedModel: false, ...(why ? { why } : {}), ms: now() - started });
+    if (p.text.length > AI_MAX_PARAGRAPH_CHARS) {
+      deps.show({ paragraphId: p.id, ok: false, reason: 'too-long' }, info());
+      continue;
+    }
+    const saved = await savedSentences(deps.cache, await explanationKey(p.text));
+    if (saved) {
+      deps.show({ paragraphId: p.id, ok: true, sentences: saved.map((text) => ({ text, paragraphId: p.id })), fromCache: true }, info());
+      continue;
+    }
+    const failed = await savedFailure(deps.cache, p.text);
+    if (failed) {
+      deps.show({ paragraphId: p.id, ok: false, reason: failed.reason }, info(failed.why));
+      continue;
+    }
+    toSend.push(p);
+  }
+  if (toSend.length === 0) return 'done'; // nothing needs the model: no status check, no session
+  return sendAndShow(lm, toSend, deps);
+}
+
+export async function tryAgain(lm: AiModel, paragraph: { id: string; text: string }, deps: SectionDeps): Promise<'done' | 'unavailable'> {
+  return sendAndShow(lm, [paragraph], deps);
 }

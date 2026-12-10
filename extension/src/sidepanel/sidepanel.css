@@ -207,3 +207,9 @@ ins {
   text-decoration: underline;
   cursor: pointer;
 }
+
+.try-again {
+  margin-top: 4px;
+  padding: 0 6px;
+  font-size: 11px;
+}

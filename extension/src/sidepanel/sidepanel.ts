@@ -21,6 +21,7 @@ import {
   explainTooLongText,
   NOT_ADVICE,
   SOURCE_LINK_TEXT,
+  TRY_AGAIN_TEXT,
   countsText,
   flaggedText,
   foldedUnderUnchanged,
@@ -35,14 +36,16 @@ import {
 import {
   aiState,
   aiView,
-  explainParagraphs,
+  explainSection,
   getAiEnabled,
   paragraphId,
   setAiEnabled,
   startDownload,
+  tryAgain,
   type AiModel,
   type AiState,
   type AiView,
+  type ExplainInfo,
   type Explanation,
 } from './ai.ts';
 
@@ -282,7 +285,8 @@ function sourceLink(id: string): HTMLAnchorElement {
   return a;
 }
 
-function showExplanation(e: Explanation): void {
+/** Shows one paragraph's outcome under it: the explanation with source links and label, or the fallback. */
+function showExplanation(e: Explanation, para: { id: string; text: string }): void {
   const box = el('div', undefined, 'explanation');
   if (e.ok) {
     const text = el('p');
@@ -291,12 +295,29 @@ function showExplanation(e: Explanation): void {
       text.append(document.createTextNode(`${s.text} (`), sourceLink(s.paragraphId), document.createTextNode(')'));
     });
     box.append(text, el('p', AI_LABEL, 'ai-label'));
+  } else if (e.reason === 'too-long') {
+    box.append(el('p', explainTooLongText(), 'ai-failed'));
   } else {
-    box.append(el('p', e.reason === 'too-long' ? explainTooLongText() : explainFailedText(e.reason), 'ai-failed'));
+    box.append(el('p', explainFailedText(e.reason), 'ai-failed'));
+    // Failed or rejected paragraphs are not sent again by Explain; this button sends this paragraph only.
+    const again = el('button', TRY_AGAIN_TEXT, 'try-again');
+    again.type = 'button';
+    again.addEventListener('click', () => void retry(para, again));
+    box.append(again);
   }
   shownExplanations.get(e.paragraphId)?.remove();
   shownExplanations.set(e.paragraphId, box);
   document.getElementById(e.paragraphId)?.append(box);
+}
+
+/** One console line per paragraph, as it finishes: where the time went, and why an answer was rejected. */
+function logOutcome(where: string, e: Explanation, info: ExplainInfo): void {
+  const outcome = e.ok
+    ? e.fromCache ? 'saved explanation' : 'explained'
+    : e.reason === 'rejected'
+      ? `answer rejected (${info.why ?? 'reason not recorded'})${info.askedModel ? '' : ', earlier'}`
+      : e.reason === 'failed' ? `failed${info.askedModel ? '' : ', earlier'}` : 'too long to send';
+  console.info(`Redline explanation ${e.paragraphId} (${where}): ${outcome}, ${info.askedModel ? 'sent to the model' : 'model not asked'}, ${(info.ms / 1000).toFixed(1)} s`);
 }
 
 async function explain(s: ExplainSlot, button: HTMLButtonElement): Promise<void> {
@@ -304,36 +325,51 @@ async function explain(s: ExplainSlot, button: HTMLButtonElement): Promise<void>
   const label = button.textContent;
   button.disabled = true;
   button.textContent = EXPLAINING_TEXT;
-  // One console line per click: where the time went, and why any answer was rejected (no data leaves the panel).
-  const lines: string[] = [];
-  let saved = 0;
+  const byId = new Map(s.added.map((p) => [p.id, p]));
   let asked = 0;
   const t0 = performance.now();
   try {
-    const r = await explainParagraphs(languageModel, s.added, {
+    const r = await explainSection(languageModel, s.added, {
       cache: store,
-      onEach: (e, info) => {
+      show: (e, info) => {
         if (info.askedModel) asked += 1;
-        else if (e.ok) saved += 1;
-        const outcome = e.ok ? (e.fromCache ? 'saved explanation' : 'explained') : e.reason === 'rejected' ? `answer rejected (${info.why})` : e.reason;
-        lines.push(`  ${e.paragraphId}: ${outcome}, ${(info.ms / 1000).toFixed(1)} s`);
+        logOutcome(sectionTitle(s.item), e, info);
+        showExplanation(e, byId.get(e.paragraphId)!);
       },
     });
-    if (r) {
-      const secs = ((performance.now() - t0) / 1000).toFixed(1);
-      console.info(`Redline explanations, ${sectionTitle(s.item)}: ${s.added.length} paragraphs, ${saved} from saved explanations, ${asked} sent to the model, ${secs} s\n${lines.join('\n')}`);
-    }
-    if (r === null) {
-      // Status re-check 3 of 3: the model is gone (or not ready), so ask Chrome again.
-      await refreshAi();
-      return;
-    }
-    for (const e of r) showExplanation(e);
+    console.info(`Redline explanations, ${sectionTitle(s.item)}: ${s.added.length} paragraphs, ${asked} sent to the model, ${((performance.now() - t0) / 1000).toFixed(1)} s`);
+    // Status re-check 3 of 3: new paragraphs needed the model and it is gone (or not ready), so ask Chrome again.
+    if (r === 'unavailable') await refreshAi();
   } catch {
-    for (const p of s.added) showExplanation({ paragraphId: p.id, ok: false, reason: 'failed' });
+    for (const p of s.added) if (!shownExplanations.has(p.id)) showExplanation({ paragraphId: p.id, ok: false, reason: 'failed' }, p);
   } finally {
     button.disabled = false;
     button.textContent = label;
+  }
+}
+
+async function retry(para: { id: string; text: string }, button: HTMLButtonElement): Promise<void> {
+  if (!languageModel) return;
+  button.disabled = true;
+  button.textContent = EXPLAINING_TEXT;
+  const item = para.id.split('-')[1] as SectionItem;
+  try {
+    const r = await tryAgain(languageModel, para, {
+      cache: store,
+      show: (e, info) => {
+        logOutcome(sectionTitle(item), e, info);
+        showExplanation(e, para);
+      },
+    });
+    if (r === 'unavailable') await refreshAi(); // status re-check 3 of 3
+  } catch {
+    showExplanation({ paragraphId: para.id, ok: false, reason: 'failed' }, para);
+  } finally {
+    // Still on screen (the model was gone): the button works again.
+    if (button.isConnected) {
+      button.disabled = false;
+      button.textContent = TRY_AGAIN_TEXT;
+    }
   }
 }
 

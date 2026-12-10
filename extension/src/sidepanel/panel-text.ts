@@ -188,6 +188,9 @@ export const SOURCE_LINK_TEXT = 'source paragraph';
 
 export const EXPLAINING_TEXT = 'Explaining…';
 
+/** The small button under a failed or rejected explanation; it sends that paragraph only. */
+export const TRY_AGAIN_TEXT = 'Try again';
+
 export function explainFailedText(_reason: 'failed' | 'rejected'): string {
   return 'Redline couldn’t explain this paragraph. The paragraph itself is shown above.';
 }

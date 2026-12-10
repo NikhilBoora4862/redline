@@ -814,3 +814,52 @@ Nikhil tested AAPL in Chrome: Risk Factors, 19 added paragraphs. In Node, the sa
   - the new console line (it says how many came from saved explanations and how long each took);
   - or DevTools → Application → IndexedDB → redline → responses: 18 keys starting `explanation:phase4-1:` would mean they were saved.
 - **No fix applied yet.** If the hypothesis holds, the cause is that the panel waits for retries before showing saved explanations. The fix would be to show each paragraph as soon as it is done, and to say which paragraphs are being tried again. Waiting for Nikhil's go-ahead.
+
+## 2026-12-10: voice rule refined; Explain shows each paragraph as it finishes, with "Try again"
+
+**Decisions (Nikhil).**
+1. **Voice rule.** Reject, in any case, the whole words we, our, ours, ourselves, my and me. Reject "us" only in lower case. Reject "I" only as a capital standing alone, not part of "i.e." or an initial. "US" for the United States is accepted.
+2. **Item 4.** The leading guess fits Nikhil's timing (one slow retry held back the whole click), so the fix goes ahead.
+3. **Item 2** stays open until the next Chrome run shows the console reason. The length message is unchanged.
+
+**Built: voice rule.**
+- **Tests first:**
+  - rejected: "We…", "our", "us", "I think…", "ours", "me", "MY", "Ourselves", "I believe", "I'm";
+  - accepted: "US tariffs…", "The US and China…", "i.e.", "I.e.", "J. I. Smith".
+- **Code:** a case-insensitive list, plus `us` matched only in lower case, plus `I` matched only as a capital with no letter, digit or period on either side.
+- **Second change, found when the "J. I. Smith" test failed:** the sentence check took "J." as the end of a sentence (`not-one-sentence`). A single capital letter followed by a period is now an initial, not a sentence end. The test was not changed.
+- The instructions list the words, and `AI_PROMPT_VERSION` is now `phase4-3`, so explanations saved under phase4-2 are written again.
+- **Open:** "Part I" (as in the 10-K's Part I) is a capital I standing alone, so an answer that writes it is rejected.
+
+**Built: item 4.**
+- **Tests first** (they failed before the code):
+  - (a) an explanation is shown while a later paragraph is still waiting for the model;
+  - (b) a rejected or failed paragraph is not sent again by later Explain clicks, including after the panel is reopened (the real `IndexedDbCache` code on a fake IndexedDB). The fallback is shown instead;
+  - (c) Explain after a full run asks Chrome nothing: no status check, no session, no prompt. The saved text is shown;
+  - (d) Try again sends only its paragraph, and later Explain clicks show it from the saved explanations;
+  - Try again rejected a second time keeps the fallback, and Explain still does not send it;
+  - the model gone while new paragraphs need it gives "unavailable", and saved explanations are still shown;
+  - exact text "Try again".
+- **Code:**
+  - `explainSection` (an Explain click) shows saved explanations and remembered failures without the model, then sends only paragraphs never tried. Each outcome is shown as soon as it is known.
+  - Failures are remembered under `explanation-failed:<version>:<SHA-256>`, in the same IndexedDB.
+  - `tryAgain` sends one paragraph.
+  - `explainParagraphs` is unchanged: it still sends whatever it is given, so the earlier tests stand.
+- **Panel:**
+  - explanations appear one by one;
+  - failed and rejected paragraphs show the unchanged fallback with a small "Try again" button for that paragraph only;
+  - one `console.info` line per paragraph as it finishes (outcome, rejection reason, whether the model was asked, time), plus a total per click;
+  - if the model is gone, the panel asks Chrome again, and the Try again button goes back to "Try again".
+
+**Results.**
+- `npm test`: 656 tests, 656 pass.
+- `test:phase2` 3/3, `test:phase3` 9/9, `test:phase4` 4/4.
+- Typecheck clean. Build OK.
+
+**Next.** Nikhil's Chrome run of AAPL Risk Factors:
+- explanations appear one by one;
+- a second Explain is instant, and its console line says "model not asked" for every paragraph;
+- Try again on the data-center paragraph (p-1A-31), whose console line gives the rejection reason, closing item 2;
+- no first-person answers.
+
+Not pushed: 163e852, 6c43003 and this commit are waiting for Nikhil.

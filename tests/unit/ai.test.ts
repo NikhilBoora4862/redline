@@ -40,6 +40,7 @@ type Explanation =
   | { paragraphId: string; ok: false; reason: 'too-long' | 'failed' | 'rejected' };
 /** What happened to one paragraph, for the console line that shows where an Explain click's time went. */
 interface ExplainInfo { askedModel: boolean; why?: string; ms: number }
+interface SectionDeps { cache: Cache; show: (e: Explanation, info: ExplainInfo) => void; now?: () => number }
 type Check =
   | { ok: true; sentences: string[] }
   | { ok: false; why: 'not-json' | 'empty' | 'not-one-sentence' | 'too-many-sentences' | 'too-long' | 'advice' | 'first-person' | 'new-number' };
@@ -62,6 +63,10 @@ interface AiModule {
   setAiEnabled(cache: Cache, enabled: boolean): Promise<void>;
   startDownload(lm: LanguageModelLike, onProgress: (fraction: number) => void): Promise<void>;
   checkExplanation(output: string, paragraph: string): Check;
+  /** An Explain click: saved explanations and earlier failures are shown without the model; new paragraphs are sent. */
+  explainSection(lm: LanguageModelLike, paragraphs: { id: string; text: string }[], deps: SectionDeps): Promise<'done' | 'unavailable'>;
+  /** The "Try again" button of one failed or rejected paragraph. */
+  tryAgain(lm: LanguageModelLike, paragraph: { id: string; text: string }, deps: SectionDeps): Promise<'done' | 'unavailable'>;
   explanationKey(paragraphText: string): Promise<string>;
   explainParagraphs(
     lm: LanguageModelLike,
@@ -419,7 +424,7 @@ describe('AI: third person only (Nikhil, 2026-12-10: the model wrote "We compete
     return r.ok ? 'ok' : r.why;
   };
 
-  test('an answer containing we, our, us, ourselves, I or my (whole words, any case) is rejected', opts, async () => {
+  test('an answer in the first person is rejected', opts, async () => {
     for (const sentence of [
       'We compete with other AI companies.',
       'Tariffs could affect our revenue.',
@@ -431,6 +436,32 @@ describe('AI: third person only (Nikhil, 2026-12-10: the model wrote "We compete
       'Steel tariffs raise costs for We the company.',
     ]) {
       assert.equal(await why(sentence), 'first-person', sentence);
+    }
+  });
+
+  test('voice rule (Nikhil, 2026-12-10): we, our, ours, ourselves, my, me in any case; "us" only in lower case; "I" only as a capital standing alone', opts, async () => {
+    for (const sentence of [
+      'We expect higher costs from tariffs.',
+      'Tariffs could raise our costs.',
+      'Tariffs could hurt us.',
+      'I think tariffs raise costs.',
+      'The higher costs are ours.',
+      'Tariffs could hurt me.',
+      'MY costs could rise.',
+      'Ourselves aside, tariffs raise costs.',
+      'Tariffs, I believe, raise costs.',
+      'Tariffs raise costs, so I’m worried.',
+    ]) {
+      assert.equal(await why(sentence), 'first-person', sentence);
+    }
+    for (const sentence of [
+      'US tariffs could raise the cost of parts.',
+      'The US and China raised tariffs on each other.',
+      'Tariffs, i.e. taxes on imports, could raise costs.',
+      'I.e., tariffs on imports could raise costs.',
+      'The filing names J. I. Smith as a steel supplier.',
+    ]) {
+      assert.equal(await why(sentence), 'ok', sentence);
     }
   });
 
@@ -547,5 +578,119 @@ describe('AI: a report of each paragraph, for diagnosing slow or failed explanat
       ['p-7-1', false, undefined], // too long to send
     ]);
     for (const [, , , ms] of seen) assert.ok(ms >= 0);
+  });
+});
+
+describe('AI: Explain clicks and Try again (Nikhil, 2026-12-10)', () => {
+  const P3 = { id: 'p-1A-9', text: 'The Company relies on third-party cloud providers for compute capacity.' };
+  const SECTION = [P1, P2, P3];
+  const good = (input: string) =>
+    input.includes('Hackers') ? answer('Hackers try to steal records.') : input.includes('cloud') ? answer('The company rents computing power from other firms.') : answer('Steel tariffs could make parts cost more.');
+  const rejectHackers = (input: string) => (input.includes('Hackers') ? answer('You should sell the stock.') : good(input));
+  const prompts = (log: ReturnType<typeof fakeModel>['log']) => log.sessions.flatMap((x) => x.prompts);
+  const collect = () => {
+    const shown: Explanation[] = [];
+    return { shown, show: (e: Explanation) => shown.push(e) };
+  };
+
+  test('(a) each explanation is shown as soon as its answer passes the checks, before later paragraphs finish', opts, async () => {
+    const { explainSection } = await load();
+    let releaseHackers!: () => void;
+    const hackersAnswered = new Promise<void>((r) => (releaseHackers = r));
+    const { lm } = fakeModel('available', async (input) => {
+      if (input.includes('Hackers')) await hackersAnswered;
+      return good(input);
+    });
+    const { shown, show } = collect();
+    const running = explainSection(lm, SECTION, { cache: new MemoryCache(), show });
+    for (let i = 0; i < 50 && shown.length === 0; i++) await new Promise((r) => setImmediate(r));
+    assert.deepEqual(shown.map((e) => [e.paragraphId, e.ok]), [[P1.id, true]], 'P1 is shown while P2 is still being explained');
+    releaseHackers();
+    assert.equal(await running, 'done');
+    assert.deepEqual(shown.map((e) => [e.paragraphId, e.ok]), [[P1.id, true], [P2.id, true], [P3.id, true]]);
+  });
+
+  test('(b) a failed or rejected paragraph is not tried again by a later Explain click, even after the panel is reopened; it shows the fallback', opts, async () => {
+    const { explainSection } = await load();
+    const db = new IDBFactory();
+    const first = fakeModel('available', rejectHackers);
+    await explainSection(first.lm, SECTION, { cache: new IndexedDbCache(db), show: () => {} });
+
+    for (const cache of [new IndexedDbCache(db), new IndexedDbCache(db)]) {
+      const second = fakeModel('available', good);
+      const { shown, show } = collect();
+      assert.equal(await explainSection(second.lm, SECTION, { cache, show }), 'done');
+      assert.equal(prompts(second.log).length, 0, 'the rejected paragraph is not sent again');
+      assert.deepEqual(
+        shown.map((e) => (e.ok ? [e.paragraphId, 'ok'] : [e.paragraphId, e.reason])),
+        [[P1.id, 'ok'], [P2.id, 'rejected'], [P3.id, 'ok']],
+      );
+    }
+
+    const failing = fakeModel('available', (input) => { if (input.includes('cloud')) throw new Error('model crashed'); return good(input); });
+    const cache = new MemoryCache();
+    await explainSection(failing.lm, SECTION, { cache, show: () => {} });
+    const later = fakeModel('available', good);
+    const { shown, show } = collect();
+    await explainSection(later.lm, SECTION, { cache, show });
+    assert.equal(prompts(later.log).length, 0, 'the failed paragraph is not sent again');
+    assert.deepEqual(shown.find((e) => e.paragraphId === P3.id), { paragraphId: P3.id, ok: false, reason: 'failed' });
+  });
+
+  test('(c) Explain again after a full run: zero model calls, not even a status check, and the saved text is shown', opts, async () => {
+    const { explainSection } = await load();
+    const cache = new IndexedDbCache(new IDBFactory());
+    const first = collect();
+    await explainSection(fakeModel('available', good).lm, SECTION, { cache, show: first.show });
+    const again = fakeModel('available', good);
+    const second = collect();
+    assert.equal(await explainSection(again.lm, SECTION, { cache, show: second.show }), 'done');
+    assert.equal(again.log.availability, 0);
+    assert.equal(again.log.create, 0);
+    assert.equal(prompts(again.log).length, 0);
+    const text = (es: Explanation[]) => es.map((e) => (e.ok ? e.sentences.map((x) => x.text) : e.reason));
+    assert.deepEqual(text(second.shown), text(first.shown));
+    for (const e of second.shown) assert.equal(e.ok && e.fromCache, true);
+  });
+
+  test('(d) Try again sends only that paragraph; once it succeeds, Explain shows it from the saved explanations', opts, async () => {
+    const { explainSection, tryAgain } = await load();
+    const cache = new MemoryCache();
+    await explainSection(fakeModel('available', rejectHackers).lm, SECTION, { cache, show: () => {} });
+    const retry = fakeModel('available', good);
+    const { shown, show } = collect();
+    assert.equal(await tryAgain(retry.lm, P2, { cache, show }), 'done');
+    assert.equal(prompts(retry.log).length, 1);
+    assert.ok(prompts(retry.log)[0]!.includes(P2.text));
+    assert.deepEqual(shown.map((e) => [e.paragraphId, e.ok]), [[P2.id, true]]);
+
+    const after = fakeModel('available', good);
+    const later = collect();
+    await explainSection(after.lm, SECTION, { cache, show: later.show });
+    assert.equal(prompts(after.log).length, 0);
+    assert.deepEqual(later.shown.map((e) => [e.paragraphId, e.ok]), [[P1.id, true], [P2.id, true], [P3.id, true]]);
+  });
+
+  test('Try again rejected again: the fallback stays, and the next Explain still does not send it', opts, async () => {
+    const { explainSection, tryAgain } = await load();
+    const cache = new MemoryCache();
+    await explainSection(fakeModel('available', rejectHackers).lm, SECTION, { cache, show: () => {} });
+    const { shown, show } = collect();
+    await tryAgain(fakeModel('available', rejectHackers).lm, P2, { cache, show });
+    assert.deepEqual(shown, [{ paragraphId: P2.id, ok: false, reason: 'rejected' }]);
+    const after = fakeModel('available', good);
+    await explainSection(after.lm, SECTION, { cache, show: () => {} });
+    assert.equal(prompts(after.log).length, 0);
+  });
+
+  test('model gone when new paragraphs need it: "unavailable", and the saved ones are still shown', opts, async () => {
+    const { explainSection } = await load();
+    const cache = new MemoryCache();
+    await explainSection(fakeModel('available', good).lm, [P1], { cache, show: () => {} });
+    const gone = fakeModel('downloadable', good);
+    const { shown, show } = collect();
+    assert.equal(await explainSection(gone.lm, SECTION, { cache, show }), 'unavailable');
+    assert.equal(gone.log.create, 0);
+    assert.deepEqual(shown.map((e) => e.paragraphId), [P1.id]);
   });
 });
