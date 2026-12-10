@@ -15,7 +15,8 @@
  */
 import { describe, test } from 'node:test';
 import assert from 'node:assert/strict';
-import { MemoryCache, type Cache } from '../../extension/src/background/cache.ts';
+import { IDBFactory } from 'fake-indexeddb';
+import { IndexedDbCache, MemoryCache, type Cache } from '../../extension/src/background/cache.ts';
 import { loadSource, untilSource, type ItemId } from '../support/engine.ts';
 
 type Availability = 'unavailable' | 'downloadable' | 'downloading' | 'available';
@@ -37,9 +38,11 @@ interface LanguageModelLike {
 type Explanation =
   | { paragraphId: string; ok: true; sentences: { text: string; paragraphId: string }[]; fromCache: boolean }
   | { paragraphId: string; ok: false; reason: 'too-long' | 'failed' | 'rejected' };
+/** What happened to one paragraph, for the console line that shows where an Explain click's time went. */
+interface ExplainInfo { askedModel: boolean; why?: string; ms: number }
 type Check =
   | { ok: true; sentences: string[] }
-  | { ok: false; why: 'not-json' | 'empty' | 'not-one-sentence' | 'too-many-sentences' | 'too-long' | 'advice' | 'new-number' };
+  | { ok: false; why: 'not-json' | 'empty' | 'not-one-sentence' | 'too-many-sentences' | 'too-long' | 'advice' | 'first-person' | 'new-number' };
 interface AiModule {
   AI_PROMPT_VERSION: string;
   AI_SYSTEM_PROMPT: string;
@@ -60,7 +63,11 @@ interface AiModule {
   startDownload(lm: LanguageModelLike, onProgress: (fraction: number) => void): Promise<void>;
   checkExplanation(output: string, paragraph: string): Check;
   explanationKey(paragraphText: string): Promise<string>;
-  explainParagraphs(lm: LanguageModelLike, paragraphs: { id: string; text: string }[], deps: { cache: Cache; now?: () => number }): Promise<Explanation[] | null>;
+  explainParagraphs(
+    lm: LanguageModelLike,
+    paragraphs: { id: string; text: string }[],
+    deps: { cache: Cache; now?: () => number; onEach?: (e: Explanation, info: ExplainInfo) => void },
+  ): Promise<Explanation[] | null>;
 }
 
 const opts = untilSource('sidepanel/ai');
@@ -403,5 +410,142 @@ describe('AI: what the panel offers in each state', () => {
     assert.equal(log.create, sessionsBefore, 'no session is opened for an explanation while the model is gone');
     await startDownload(lm, () => {});
     assert.equal(log.create, sessionsBefore + 1, 'the download can be started again');
+  });
+});
+
+describe('AI: third person only (Nikhil, 2026-12-10: the model wrote "We compete…", "our revenue")', () => {
+  const why = async (sentence: string) => {
+    const r = (await load()).checkExplanation(answer(sentence), P1.text);
+    return r.ok ? 'ok' : r.why;
+  };
+
+  test('an answer containing we, our, us, ourselves, I or my (whole words, any case) is rejected', opts, async () => {
+    for (const sentence of [
+      'We compete with other AI companies.',
+      'Tariffs could affect our revenue.',
+      'Steel tariffs could hurt us.',
+      'We may have to protect ourselves from tariffs.',
+      'I think steel tariffs raise costs.',
+      'In my reading, steel tariffs raise costs.',
+      'OUR costs could rise.',
+      'Steel tariffs raise costs for We the company.',
+    ]) {
+      assert.equal(await why(sentence), 'first-person', sentence);
+    }
+  });
+
+  test('whole words only: words that contain them still pass', opts, async () => {
+    for (const sentence of ['Steel tariffs could weigh on the business.', 'Steel tariffs could raise costs for users of its products.', 'Steel tariffs could raise costs in its own iPhone factories.']) {
+      assert.equal(await why(sentence), 'ok', sentence);
+    }
+  });
+
+  test('the instructions say to write in the third person about "the company", never "we" or "our"', opts, async () => {
+    const { AI_SYSTEM_PROMPT } = await load();
+    assert.match(AI_SYSTEM_PROMPT, /third person/i);
+    assert.match(AI_SYSTEM_PROMPT, /"the company"/i);
+    assert.match(AI_SYSTEM_PROMPT, /never[^.]*"we"[^.]*"our"/i);
+  });
+
+  test('a fake-model answer containing "our" is rejected, not saved, and the panel shows the fallback', opts, async () => {
+    const { explainParagraphs } = await load();
+    const text = (await loadSource<{ explainFailedText(r: 'failed' | 'rejected'): string }>('sidepanel/panel-text'));
+    const cache = new MemoryCache();
+    const { lm } = fakeModel('available', () => answer('Tariffs could raise our costs.'));
+    const r = (await explainParagraphs(lm, [P1], { cache }))!;
+    assert.deepEqual(r, [{ paragraphId: P1.id, ok: false, reason: 'rejected' }]);
+    assert.equal(text.explainFailedText('rejected'), 'Redline couldn’t explain this paragraph. The paragraph itself is shown above.');
+    const again = fakeModel('available', () => answer('Steel tariffs could make parts cost more.'));
+    assert.equal((await explainParagraphs(again.lm, [P1], { cache }))![0]!.ok, true, 'asked again, the model is used: nothing was saved');
+  });
+
+  test('explanations saved under the earlier instructions (phase4-1) are not reused: the paragraph is explained again', opts, async () => {
+    const { explainParagraphs, AI_PROMPT_VERSION } = await load();
+    assert.notEqual(AI_PROMPT_VERSION, 'phase4-1');
+    const cache = new MemoryCache();
+    const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(P1.text));
+    const hex = [...new Uint8Array(digest)].map((b) => b.toString(16).padStart(2, '0')).join('');
+    await cache.put({ key: `explanation:phase4-1:${hex}`, body: JSON.stringify({ sentences: ['We face higher steel costs.'] }), fetchedAt: 1 });
+    const { lm, log } = fakeModel('available', () => answer('Steel tariffs could make parts cost more.'));
+    const r = (await explainParagraphs(lm, [P1], { cache }))!;
+    assert.equal(log.create, 1, 'the model is asked');
+    assert.equal(r[0]!.ok && r[0]!.fromCache, false);
+    assert.deepEqual(r[0]!.ok && r[0]!.sentences.map((x) => x.text), ['Steel tariffs could make parts cost more.']);
+  });
+});
+
+describe('AI: saved explanations come back with zero model calls (Nikhil, 2026-12-10: step 13 took 2 minutes)', () => {
+  // The panel keeps settings and explanations in the same IndexedDB as filings. Closing and reopening the panel is a
+  // new page: a new IndexedDbCache on the same database.
+  const SECTION = [P1, P2, { id: 'p-1A-9', text: 'The Company relies on third-party cloud providers for compute capacity.' }];
+  const reply = (input: string) =>
+    input.includes('Hackers') ? answer('Hackers try to steal records.') : input.includes('cloud') ? answer('The company rents computing power from other firms.') : answer('Steel tariffs could make parts cost more.');
+  const shown = (r: Explanation[] | null) => r!.map((e) => (e.ok ? e.sentences.map((x) => x.text) : e.reason));
+
+  test('panel closed and reopened on the same comparison: Explain again asks the model nothing and shows the saved text', opts, async () => {
+    const { explainParagraphs } = await load();
+    const db = new IDBFactory();
+    const first = fakeModel('available', reply);
+    const r1 = await explainParagraphs(first.lm, SECTION, { cache: new IndexedDbCache(db) });
+    assert.equal(first.log.sessions.flatMap((x) => x.prompts).length, 3);
+
+    const reopened = new IndexedDbCache(db); // the panel was closed and opened again
+    const second = fakeModel('available', reply);
+    const r2 = await explainParagraphs(second.lm, SECTION, { cache: reopened });
+    assert.equal(second.log.create, 0, 'no session was opened');
+    assert.equal(second.log.sessions.flatMap((x) => x.prompts).length, 0, 'the model was called zero times');
+    assert.deepEqual(shown(r2), shown(r1), 'the saved text is shown');
+    for (const e of r2!) assert.equal(e.ok && e.fromCache, true);
+  });
+
+  test('Explain clicked twice without reopening: the second click asks the model nothing', opts, async () => {
+    const { explainParagraphs } = await load();
+    const cache = new IndexedDbCache(new IDBFactory());
+    const { lm, log } = fakeModel('available', reply);
+    const r1 = await explainParagraphs(lm, SECTION, { cache });
+    const promptsAfterFirst = log.sessions.flatMap((x) => x.prompts).length;
+    const createsAfterFirst = log.create;
+    const r2 = await explainParagraphs(lm, SECTION, { cache });
+    assert.equal(log.create, createsAfterFirst, 'no session was opened');
+    assert.equal(log.sessions.flatMap((x) => x.prompts).length, promptsAfterFirst, 'the model was called zero times');
+    assert.deepEqual(shown(r2), shown(r1));
+  });
+
+  test('only failed or rejected paragraphs are tried again; successful ones are never regenerated', opts, async () => {
+    const { explainParagraphs } = await load();
+    const cache = new IndexedDbCache(new IDBFactory());
+    const bad = fakeModel('available', (input) => (input.includes('Hackers') ? answer('You should sell the stock.') : reply(input)));
+    const r1 = (await explainParagraphs(bad.lm, SECTION, { cache }))!;
+    assert.deepEqual(r1.map((e) => e.ok), [true, false, true]);
+    const second = fakeModel('available', reply);
+    const r2 = (await explainParagraphs(second.lm, SECTION, { cache }))!;
+    const prompts = second.log.sessions.flatMap((x) => x.prompts);
+    assert.equal(prompts.length, 1, 'only the rejected paragraph is sent again');
+    assert.ok(prompts[0]!.includes(P2.text));
+    assert.deepEqual(r2.map((e) => e.ok && e.fromCache), [true, false, true]);
+    assert.equal(r2[1]!.ok, true);
+  });
+});
+
+describe('AI: a report of each paragraph, for diagnosing slow or failed explanations in Chrome', () => {
+  test('onEach reports every paragraph in order: saved or sent to the model, why an answer was rejected, and the time taken', opts, async () => {
+    const { explainParagraphs, AI_MAX_PARAGRAPH_CHARS } = await load();
+    const cache = new MemoryCache();
+    const LONG = { id: 'p-7-1', text: 'x'.repeat(AI_MAX_PARAGRAPH_CHARS + 1) };
+    await explainParagraphs(fakeModel('available').lm, [P1], { cache });
+    let t = 0;
+    const seen: [string, boolean, string | undefined, number][] = [];
+    const { lm } = fakeModel('available', () => answer('Tariffs could raise our costs.'));
+    await explainParagraphs(lm, [P1, P2, LONG], {
+      cache,
+      now: () => (t += 5),
+      onEach: (e, info) => seen.push([e.paragraphId, info.askedModel, info.why, info.ms]),
+    });
+    assert.deepEqual(seen.map(([id, asked, why]) => [id, asked, why]), [
+      [P1.id, false, undefined], // saved
+      [P2.id, true, 'first-person'], // sent, answer rejected
+      ['p-7-1', false, undefined], // too long to send
+    ]);
+    for (const [, , , ms] of seen) assert.ok(ms >= 0);
   });
 });

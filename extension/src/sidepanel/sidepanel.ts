@@ -304,8 +304,25 @@ async function explain(s: ExplainSlot, button: HTMLButtonElement): Promise<void>
   const label = button.textContent;
   button.disabled = true;
   button.textContent = EXPLAINING_TEXT;
+  // One console line per click: where the time went, and why any answer was rejected (no data leaves the panel).
+  const lines: string[] = [];
+  let saved = 0;
+  let asked = 0;
+  const t0 = performance.now();
   try {
-    const r = await explainParagraphs(languageModel, s.added, { cache: store });
+    const r = await explainParagraphs(languageModel, s.added, {
+      cache: store,
+      onEach: (e, info) => {
+        if (info.askedModel) asked += 1;
+        else if (e.ok) saved += 1;
+        const outcome = e.ok ? (e.fromCache ? 'saved explanation' : 'explained') : e.reason === 'rejected' ? `answer rejected (${info.why})` : e.reason;
+        lines.push(`  ${e.paragraphId}: ${outcome}, ${(info.ms / 1000).toFixed(1)} s`);
+      },
+    });
+    if (r) {
+      const secs = ((performance.now() - t0) / 1000).toFixed(1);
+      console.info(`Redline explanations, ${sectionTitle(s.item)}: ${s.added.length} paragraphs, ${saved} from saved explanations, ${asked} sent to the model, ${secs} s\n${lines.join('\n')}`);
+    }
     if (r === null) {
       // Status re-check 3 of 3: the model is gone (or not ready), so ask Chrome again.
       await refreshAi();

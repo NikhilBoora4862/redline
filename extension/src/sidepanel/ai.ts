@@ -38,12 +38,27 @@ export type Explanation =
   | { paragraphId: string; ok: true; sentences: { text: string; paragraphId: string }[]; fromCache: boolean }
   | { paragraphId: string; ok: false; reason: 'too-long' | 'failed' | 'rejected' };
 
+/**
+ * What happened to one paragraph: whether the model was asked (false for a saved explanation or a paragraph too long
+ * to send), why its answer was rejected, and how long it took. The panel prints these to the console, so a slow or
+ * failed Explain click in Chrome shows where the time went.
+ */
+export interface ExplainInfo {
+  askedModel: boolean;
+  why?: RejectReason;
+  ms: number;
+}
+
 export type Check =
   | { ok: true; sentences: string[] }
-  | { ok: false; why: 'not-json' | 'empty' | 'not-one-sentence' | 'too-many-sentences' | 'too-long' | 'advice' | 'new-number' };
+  | { ok: false; why: RejectReason };
+export type RejectReason = 'not-json' | 'empty' | 'not-one-sentence' | 'too-many-sentences' | 'too-long' | 'advice' | 'first-person' | 'new-number';
 
-/** Part of every saved explanation's key: change it whenever the instructions or checks change. */
-export const AI_PROMPT_VERSION = 'phase4-1';
+/**
+ * Part of every saved explanation's key: change it whenever the instructions or checks change, so explanations saved
+ * under earlier ones are written again. phase4-2 (2026-12-10): third person only.
+ */
+export const AI_PROMPT_VERSION = 'phase4-2';
 export const AI_MAX_PARAGRAPH_CHARS = 4000;
 export const AI_MAX_WORDS = 40;
 export const AI_MAX_SENTENCES = 2;
@@ -54,6 +69,7 @@ export const AI_TOP_K = 3;
 export const AI_SYSTEM_PROMPT = [
   'You explain one paragraph from a company\'s annual report (Form 10-K) to a reader who is not a finance expert.',
   'Write in plain English, in one or two sentences, at most 40 words in all. Keep the sentences short.',
+  'Write in the third person and refer to "the company"; never use "we", "our", "us", "ourselves", "I" or "my", even though the paragraph does.',
   'Say only what the paragraph says. Do not add facts, numbers, dates or names that are not in the paragraph.',
   'Do not give investment advice or opinions: never say whether to buy, sell or hold anything, and never judge the stock or the company.',
   'Answer with JSON: {"sentences": ["...", "..."]}.',
@@ -175,6 +191,10 @@ const wordRe = (phrase: string) =>
   new RegExp(`(?<![\\p{L}\\p{N}])${phrase.replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/\s+/g, '\\s+')}(?![\\p{L}\\p{N}])`, 'iu');
 const ADVICE_RES = ADVICE_PHRASES.map(wordRe);
 
+/** Explanations are in the third person (Nikhil, 2026-12-10): these whole words, in any case, reject an answer. */
+export const FIRST_PERSON_WORDS: readonly string[] = ['we', 'our', 'us', 'ourselves', 'I', 'my'];
+const FIRST_PERSON_RES = FIRST_PERSON_WORDS.map(wordRe);
+
 /** Abbreviations whose period does not end a sentence. */
 const ABBREVIATIONS = /\b(?:U\.S|U\.K|Inc|Co|Corp|Ltd|No|e\.g|i\.e|vs|Mr|Ms|Dr|St)\.$/;
 
@@ -215,6 +235,7 @@ export function checkExplanation(output: string, paragraph: string): Check {
   const all = sentences.join(' ');
   if (all.split(/\s+/).filter(Boolean).length > AI_MAX_WORDS) return { ok: false, why: 'too-long' };
   if (ADVICE_RES.some((re) => re.test(all))) return { ok: false, why: 'advice' };
+  if (FIRST_PERSON_RES.some((re) => re.test(all))) return { ok: false, why: 'first-person' };
   const known = new Set(numbersIn(paragraph));
   if (numbersIn(all).some((n) => !known.has(n))) return { ok: false, why: 'new-number' };
   return { ok: true, sentences };
@@ -251,7 +272,7 @@ function promptFor(text: string): string {
 export async function explainParagraphs(
   lm: AiModel,
   paragraphs: { id: string; text: string }[],
-  deps: { cache: Cache; now?: () => number },
+  deps: { cache: Cache; now?: () => number; onEach?: (e: Explanation, info: ExplainInfo) => void },
 ): Promise<Explanation[] | null> {
   if ((await aiState(lm, true)) !== 'available') return null;
   const now = deps.now ?? Date.now;
@@ -279,14 +300,19 @@ export async function explainParagraphs(
   const out: Explanation[] = [];
   try {
     for (const p of paragraphs) {
+      const started = now();
+      const done = (e: Explanation, askedModel: boolean, why?: RejectReason) => {
+        out.push(e);
+        deps.onEach?.(e, { askedModel, ...(why ? { why } : {}), ms: now() - started });
+      };
       if (p.text.length > AI_MAX_PARAGRAPH_CHARS) {
-        out.push({ paragraphId: p.id, ok: false, reason: 'too-long' });
+        done({ paragraphId: p.id, ok: false, reason: 'too-long' }, false);
         continue;
       }
       const key = await explanationKey(p.text);
       const saved = await savedSentences(deps.cache, key);
       if (saved) {
-        out.push({ paragraphId: p.id, ok: true, sentences: saved.map((text) => ({ text, paragraphId: p.id })), fromCache: true });
+        done({ paragraphId: p.id, ok: true, sentences: saved.map((text) => ({ text, paragraphId: p.id })), fromCache: true }, false);
         continue;
       }
       let session: AiSession | null = null;
@@ -295,13 +321,13 @@ export async function explainParagraphs(
         const raw = await session.prompt(promptFor(p.text), { responseConstraint: RESPONSE_SCHEMA });
         const check = checkExplanation(raw, p.text);
         if (!check.ok) {
-          out.push({ paragraphId: p.id, ok: false, reason: 'rejected' });
+          done({ paragraphId: p.id, ok: false, reason: 'rejected' }, true, check.why);
           continue;
         }
         await deps.cache.put({ key, body: JSON.stringify({ sentences: check.sentences }), fetchedAt: now() });
-        out.push({ paragraphId: p.id, ok: true, sentences: check.sentences.map((text) => ({ text, paragraphId: p.id })), fromCache: false });
+        done({ paragraphId: p.id, ok: true, sentences: check.sentences.map((text) => ({ text, paragraphId: p.id })), fromCache: false }, true);
       } catch {
-        out.push({ paragraphId: p.id, ok: false, reason: 'failed' });
+        done({ paragraphId: p.id, ok: false, reason: 'failed' }, true);
       } finally {
         if (session && session !== base) session.destroy();
       }

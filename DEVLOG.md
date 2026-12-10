@@ -767,3 +767,50 @@ The AI label is now "AI-written. It can be wrong. Not investment advice." The ex
 Also to record from Chrome: the sampling ranges `params()` reports, and the values used.
 
 **Next:** Nikhil's manual Chrome check of Stage 2.
+
+## 2026-12-10: Stage 2 real-Chrome findings (Nikhil): first person, a failed long paragraph, a wrong meaning, a slow second click
+
+Nikhil tested AAPL in Chrome: Risk Factors, 19 added paragraphs. In Node, the same compare service fetched the same pair from SEC.gov: Apple FY2026 10-K (0000320193-26-000026, period 2026-09-26) against FY2025 (2025-09-27). 4 SEC requests at 2/s with the project User-Agent. It gives the same 19 added paragraphs.
+
+**1. Company voice ("We compete with other AI companies", "could affect our revenue").**
+- **Tests first:**
+  - an answer containing the whole words we, our, us, ourselves, I or my (any case) is rejected as `first-person`;
+  - words that only contain them still pass ("weigh", "users", "its own");
+  - the instructions say to write in the third person about "the company" and never use "we" or "our";
+  - a fake-model answer with "our" is rejected, not saved, and the panel shows the fallback;
+  - explanations saved under `phase4-1` are not reused.
+- **Then the code:** the instructions gained the third-person sentence, the check gained the word list, and `AI_PROMPT_VERSION` is now `phase4-2`. Saved explanations are keyed `explanation:<version>:<SHA-256 of the paragraph text>`, so every phase4-1 explanation is written again.
+- **Side effect** (follows from "any case"): an answer that writes "US" for the United States, or "i.e.", is rejected too. Nikhil to decide whether that is acceptable.
+
+**2. The data-center paragraph showed "Redline couldn't explain this paragraph."**
+- **Not the length limit.** It is p-1A-31: 2,488 characters and 344 words, tagged AI, Cybersecurity and Supply chain. The limit (`AI_MAX_PARAGRAPH_CHARS`) is 4,000 characters, so it was sent to the model.
+- Either the answer was rejected by a check, or the model call threw. The panel shows the same message for both and recorded nothing, so which one cannot be known from that run.
+- The paragraph has no numbers, so it was not a new-number rejection. The likely candidates are an answer over 40 words, or two sentences in one item. Unconfirmed.
+- The too-long message is unchanged, because the length limit was not the cause.
+- **Diagnosis added:** `explainParagraphs` now takes an `onEach` callback, tested first. It reports each paragraph's outcome: saved or sent to the model, the rejection reason, and the time taken. After each Explain click the panel prints one `console.info` line, e.g. `p-1A-31: answer rejected (too-long), 41.3 s`. The next Chrome run will show the reason.
+
+**3. Known limitation: the checks catch numbers, advice, length and voice, not meaning.**
+- Evidence: the explanation of the tariff paragraph (p-1A-10) made two errors.
+  - It said other countries "responded with tariffs". The paragraph says several countries "have imposed, or threatened to impose, reciprocal tariffs".
+  - It tied other countries' tariffs to the company's ability to claim refunds. The paragraph ties refunds to U.S. tariffs: "If tariffs are subsequently rescinded or revoked, the Company may not be able to successfully claim and collect tariff refunds".
+- The label "AI-written. It can be wrong. Not investment advice." and the source link are the only defenses. **The prompt is not changed for this** (Nikhil).
+- The paper and the store listing should say explanations can misstate the paragraph.
+
+**4. Step 13: a second Explain click took about 2 minutes.** Diagnosis written before any fix.
+- **Cache key:** `explanation:<AI_PROMPT_VERSION>:<SHA-256 hex of the paragraph's exact text>`, in the same IndexedDB as filings (`redline` / `responses`).
+- **When the save happens:** after each paragraph, as soon as its answer passes the checks, before the next paragraph is sent. Rejected, failed and too-long paragraphs are not saved, so they are tried again on the next click.
+- **Tests first** (they use the real `IndexedDbCache` code on a fake IndexedDB):
+  - close and reopen the panel, then Explain: zero model calls, and the same text is shown;
+  - Explain twice without reopening: zero model calls;
+  - after one rejected answer, the second click sends only that paragraph.
+
+  **All three pass on the unchanged code.** A Node reproduction with the same code also showed zero model calls on the second click and after reopening.
+- **So the cause is not confirmed.** Nothing in the code path shows a successful explanation being regenerated. What the code does do on the second click:
+  - the 18 saved explanations come back from IndexedDB;
+  - p-1A-31 has no saved explanation, so it is sent again: the model starts, then the 2,488-character paragraph is sent;
+  - the panel shows nothing until every paragraph is done, with the button reading "Explaining…" the whole time.
+- **Leading hypothesis (unproven):** the 2 minutes were that one retry, not 19 regenerations.
+- **To settle it:**
+  - the new console line (it says how many came from saved explanations and how long each took);
+  - or DevTools → Application → IndexedDB → redline → responses: 18 keys starting `explanation:phase4-1:` would mean they were saved.
+- **No fix applied yet.** If the hypothesis holds, the cause is that the panel waits for retries before showing saved explanations. The fix would be to show each paragraph as soon as it is done, and to say which paragraphs are being tried again. Waiting for Nikhil's go-ahead.
