@@ -210,7 +210,7 @@ redline/
 | 1 | Extension skeleton, ticker-to-CIK lookup from the SEC's ticker file, filing history from data.sec.gov, prior-year 10-K match, header rule, 2-per-second rate limiter, cache | 20 test tickers return the correct filing pair, including one smaller reporting company, one company with a 10-K/A and one 20-F filer that gets a clear message |
 | 2 | Section finder for Items 1A, 1C, 3 and 7 | 48 of 50 fixtures match expected boundaries exactly; the other 2 are flagged, not wrong |
 | 3 | Matcher, change scores, side panel | Unit tests pass for moved, reworded, added and deleted paragraphs; a cached comparison renders in under 5 seconds on a typical laptop |
-| 4 | Topic tags, Gemini Nano explanations | Everything works with AI turned off; every AI sentence links to its source paragraph |
+| 4 | Topic tags, Gemini Nano explanations *(Done 2026-12-24, except one open item: see "Phase 4 status" below.)* | Everything works with AI turned off; every AI sentence links to its source paragraph |
 | 5 | Python pipeline, nightly job, Redline Index site | The nightly job writes `percentiles.json`; the site and the extension both read it |
 | 6 | Store listing, privacy policy, demo video | Submitted to the Chrome Web Store by February 1 |
 
@@ -237,6 +237,15 @@ Phase 4 is built in two stages. Stage 1 (topic tags, no AI) is done (commit 2752
 - **Model deleted by Chrome:** Chrome removes the model when free space falls below 10 GB (and, from Chrome 160, after 45 days unused). Test required: if the model's status goes back to "downloadable" after it was available, the panel's download button comes back (and no Explain button is offered until the model is available again).
 - **Google's Generative AI Prohibited Uses Policy:** looked up at the start of Stage 2, before any AI code; what it says, and whether it applies to Redline, is recorded in DEVLOG and in PRIVACY.md.
 - **PRIVACY.md** also gets, when explanations ship: the paragraph text is processed on this computer by Chrome's built-in AI and sent nowhere ("No data is sent to Google or any third party when using the model", per Chrome's documentation); Chrome itself downloads the model from Google once.
+
+### Phase 4 status (Nikhil, 2026-12-24)
+
+**Done, except one open item: the failure reasons for two Apple paragraphs** (FY2026 10-K against FY2025). Each was reported showing "Redline couldn't explain this paragraph", and it is not known yet why:
+
+- `p-1A-31`, Risk Factors: the data-center paragraph, 2,488 characters (reported 2026-12-10).
+- `p-7-5`, MD&A: the product list "•MacBook Neo, MacBook Air and MacBook Pro •AirPods Max 2", 56 characters (reported 2026-12-24).
+
+When an answer was rejected, the side panel's console line for that paragraph says why. The item closes when both reasons are in DEVLOG.
 
 ### Phase 6 polish list
 

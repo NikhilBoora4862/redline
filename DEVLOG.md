@@ -863,3 +863,35 @@ Nikhil tested AAPL in Chrome: Risk Factors, 19 added paragraphs. In Node, the sa
 - no first-person answers.
 
 Not pushed: 163e852, 6c43003 and this commit are waiting for Nikhil.
+
+## 2026-12-24: Stage 2 Chrome run on AAPL; Phase 4 done except one open item
+
+Pushed 163e852, 6c43003 and f97fc6b.
+
+**Chrome run (Nikhil), AAPL, FY2026 10-K against FY2025:**
+- **Step 13 resolved.** The second Explain click is instant; it took about 2 minutes on 2026-12-10. The Explain fix (f97fc6b) resolved it.
+- **Voice rule working.** Explanations are in the third person.
+- **Fallback working.** Failed paragraphs show it, with a "Try again" button.
+- **Network.** The service worker's Network tab listed only `company_tickers.json` and `CIK0000320193.json`, both from `sec-client.js`. No 10-K was downloaded again.
+
+**One more wrong meaning.** `p-7-7` only lists products under a date: "Fourth Quarter 2026: •Mac mini and Mac Studio". Its explanation said "This indicates a focus on these products during that period", which the paragraph does not say. This is the known limitation from 2026-12-10 (item 3, the tariff paragraph): the checks don't catch meaning. Nothing was changed for it.
+
+**A short list paragraph showed the fallback.** `p-7-5`, 56 characters: "•MacBook Neo, MacBook Air and MacBook Pro •AirPods Max 2". The reason is pending from the console line.
+
+**Both of these paragraphs are in MD&A (Item 7), not Risk Factors.** Found by running the same comparison in Node (0000320193-26-000026 against 0000320193-25-000079): 4 SEC requests at 2/s with the project User-Agent. Both 10-Ks are now cached in `.cache/filings`.
+
+**Phase 4 is done (Nikhil), except one open item: why `p-1A-31` and `p-7-5` failed.** It is listed in PLAN.md, "Phase 4 status". README status updated.
+- `p-1A-31` is the data-center paragraph from 2026-12-10. Its reason has not been reported yet either, and this run's report does not say whether it failed again.
+- **To read both reasons:** open the side panel's console and click Explain in each section. Explain prints the saved reason without asking the model, for example `answer rejected (too-long), earlier, model not asked`.
+- **Not "Try again" first:** it asks the model again and replaces the saved reason (checked with a fake model).
+- If a line says `failed` instead of `answer rejected (...)`, the model call itself stopped with an error, and Redline does not record which one.
+
+**Not in this log yet,** although PLAN.md's Phase 4 sections ask for them:
+- a Chrome check on a computer without the built-in AI;
+- the ranges `params()` reports in Chrome, and the `topK` and `temperature` actually used.
+
+**Results.** No code changed. `npm test` 656/656, `test:phase2` 3/3, `test:phase3` 9/9, `test:phase4` 4/4. Typecheck clean.
+
+**Next.**
+- The console lines for the two failed paragraphs.
+- Phase 5 plan (Python pipeline, nightly job, Redline Index site), waiting for Nikhil's approval before any code.
